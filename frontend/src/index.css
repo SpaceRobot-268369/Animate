@@ -1,3 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* 👇 必须添加这段！强制 html/body/root 高度 100% */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
