@@ -48,3 +48,24 @@
     background-color: #5b21b6;
   }
   
+  .login-container {
+    display: flex;
+    height: 100vh;
+  }
+  
+  .login-left {
+    flex: 1;
+    background: linear-gradient(to bottom right, #f3e8ff, #fce7f3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .login-right {
+    flex: 1;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
