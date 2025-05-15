@@ -18,7 +18,7 @@
 
   .login-card h2 {
     text-align: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
     color: #7c3aed;
   }
 
@@ -32,22 +32,8 @@
     font-size: 1rem;
   }
 
-  .login-card button {
-    display: block;
-    margin: 0 auto; /* 居中 */
-    padding: 0.6rem 1.5rem;
-    background-color: #7c3aed;
-    color: white;
-    font-size: 1rem;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
 
-  .login-card button:hover {
-    background-color: #5b21b6;
-  }
+
 
   .login-container {
     display: flex;
@@ -74,6 +60,49 @@
   justify-content: center;
   align-items: center;
   background-color: orange;
+  border-radius: 10px;
 
 
+}
+
+.btn-group .login,
+.btn-group .signup {
+  border-radius: 8px;
+  font-size: 1.2rem;
+
+  background-color: #7c3aed;
+  font-family: sans-serif;
+
+
+}
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* 水平置中 */
+  width: 100%;
+}
+.login-card .guest-text {
+  text-align: center;
+  color: #5e60ce;
+  cursor: pointer;
+  margin-top: 1rem;
+  text-decoration: underline;
+  transition: color 0.3s;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.login-card .guest-text:hover {
+  color: #4b4fba;
 }

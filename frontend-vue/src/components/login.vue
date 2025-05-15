@@ -4,11 +4,17 @@
       <div class="login-card">
         <img src="/logo.webp" alt="AniMate Logo" class="login-logo" />
         <h2>Login to AniMate</h2>
-        <form @submit.prevent="handleSubmit">
+        <form @submit.prevent="handleSubmit" class="form-group">
           <input v-model="email" type="email" placeholder="Email" />
           <input v-model="password" type="password" placeholder="Password" />
-          <button type="submit">Log In</button>
+          <div class="btn-group">
+                <button type="submit" class="login">Log In</button>
+                <button type="button" @click="goToSignup" class="signup">Sign Up</button>
+          </div>
+
+
         </form>
+        <p class="guest-text" @click="enterAsGuest">Or visit as guest!</p>
       </div>
     </div>
     <div class="login-right">
