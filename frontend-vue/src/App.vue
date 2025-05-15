@@ -4,9 +4,8 @@
     <HomeNav />
     <Home />
   </div>
-
-
 </template>
+
 
 <script setup>
 import { ref } from 'vue'
