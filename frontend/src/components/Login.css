@@ -1,0 +1,108 @@
+.login-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom right, #f3e8ff, #fce7f3);
+    font-family: sans-serif;
+  }
+
+  .login-card {
+    width: 400px;
+    height: fit-content;
+    padding: 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .login-card h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #7c3aed;
+  }
+
+  .login-card input {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+
+
+
+  .login-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+  }
+
+
+.login-left {
+  width: 70%;
+  height:100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: pink;
+  border-radius: 10px;
+  /*outline: 4px solid red;*/
+}
+
+.login-right {
+  width: 30%;
+  height:100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: orange;
+  border-radius: 10px;
+
+
+}
+
+.btn-group .login,
+.btn-group .signup {
+  border-radius: 8px;
+  font-size: 1.2rem;
+
+  background-color: #7c3aed;
+  font-family: sans-serif;
+
+
+}
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* 水平置中 */
+  width: 100%;
+}
+.login-card .guest-text {
+  text-align: center;
+  color: #5e60ce;
+  cursor: pointer;
+  margin-top: 1rem;
+  text-decoration: underline;
+  transition: color 0.3s;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.login-card .guest-text:hover {
+  color: #4b4fba;
+}
