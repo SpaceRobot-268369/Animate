@@ -1,24 +1,53 @@
 <template>
-  <Login v-if="currentPage === 'login'" @loginSuccess="goToHome" />
-  <div v-else >
+  <component :is="currentComponent" />
+
+  <div v-if="showLayoutComponents">
     <HomeNav />
-    <Home />
     <Footer />
   </div>
 </template>
 
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import Login from './components/login.vue'
-import Home from './components/Home.vue'
-import HomeNav from './components/HomeNav.vue'
-import Footer from './components/footer.vue'
+import home_page from './components/home_page.vue'
+import notFound from './components/notFound.vue'
 
 
-const currentPage = ref('login') //
+const currentPath = ref('/')
 
-function goToHome() {
-  currentPage.value = 'home'
+onMounted(() => {
+  let normalizedPath = window.location.pathname.trim()
+
+  if (normalizedPath === '' || normalizedPath === '/') {
+    console.log('empty path')
+    normalizedPath = '/home'  // fallback
+  }
+
+  currentPath.value = normalizedPath
+  console.log('Detected path:', currentPath.value)
+
+  window.addEventListener('popstate', () => {
+    currentPath.value = window.location.pathname.trim()
+  })
+})
+
+const routes = {
+  '/home': home_page,
+  '/login': Login,
 }
+
+const currentComponent = computed(() => routes[currentPath.value] || notFound)
+const showLayoutComponents = computed(() => currentComponent.value === home_page)
+
+
+
+
+
+// function goToHome() {
+//   currentPage.value = 'home'
+// }
+
+
 </script>
