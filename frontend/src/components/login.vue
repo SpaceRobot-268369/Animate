@@ -3,15 +3,15 @@
     <div class="login-left">
       <div class="login-card">
         <img src="/logo.webp" alt="AniMate Logo" class="login-logo" />
-        <h2>Login to AniMate</h2>
-        <form @submit.prevent="handleSubmit" class="form-group">
-          <input v-model="email" type="email" placeholder="Email" />
-          <input v-model="password" type="password" placeholder="Password" />
-          <div class="btn-group">
-                <button type="submit" class="login">Log In</button>
-                <button type="button" @click="goToSignup" class="signup">Sign Up</button>
-          </div>
 
+        <h2>Log in to AniMate</h2>
+        <form @submit.prevent="handleSubmit" class="form-group">
+          <input v-model="email" type="email" placeholder="test123@gmail.com" />
+          <input v-model="password" type="password" placeholder="test456" />
+          <div class="btn-group">
+                <button id="user-login-button" type="submit" class="login">Log In</button>
+                <button id="user-signup-button" type="button" @click="goToSignup" class="signup">Sign Up</button>
+          </div>
 
         </form>
         <p class="guest-text" @click="enterAsGuest">Or visit as guest!</p>
@@ -38,6 +38,13 @@ function handleSubmit() {
     alert('Invalid login')
   }
 }
+
+
+function enterAsGuest() {
+  emit('loginSuccess') // for testing, it should emit other event instead, such as "loginAsGuest"
+}
+
+
 </script>
 
 <style scoped>

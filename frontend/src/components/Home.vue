@@ -9,18 +9,44 @@
 
     <main class="home-main">
       <section class="cards">
-        <div class="card" v-for="n in 3" :key="n">
-          <h3>Feature {{ n }}</h3>
-          <p>This is a sample feature section.</p>
+        <h2>Daily Recommendation</h2>
+        <div class="card">
+          <img src="http://www.example.com" alt="example image 1" />
+          <img src="http://www.example.com" alt="example image 2" />
+          <img src="http://www.example.com" alt="example image 2" />
         </div>
+
+        <h2>Animation</h2>
+        <h3>Weekly</h3>
+        <div class="card">
+          <img src="http://www.example.com" alt="example image 1" />
+          <img src="http://www.example.com" alt="example image 2" />
+          <img src="http://www.example.com" alt="example image 2" />
+        </div>
+
+        <h3>The best of the year</h3>
+        <div class="card">
+          <img src="http://www.example.com" alt="example image 1" />
+          <img src="http://www.example.com" alt="example image 2" />
+          <img src="http://www.example.com" alt="example image 2" />
+        </div>
+
+        <h2>Anime Roles</h2>
+        <div class="card">
+          <img src="http://www.example.com" alt="example image 1" />
+          <img src="http://www.example.com" alt="example image 2" />
+          <img src="http://www.example.com" alt="example image 2" />
+        </div>
+
+
       </section>
     </main>
   </div>
 </template>
 
+
 <script setup>
 import { ref } from 'vue'
-
 
 const isGuest = ref(false)       // if guest
 const username = ref('NekoUser') // for testing

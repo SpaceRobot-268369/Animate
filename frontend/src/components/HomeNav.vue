@@ -1,25 +1,41 @@
 <template>
   <nav class="nav-bar">
-    <div class="nav-logo">AniMate</div>
+    <div class="nav-logo">
+
+      <a href="/"><img id="nav_web_logo" src="/logo.webp" alt="This is a web logo"></a>
+      <!-- <img id="nav_web_logo" src="/logo.webp" alt="This is a web logo"> -->
+       <a href="/"><span>AniMate</span></a>
+      <!-- <span>AniMate</span> -->
+
+    </div>
 
     <ul class="nav-menu">
       <li class="nav-item">
         <span>Home</span>
       </li>
 
+      <li class="nav-item">
+        <span>Chatting Room</span>
+      </li>
+
       <li class="nav-item dropdown">
         <span>Explore ▾</span>
         <ul class="dropdown-menu">
           <li><a href="#">Characters</a></li>
-          <li><a href="#">Quotes</a></li>
-          <li><a href="#">Images</a></li>
+          <li><a href="#">Roles</a></li>
+          <li><a href="#">Chance Meeting</a></li> <!-- this is a random display of characters or roles page -->
         </ul>
       </li>
 
+      <li class="nav-item">
+        <span>About</span>
+      </li>
+
       <li class="nav-item dropdown">
-        <span>Profile ▾</span>
+        <img id="user_profile_img" src="http://example.com" alt="This is a profile image" />
+        <!-- <span>Profile ▾</span> -->
         <ul class="dropdown-menu">
-          <li><a href="#">Account</a></li>
+          <li><a href="#">My Account</a></li>
           <li><a href="#">Settings</a></li>
           <li><a href="#">Logout</a></li>
         </ul>
