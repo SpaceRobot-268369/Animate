@@ -9,6 +9,12 @@
 
     </div>
 
+    <div>
+      <!-- <textarea name="search" id="" placeholder="type here"></textarea> -->
+      <input type="text" id="search_input" v-model="search_input" placeholder="Search..." />
+      <button id="search_button" @click="handleSearch">Search</button>
+    </div>
+
     <ul class="nav-menu">
       <li class="nav-item">
         <span>Home</span>
@@ -47,3 +53,15 @@
 <style scoped>
 @import './HomeNav.css';
 </style>
+
+<script setup>
+import { ref } from 'vue'
+const search_input = ref('') // for testing
+
+function handleSearch() {
+  // Handle search logic here, not yet implemented
+  console.log('Searching for:', search_input.value)
+}
+
+
+</script>
