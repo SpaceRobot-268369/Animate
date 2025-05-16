@@ -10,10 +10,10 @@
 
 <script setup>
 import { ref } from 'vue'
-import Login from './components/Login.vue'
+import Login from './components/login.vue'
 import Home from './components/Home.vue'
 import HomeNav from './components/HomeNav.vue'
-import Footer from './components/Footer.vue'
+import Footer from './components/footer.vue'
 
 
 const currentPage = ref('login') //
