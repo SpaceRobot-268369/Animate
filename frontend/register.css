@@ -1,147 +1,127 @@
-body, html {
+body {
     margin: 0;
     padding: 0;
-    font-family: sans-serif;
-    background: #f5f3ff;
-    height: 100%;
+    background: linear-gradient(to bottom right, #f7eaff, #e0d7ff);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
   }
   
   .container {
     display: flex;
-    height: 100vh;
+    justify-content: center;
+    width: 100%;
   }
   
-  .login-box {
-    flex: 1;
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(to bottom right, #f3e8ff, #fce7f3);
+  .form-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
   }
   
   .logo {
-    width: 400px;
+    height: 90px;
+    margin-bottom: 10px;
+  }
+  
+  h2 {
+    margin-bottom: 25px;
+    font-size: 22px;
+    color: #5d3eff;
+  }
+  
+  form input[type="text"],
+  form input[type="email"],
+  form input[type="password"],
+  form input[type="file"],
+  form input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  
+  button {
+    width: 100%;
+    padding: 14px;
+    background: #7d47f4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  button:hover {
+    background: #5d3eff;
+  }
+  
+  .captcha-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 20px;
   }
   
-  form {
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* ← 关键居中对齐 */
-  }
-  
-  input {
-    width: 100%; /* 保持宽度 */
-    max-width: 260px;
-    margin-bottom: 12px;
-    padding: 10px;
+  .captcha-box,
+  .captcha-input {
+    width: 180px;
+    height: 50px;
+    font-size: 18px;
     border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 14px;
+    box-sizing: border-box;
   }
   
-  button {
-    padding: 10px 20px;
-    background-color: #7c3aed;
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 10px;
-    /* ↓ 让按钮内容本身居中 */
-    text-align: center;
-  }
-  
-  
-  input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-  }
-  
-  button {
-    width: 100%;
-    padding: 12px;
-    background-color: #7c3aed;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 16px;
-  }
-  
-  .image-box {
-    flex: 1;
-    background: #fff;
+  .captcha-box {
+    width: 180px;
+    height: 50px;
+    font-size: 18px;
+    background-color: #eee1fc;
+    color: #5d3eff;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 8px;
+    font-weight: bold;
+    box-sizing: border-box;
   }
   
-  #neko-card img {
-    max-width: 90%;
-    border-radius: 12px;
+  
+  .captcha-input {
+    width: 180px; /* 加上这一行 */
+    height: 50px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 2px solid #5d3eff;
+    padding: 0 12px;
+    box-sizing: border-box;
   }
   
-  .link {
-    margin-top: 10px;
-    text-align: center;
+  
+  
+  .back-link {
     display: block;
-    color: #6b21a8;
-    text-decoration: underline;
-    cursor: pointer;
+    margin-top: 14px;
+    color: #5d3eff;
+    text-decoration: none;
+    font-size: 14px;
   }
 
-  body {
-    background: #fdf4ff;
-    font-family: sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+  form input {
+    box-sizing: border-box;
   }
   
-  .container {
-    background: white;
-    padding: 2rem;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    width: 360px;
-    text-align: center;
-  }
-  
-  input {
-    width: 100%;
-    padding: 10px;
-    margin: 8px 0;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    font-size: 14px;
-  }
-  
-  button {
-    width: 100%;
-    padding: 12px;
-    background-color: #7c3aed;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  
-  .captcha-container {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
-  }
   
