@@ -18,10 +18,12 @@
         <input type="password" placeholder="Re-enter the Password" required />
         <input type="file" />
         
-        <div class="captcha-row">
-            <div class="captcha-box">vpVek</div>
-            <input type="text" placeholder="Enter captcha" class="captcha-input" />
+        <div class="captcha-group">
+            <canvas id="captcha" width="120" height="40" title="Click to refresh" style="cursor: pointer; border-radius: 6px; background-color: #eee1fc;"></canvas>
+            <input type="text" id="captcha-input" class="captcha-input" placeholder="Enter CAPTCHA" required />
           </div>
+          
+          
           
 
         <button type="submit">Register</button>
@@ -31,3 +33,5 @@
   </div>
 </body>
 </html>
+
+<script src="register.js"></script>

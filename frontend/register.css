@@ -26,7 +26,7 @@ body {
   }
   
   .logo {
-    height: 90px;
+    height: 200px;
     margin-bottom: 10px;
   }
   
@@ -68,13 +68,14 @@ body {
     background: #5d3eff;
   }
   
-  .captcha-row {
+  .captcha-group {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 20px;
   }
+  
   
   .captcha-box,
   .captcha-input {
@@ -97,6 +98,7 @@ body {
     border-radius: 8px;
     font-weight: bold;
     box-sizing: border-box;
+    padding: 0 12px;
   }
   
   
@@ -124,4 +126,10 @@ body {
     box-sizing: border-box;
   }
   
+  #captcha {
+    display: block;
+    margin: 0 auto;
+    border: 2px solid #5d3eff;
+    padding: 4px;
+  }
   

@@ -1,13 +1,21 @@
-const captchaText = generateCaptcha();
-
+let captchaText = generateCaptcha(); // 可变
 drawCaptcha(captchaText);
 
+// 点验证码自动刷新
+document.getElementById('captcha').addEventListener('click', () => {
+  captchaText = generateCaptcha();
+  drawCaptcha(captchaText);
+});
+
+// 表单提交验证
 document.getElementById('register-form').addEventListener('submit', function (e) {
   e.preventDefault();
   const userCaptcha = document.getElementById('captcha-input').value.trim();
 
   if (userCaptcha !== captchaText) {
     alert('❌ CAPTCHA incorrect! Try again.');
+    captchaText = generateCaptcha(); // 错误时刷新
+    drawCaptcha(captchaText);
     return;
   }
 
@@ -15,7 +23,7 @@ document.getElementById('register-form').addEventListener('submit', function (e)
   // TODO: 发送 AJAX 请求到服务器进行注册
 });
 
-// 随机验证码生成（4个字母+数字）
+// 随机验证码生成
 function generateCaptcha() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
   let code = '';
@@ -25,6 +33,7 @@ function generateCaptcha() {
   return code;
 }
 
+// 绘图
 function drawCaptcha(text) {
   const canvas = document.getElementById('captcha');
   const ctx = canvas.getContext('2d');
