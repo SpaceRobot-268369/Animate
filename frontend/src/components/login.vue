@@ -26,7 +26,7 @@
 <script setup>
 import { ref, onMounted} from 'vue'
 import NekoCard from './nekocard.vue'
-const emit = defineEmits(['loginSuccess'])
+// const emit = defineEmits(['loginSuccess'])
 const email = ref('')
 const password = ref('')
 
