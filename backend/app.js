@@ -2,25 +2,46 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var cors = require('cors');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var apiRouter = require('./routes/api');
-var cors = require('cors');
-const db = require('./db');
+const db = require('./routes/db');
 
 var app = express();
+
 app.use(cors({
   origin: 'http://localhost:5173',
   credentials: true
 }));
-
 
 // database setup
 app.use((req, res, next) => {
     req.db = db;
     next();
   });
+
+// check if the database connection is successful
+var count = 0;
+app.use('/', async (req, res, next) => {
+  if (count === 0) {
+      try {
+        // Run SHOW TABLES query
+        const [rows] = await req.db.query('SHOW TABLES');
+        // Extract table names
+        // const tables = rows.map(row => Object.values(row)[0]);
+        // res.json({ success: true, tables });
+        console.log('successfully connected to the database, current tables in the database are:', rows);
+      } catch (err) {
+        console.error('Database error:', err);
+        res.status(500).json({ success: false, message: 'Database error' });
+        console.log('if u see this message on the local machine, please check if the SSH tunnel for the database is running');
+      }
+      count = count + 1;
+  }
+  next()
+});
 
 app.use(logger('dev'));
 app.use(express.json());
