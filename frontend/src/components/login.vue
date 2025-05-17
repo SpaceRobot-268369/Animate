@@ -3,18 +3,17 @@
     <div class="login-left">
       <div class="login-card">
         <img src="/logo.webp" alt="AniMate Logo" class="login-logo" />
-
         <h2>Log in to AniMate</h2>
         <form @submit.prevent="handleSubmit" class="form-group">
           <input v-model="email" type="email" placeholder="test123@gmail.com" />
           <input v-model="password" type="password" placeholder="test456" />
           <div class="btn-group">
                 <button id="user-login-button" type="submit" class="login">Log In</button>
-                <button id="user-signup-button" type="button" @click="goToSignup" class="signup">Sign Up</button>
+                <a href="/signup"><button id="user-signtton" type="button" class="signup">Sign Up</button></a>
           </div>
 
         </form>
-        <p class="guest-text" @click="enterAsGuest">Or visit as guest!</p>
+        <a href="/" class="guest-text">Or visit as guest!</a>
       </div>
     </div>
     <div class="login-right">
@@ -25,7 +24,7 @@
 
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted} from 'vue'
 import NekoCard from './nekocard.vue'
 const emit = defineEmits(['loginSuccess'])
 const email = ref('')
@@ -41,37 +40,40 @@ const password = ref('')
 // }
 
 
+onMounted(() => {
+  document.title = 'AniMate - Login'
+})
+
 
 async function handleSubmit() {
   try {
     console.log('Trying login with:', email.value, password.value)
-    const res = await fetch('http://localhost:3000/api/login', {
+    await fetch('http://localhost:3000/api/auth/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
       credentials: 'include',
       body: JSON.stringify({
-        email: email.value,
+        username: email.value,
         password: password.value
       })
     })
-
+    const res = await fetch('http://localhost:3000/api/auth/status', {
+      method: 'GET',
+      credentials: 'include'
+    })
     const data = await res.json()
-    if (res.ok && data.success) {
-      emit('loginSuccess')
+    if (data.loggedIn) {
+      console.log('Login successful')
+      window.location.href = '/home'
     } else {
-      alert(data.message || 'Invalid login')
+      alert('Incorrect email or password. Login failed. Please try again.')
     }
-  } catch (err) {
-    console.error(err)
-    alert('Incorrect email or password. Login failed. Please try again.')
   }
-}
-
-
-function enterAsGuest() {
-  emit('loginSuccess') // for testing, it should emit other event instead, such as "loginAsGuest"
+  catch (err) {
+    console.error(err)
+  }
 }
 
 

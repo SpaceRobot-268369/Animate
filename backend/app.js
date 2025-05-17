@@ -45,6 +45,7 @@ app.use('/', async (req, res, next) => {
 });
 
 app.use(cookieParser());
+
 // session setup
 app.use(session({
   secret: 'asdhfniuwena123y',
@@ -57,6 +58,17 @@ app.use(session({
     secure: false // set to true if using HTTPS
   }
 }));
+
+app.use(function(req, res, next) {
+  if (req.session.user) {
+    console.log('User is logged in:', req.session.user);
+  }
+  else {
+    req.session.user = "guest";
+    console.log('User is not logged in, login as guest');
+  }
+  next();
+})
 
 
 

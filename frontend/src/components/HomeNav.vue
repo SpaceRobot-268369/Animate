@@ -37,7 +37,7 @@
         <a href="/about">About</a>
       </li>
 
-      <li class="nav-item dropdown">
+      <li v-if="username!=='guest'" class="nav-item dropdown">
         <img id="user_profile_img" src="http://example.com" alt="This is a profile image" />
         <!-- <span>Profile ▾</span> -->
         <ul class="dropdown-menu">
@@ -45,6 +45,10 @@
           <li><a href="#">Settings</a></li>
           <li><a href="#">Logout</a></li>
         </ul>
+      </li>
+
+      <li v-if="username ==='guest'" class="nav-item dropdown">
+        <a href="/login"><button type="button">log in</button></a>
       </li>
     </ul>
   </nav>
@@ -58,13 +62,39 @@
 
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 const search_input = ref('') // for testing
 
 function handleSearch() {
   // Handle search logic here, not yet implemented
   console.log('Searching for:', search_input.value)
 }
+
+
+const isGuest = ref(false)       // if guest
+const username = ref('guest') // for testing
+
+onMounted(() => {
+  fetch('http://localhost:3000/api/auth/status', {
+    method: 'GET',
+    credentials: 'include' // important to send session cookie
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.loggedIn) {
+        isGuest.value = false;
+        username.value = data.user;
+        console.log('✅ Logged in as:', username.value);
+      } else {
+        isGuest.value = true;
+        console.log('⚠️ Not logged in');
+      }
+    })
+    .catch(err => {
+      console.error('❌ Failed to fetch login status:', err);
+    });
+});
+
 
 
 </script>

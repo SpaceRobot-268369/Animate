@@ -53,8 +53,9 @@ router.post('/auth/login', (req, res) => {
   console.log('Session before setting:', req.session);  // 👈 Add this
   const { username, password } = req.body;
   console.log('Login attempt:', username, password);
+
   // Normally you'd check DB here
-  if (username === 'admin' && password === '1234') {
+  if (username === 'test123@gmail.com' && password === 'test456') {
     req.session.user = { username };
     res.json({ success: true });
   } else {
@@ -74,16 +75,12 @@ router.post('/auth/logout', (req, res) => {
 
 // Login status check
 router.get('/auth/status', (req, res) => {
-  if (req.session && req.session.user) {
+  if (req.session.user !== "guest") {
     res.json({ loggedIn: true, user: req.session.user });
   } else {
-    res.json({ loggedIn: false });
+    res.json({ loggedIn: false, user: req.session.user });
   }
 });
-
-
-
-
 
 
 

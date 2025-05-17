@@ -46,10 +46,37 @@
 
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue';
+
 
 const isGuest = ref(false)       // if guest
-const username = ref('NekoUser') // for testing
+const username = ref('guest') // for testing
+
+
+onMounted(() => {
+  fetch('http://localhost:3000/api/auth/status', {
+    method: 'GET',
+    credentials: 'include' // important to send session cookie
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.loggedIn) {
+        isGuest.value = false;
+        username.value = data.user;
+        console.log('✅ Logged in as:', username.value);
+      } else {
+        isGuest.value = true;
+        console.log('⚠️ Not logged in');
+      }
+    })
+    .catch(err => {
+      console.error('❌ Failed to fetch login status:', err);
+    });
+});
+
+
+
+
 </script>
 
 <style scoped>
