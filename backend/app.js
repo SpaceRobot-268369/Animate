@@ -3,6 +3,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var cors = require('cors');
+var session = require('express-session');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -43,10 +44,26 @@ app.use('/', async (req, res, next) => {
   next()
 });
 
+app.use(cookieParser());
+// session setup
+app.use(session({
+  secret: 'asdhfniuwena123y',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    maxAge: 1000 * 60 * 60, // 1 hour
+    sameSite: 'lax', // important for local development
+    secure: false // set to true if using HTTPS
+  }
+}));
+
+
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);

@@ -48,4 +48,48 @@ router.post('/login', function(req, res) {
 
 
 
+
+router.post('/auth/login', (req, res) => {
+  console.log('Session before setting:', req.session);  // 👈 Add this
+  const { username, password } = req.body;
+  console.log('Login attempt:', username, password);
+  // Normally you'd check DB here
+  if (username === 'admin' && password === '1234') {
+    req.session.user = { username };
+    res.json({ success: true });
+  } else {
+    console.log('Invalid credentials');
+    res.status(401).json({ error: 'Invalid credentials' });
+  }
+  console.log('Session after setting:', req.session);  // 👈 Add this
+});
+
+// Logout
+router.post('/auth/logout', (req, res) => {
+  req.session.destroy(() => {
+    res.clearCookie('connect.sid');
+    res.json({ success: true });
+  });
+});
+
+// Login status check
+router.get('/auth/status', (req, res) => {
+  if (req.session && req.session.user) {
+    res.json({ loggedIn: true, user: req.session.user });
+  } else {
+    res.json({ loggedIn: false });
+  }
+});
+
+
+
+
+
+
+
+
+
+
+
+
 module.exports = router;
