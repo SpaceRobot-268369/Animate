@@ -1,29 +1,54 @@
-let captchaText = generateCaptcha(); // 可变
+let captchaText = generateCaptcha();
 drawCaptcha(captchaText);
 
-// 点验证码自动刷新
 document.getElementById('captcha').addEventListener('click', () => {
   captchaText = generateCaptcha();
   drawCaptcha(captchaText);
 });
 
-// 表单提交验证
-document.getElementById('register-form').addEventListener('submit', function (e) {
+document.getElementById('register-form').addEventListener('submit', async function (e) {
   e.preventDefault();
   const userCaptcha = document.getElementById('captcha-input').value.trim();
 
   if (userCaptcha !== captchaText) {
     alert('❌ CAPTCHA incorrect! Try again.');
-    captchaText = generateCaptcha(); // 错误时刷新
+    captchaText = generateCaptcha();
     drawCaptcha(captchaText);
     return;
   }
 
-  alert('✅ Registration successful (client-side)!');
-  // TODO: 发送 AJAX 请求到服务器进行注册
+  const form = e.target;
+  const formData = new FormData(form);
+
+  const password = form.querySelector('[name="password"]').value;
+  const confirm = form.querySelector('[name="confirmPassword"]').value;
+  if (password !== confirm) {
+    alert('❌ Passwords do not match!');
+    return;
+  }
+
+  try {
+    const response = await fetch('http://localhost:5000/api/auth/register', {
+      method: 'POST',
+      body: formData,
+    });
+
+    const result = await response.json();
+    if (response.ok) {
+      alert('✅ Registered successfully!');
+      window.location.href = 'index.html';
+    } else {
+      alert('⚠️ Register failed: ' + result.error);
+      captchaText = generateCaptcha();
+      drawCaptcha(captchaText);
+    }
+  } catch (err) {
+    console.error('Registration error:', err);
+    alert('❌ Failed to connect to server.');
+  }
 });
 
-// 随机验证码生成
+// 生成和绘制 CAPTCHA 的代码保留不变：
 function generateCaptcha() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
   let code = '';
@@ -33,14 +58,11 @@ function generateCaptcha() {
   return code;
 }
 
-// 绘图
 function drawCaptcha(text) {
   const canvas = document.getElementById('captcha');
   const ctx = canvas.getContext('2d');
-
   ctx.fillStyle = '#f3e8ff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-
   ctx.font = '24px sans-serif';
   ctx.fillStyle = '#7c3aed';
   ctx.fillText(text, 10, 30);
