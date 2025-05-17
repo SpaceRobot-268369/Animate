@@ -43,11 +43,4 @@ const showLayoutComponents = computed(() => currentComponent.value === home_page
 
 
 
-
-
-// function goToHome() {
-//   currentPage.value = 'home'
-// }
-
-
 </script>
