@@ -55,7 +55,7 @@ async function handleSubmit() {
       },
       credentials: 'include',
       body: JSON.stringify({
-        username: email.value,
+        email: email.value,
         password: password.value
       })
     })

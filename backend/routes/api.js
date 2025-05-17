@@ -38,48 +38,108 @@ router.get('/test-db', async (req, res) => {
 
 
 
-// this is the test for the login
-router.post('/login', function(req, res) {
-  console.log('login request received');
-  console.log('Email:', req.body.email);
-  console.log('Password:', req.body.password);
-  res.json({ success: true, message: 'Login success' });
-});
+// this is the test for the login, not useful
+// router.post('/login', function(req, res) {
+//   console.log('login request received');
+//   console.log('Email:', req.body.email);
+//   console.log('Password:', req.body.password);
+//   res.json({ success: true, message: 'Login success' });
+// });
 
 
 
 
-router.post('/auth/login', (req, res) => {
-  console.log('Session before setting:', req.session);  // 👈 Add this
-  const { username, password } = req.body;
-  console.log('Login attempt:', username, password);
+// signup route
+router.post('/auth/signup', async (req, res) => {
+  try {
+    const { username, email, password, confirmPassword, avatar } = req.body;
+    if (!username || !email || !password || !confirmPassword) {
+      return res.status(400).json({ error: 'All fields are required.' });
+    }
+    if (password !== confirmPassword) {
+      return res.status(400).json({ error: 'Passwords do not match.' });
+    }
+    // Check if username or email already exists
+    const [existing] = await req.db.query(
+      'SELECT * FROM users WHERE username = ? OR email = ?',
+      [username, email]
+    );
+    if (existing.length > 0) {
+      return res.status(409).json({ error: 'Username or email already taken.' });
+    }
 
-  // Normally you'd check DB here
-  if (username === 'test123@gmail.com' && password === 'test456') {
-    req.session.user = { username };
-    res.json({ success: true });
-  } else {
-    console.log('Invalid credentials');
-    res.status(401).json({ error: 'Invalid credentials' });
+
+    await req.db.query(
+      'INSERT INTO users (username, email, password, avatar) VALUES (?, ?, ?, ?)',
+      [username, email, password, avatar]
+    );
+
+    req.session.user = { username, avatar };
+    res.json({ success: true, message: 'Registered successfully', user: { username, avatar } });
+  } catch (err) {
+    console.error('Register error:', err);
+    res.status(500).json({ error: 'Server error' });
   }
-  console.log('Session after setting:', req.session);  // 👈 Add this
 });
 
-// Logout
-router.post('/auth/logout', (req, res) => {
-  req.session.destroy(() => {
-    res.clearCookie('connect.sid');
-    res.json({ success: true });
-  });
+
+
+
+
+router.post('/auth/login', async (req, res) => {
+  console.log(req.body)
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required.' });
+    }
+
+    const [results] = await req.db.query(
+      'SELECT username, avatar FROM users WHERE email = ? AND password = ?',
+      [email, password]
+    );
+
+    if (results.length === 1) {
+      const user = results[0];
+      req.session.user = {
+        username: user.username,
+        avatar: user.avatar,
+      };
+      res.json({ success: true, user: req.session.user });
+    } else {
+      res.status(401).json({ error: 'Invalid email or password.' });
+    }
+  } catch (err) {
+    console.error('Login DB check error:', err);
+    res.status(500).json({ error: 'Internal server error.' });
+  }
 });
 
-// Login status check
+
+
+
+
+// login status check
 router.get('/auth/status', (req, res) => {
   if (req.session.user !== "guest") {
     res.json({ loggedIn: true, user: req.session.user });
   } else {
     res.json({ loggedIn: false, user: req.session.user });
   }
+});
+
+
+
+
+
+
+// logout route, destroy the session
+router.get('/auth/logout', (req, res) => {
+  req.session.destroy(() => {
+    res.clearCookie('connect.sid');
+    res.json({ success: true });
+  });
 });
 
 

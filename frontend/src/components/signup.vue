@@ -8,7 +8,8 @@
         <input v-model="form.email" type="email" name="email" placeholder="Email" required />
         <input v-model="form.password" type="password" name="password" placeholder="Password" required />
         <input v-model="form.confirmPassword" type="password" name="confirmPassword" placeholder="Re-enter the Password" required />
-        <input ref="avatar" type="file" name="avatar" accept="image/*" />
+        <p>select ur avatar</p>
+        <input ref="avatar" type="file" name="avatar" accept="image/*"/>
 
         <div class="captcha-group">
           <canvas
@@ -33,6 +34,15 @@
     </div>
   </div>
 </template>
+
+<script setup>
+import { onMounted } from 'vue';
+
+onMounted(() => {
+  document.title = 'AniMate - signup'
+})
+</script>
+
 
 <script>
 export default {
@@ -74,6 +84,7 @@ export default {
       this.captchaText = this.generateCaptcha();
       this.drawCaptcha(this.captchaText);
     },
+
     async handleSubmit() {
       if (this.form.captchaInput.trim() !== this.captchaText) {
         alert('❌ CAPTCHA incorrect! Try again.');
@@ -86,32 +97,73 @@ export default {
         return;
       }
 
-      const formData = new FormData();
-      formData.append('username', this.form.username);
-      formData.append('email', this.form.email);
-      formData.append('password', this.form.password);
-      formData.append('confirmPassword', this.form.confirmPassword);
-      if (this.$refs.avatar.files[0]) {
-        formData.append('avatar', this.$refs.avatar.files[0]);
-      }
+    //   const formData = new FormData();
+    //   formData.append('username', this.form.username);
+    //   formData.append('email', this.form.email);
+    //   formData.append('password', this.form.password);
+    //   formData.append('confirmPassword', this.form.confirmPassword);
+      
+    //   if (this.$refs.avatar.files[0]) {
+    //     const file = this.$refs.avatar.files[0];
+    //     formData.append('avatar', file.name);
+    //   }
+
+      const body = {
+        username: this.form.username,
+        email: this.form.email,
+        password: this.form.password,
+        confirmPassword: this.form.confirmPassword,
+        avatar: this.$refs.avatar.files[0]?.name || '',
+      };
+
 
       try {
-        const response = await fetch('http://localhost:5000/api/auth/register', {
-          method: 'POST',
-          body: formData,
+        const response = await fetch('http://localhost:3000/api/auth/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(body),
         });
 
         const result = await response.json();
         if (response.ok) {
           alert('✅ Registered successfully!');
-          this.$router.push('/');
+
+          await fetch('http://localhost:3000/api/auth/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            credentials: 'include',
+            body: JSON.stringify({
+              email: this.form.email,
+              password: this.form.password
+            })
+          });
+
+
+
+            fetch('http://localhost:3000/api/auth/status', {
+                method: 'GET',
+                credentials: 'include' // important to send session cookie
+            })
+                .then(res => res.json())
+                .then(data => {
+                if (data.user.username === this.form.username) {
+                    // User is logged in
+                    window.location.href = '/home';
+
+                }
+                })
+
         } else {
           alert('⚠️ Register failed: ' + result.error);
           this.refreshCaptcha();
         }
+
       } catch (err) {
         console.error('Registration error:', err);
-        alert('❌ Failed to connect to server.');
       }
     },
   },
