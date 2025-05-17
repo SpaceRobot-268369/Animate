@@ -23,6 +23,7 @@
   </div>
 </template>
 
+
 <script setup>
 import { ref } from 'vue'
 import NekoCard from './nekocard.vue'
@@ -31,11 +32,40 @@ const email = ref('')
 const password = ref('')
 
 
-function handleSubmit() {
-  if (email.value === 'test123@gmail.com' && password.value === 'test456') {
-    emit('loginSuccess')
-  } else {
-    alert('Invalid login')
+// function handleSubmit() {
+//   if (email.value === 'test123@gmail.com' && password.value === 'test456') {
+//     emit('loginSuccess')
+//   } else {
+//     alert('Invalid login')
+//   }
+// }
+
+
+
+async function handleSubmit() {
+  try {
+    console.log('Trying login with:', email.value, password.value)
+    const res = await fetch('http://localhost:3000/api/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      credentials: 'include',
+      body: JSON.stringify({
+        email: email.value,
+        password: password.value
+      })
+    })
+
+    const data = await res.json()
+    if (res.ok && data.success) {
+      emit('loginSuccess')
+    } else {
+      alert(data.message || 'Invalid login')
+    }
+  } catch (err) {
+    console.error(err)
+    alert('Incorrect email or password. Login failed. Please try again.')
   }
 }
 

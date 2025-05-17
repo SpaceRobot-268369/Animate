@@ -17,11 +17,11 @@
 
     <ul class="nav-menu">
       <li class="nav-item">
-        <span>Home</span>
+        <a href="/">Home</a>
       </li>
 
       <li class="nav-item">
-        <span>Chatting Room</span>
+        <a href="/chatting_room">Chatting Room</a>
       </li>
 
       <li class="nav-item dropdown">
@@ -34,7 +34,7 @@
       </li>
 
       <li class="nav-item">
-        <span>About</span>
+        <a href="/about">About</a>
       </li>
 
       <li class="nav-item dropdown">
@@ -50,9 +50,12 @@
   </nav>
 </template>
 
+
+
 <style scoped>
 @import './HomeNav.css';
 </style>
+
 
 <script setup>
 import { ref } from 'vue'

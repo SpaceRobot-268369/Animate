@@ -1,13 +1,20 @@
-<html>
-
+<html lang="en">
 <head>
-  <title>Express</title>
+  <title>Console Logs</title>
   <link rel="stylesheet" href="/stylesheets/style.css">
+  <script>
+    async function fetchLogs() {
+      const response = await fetch('/logs');
+      const logs = await response.text();
+      document.getElementById('log-container').textContent = logs;
+    }
+
+    setInterval(fetchLogs, 1000); // refresh logs every 1s
+    window.onload = fetchLogs;
+  </script>
 </head>
-
 <body>
-  <h1>Express</h1>
-  <p>Welcome to Express</p>
+  <h1>Console Logs</h1>
+  <pre id="log-container" style="background:#000; color:#0f0; padding:10px; height:80vh; overflow:auto;"></pre>
 </body>
-
 </html>
