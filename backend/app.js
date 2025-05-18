@@ -13,7 +13,7 @@ const db = require('./routes/db');
 var app = express();
 
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: 'http://139.84.201.140:5173',
   credentials: true
 }));
 

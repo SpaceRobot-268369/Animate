@@ -85,7 +85,7 @@ function handleSearch() {
 
 const handleLogout = async () => {
   try {
-    const res = await fetch('http://localhost:3000/api/auth/logout', {
+    const res = await fetch('http://139.84.201.140:3000/api/auth/logout', {
       method: 'GET',
       credentials: 'include', // important to include session cookie
     });
@@ -106,7 +106,7 @@ const isGuest = ref(false)       // if guest
 const username = ref('guest') // for testing
 
 onMounted(() => {
-  fetch('http://localhost:3000/api/auth/status', {
+  fetch('http://139.84.201.140:3000/api/auth/status', {
     method: 'GET',
     credentials: 'include' // important to send session cookie
   })
@@ -119,7 +119,7 @@ onMounted(() => {
 
         
         // Fetch user profile image if available
-        fetch('http://localhost:3000/api/get_avatar', {
+        fetch('http://139.84.201.140:3000/api/get_avatar', {
           credentials: 'include'
         })
           .then(res => res.blob())

@@ -16,7 +16,7 @@ const mysql = require('mysql2/promise');
 const db = mysql.createPool({
   host: '127.0.0.1',
   user: 'myuser',
-  port: 3307, // ‼️ this needs to be changed to 3306 for the production version, since the actual database port on the server is 3306
+  port: 3306, // ‼️ this needs to be changed to 3306 for the production version, since the actual database port on the server is 3306
   password: `SJNQOIasdfng12390&^123`,
   database: 'myappdb'
 });
