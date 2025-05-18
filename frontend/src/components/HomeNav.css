@@ -35,8 +35,8 @@
   list-style: none;
   gap: 2rem;
   white-space: nowrap;         /* Prevent menu text from wrapping */
-  flex-wrap: nowrap;  
-  
+  flex-wrap: nowrap;
+
   /* text-align: center; */
 }
 
@@ -63,13 +63,14 @@
 
 
 .dropdown-menu {
-  /* display: none; */
+  display: none;
   position: absolute;
   top: 100%;
   /* left: 0; */
   margin-top: 10px;
   right: 0;
   left: auto;
+  margin-top: 8px;
   background: white;
   color: black;
   list-style: none;
@@ -77,7 +78,7 @@
   border-radius: 6px;
   padding: 0.5rem 0;
   box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-  z-index: 10;
+  z-index: 1000;
 }
 
 .dropdown-menu li {
@@ -113,4 +114,13 @@
 a {
   text-decoration: none;
   color: inherit;
+}
+
+
+.nav-item.dropdown {
+  position: relative;
+}
+
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block;
 }

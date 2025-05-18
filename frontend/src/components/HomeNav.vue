@@ -25,7 +25,7 @@
       </li>
 
       <li class="nav-item dropdown">
-        <span>Explore ▾</span>
+        <span class="dropdown-toggle">Explore ▾</span>
         <ul class="dropdown-menu">
           <li><a href="#">Characters</a></li>
           <li><a href="#">Roles</a></li>
