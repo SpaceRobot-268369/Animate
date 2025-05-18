@@ -42,6 +42,7 @@ const password = ref('')
 
 onMounted(() => {
   document.title = 'AniMate - Login'
+  
 })
 
 

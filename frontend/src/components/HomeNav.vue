@@ -75,7 +75,7 @@
 const showDropdown = ref(false);
 import { onMounted, ref } from 'vue'
 const search_input = ref('') // for testing
-const avatarSrc = ref('/default-avatar.png');
+const avatarSrc = ref('/guest.png');
 
 function handleSearch() {
   // Handle search logic here, not yet implemented
@@ -129,8 +129,6 @@ onMounted(() => {
           .catch(err => {
             console.error('❌ Failed to load avatar image:', err);
           });
-
-
 
       } else {
         isGuest.value = true;

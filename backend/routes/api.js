@@ -11,21 +11,6 @@ const path = require('path');
 const fs = require('fs');
 
 
-// var count = 0;
-
-
-
-// test for backend and frontend connection, not useful
-// router.use('/', function(req, res, next) {
-//     // console.log('request to the api received');
-//     console.log(`${count} request to the api received`);
-//     count = count + 1;
-//     var {email, password} = req.body;
-//     console.log('Email:', email);
-//     console.log('Password:', password);
-//     next(); 
-// });
-
 
 // this is the test route for the database connection
 // if successful, it will return the list of tables in the database
@@ -308,16 +293,28 @@ router.post('/upload/avatar', upload.single('avatar'), async (req, res) => {
 
 router.get('/get_avatar', (req, res) => {
   try {
-    if (!req.session?.user?.avatar) {
-      return res.status(401).json({ error: 'Not authenticated or avatar not set' });
+    if (!req.session?.user?.user_id) {
+      return res.status(401).json({ error: 'Not authenticated' });
     }
 
     const avatar = req.session.user.avatar;
     const avatarPath = path.join(__dirname, '../public/uploads/avatars', avatar);
-    res.sendFile(avatarPath);
+    // console.log("======================")
+    // console.log(avatar)
+    // console.log("======================")
+
+    if (avatar !== ''){
+      res.sendFile(avatarPath);
+    } else {
+      const guestAvatarPath = path.join(__dirname, '../public/uploads/guest.png');
+      res.sendFile(guestAvatarPath);
+    }
   } catch (err) {
     console.error('Get avatar error:', err);
-    res.status(500).json({ error: 'Failed to get avatar' });
+    console.log("sending guest avatar instead");
+    // res.status(500).json({ error: 'Failed to get avatar' });
+    const guestAvatarPath = path.join(__dirname, '../public/uploads/guest.png');
+    res.sendFile(guestAvatarPath);
   }
 });
 
