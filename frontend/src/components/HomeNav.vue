@@ -48,7 +48,7 @@
 
       <li v-if="username !== 'guest'" class="nav-item">
         <div class="profile-wrapper" @click="showDropdown = !showDropdown">
-          <img id="user_profile_img" src="http://example.com" alt="Profile image" />
+          <img id="user_profile_img" :src="avatarSrc" alt="Profile image" />
           <ul class="dropdown-menu" v-show="showDropdown">
             <li><a href="#" @click.prevent="handleLogout">Logout</a></li>
             <li><a href="#">My Account</a></li>
@@ -75,6 +75,7 @@
 const showDropdown = ref(false);
 import { onMounted, ref } from 'vue'
 const search_input = ref('') // for testing
+const avatarSrc = ref('/default-avatar.png');
 
 function handleSearch() {
   // Handle search logic here, not yet implemented
@@ -115,6 +116,22 @@ onMounted(() => {
         isGuest.value = false;
         username.value = data.user;
         console.log('✅ Logged in as:', username.value);
+
+        
+        // Fetch user profile image if available
+        fetch('http://localhost:3000/api/get_avatar', {
+          credentials: 'include'
+        })
+          .then(res => res.blob())
+          .then(blob => {
+            avatarSrc.value = URL.createObjectURL(blob);
+          })
+          .catch(err => {
+            console.error('❌ Failed to load avatar image:', err);
+          });
+
+
+
       } else {
         isGuest.value = true;
         console.log('⚠️ Not logged in');
