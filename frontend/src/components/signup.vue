@@ -142,8 +142,6 @@ export default {
             })
           });
 
-
-
             fetch('http://localhost:3000/api/auth/status', {
                 method: 'GET',
                 credentials: 'include' // important to send session cookie
@@ -153,7 +151,6 @@ export default {
                 if (data.user.username === this.form.username) {
                     // User is logged in
                     window.location.href = '/home';
-
                 }
                 })
 

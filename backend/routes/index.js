@@ -13,10 +13,5 @@ router.get('/', function(req, res, next) {
 });
 
 
-router.get('/login', function(req, res, next) {
-  if(req.session.user == "guest") 
-    res.redirect('/home');
-  }
-);
 
 module.exports = router;
