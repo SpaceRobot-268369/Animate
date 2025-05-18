@@ -25,8 +25,8 @@
       </li>
 
       <li class="nav-item dropdown">
-        <span class="dropdown-toggle">Explore ▾</span>
-        <ul class="dropdown-menu">
+        <span class="dropdown-toggle" @click="toggleExplore" ref="exploreToggle">Explore ▼</span>
+        <ul class="dropdown-menu" v-show="showExplore" ref="exploreMenu">
           <li><a href="#">Characters</a></li>
           <li><a href="#">Roles</a></li>
           <li><a href="#">Chance Meeting</a></li> <!-- this is a random display of characters or roles page -->
@@ -73,9 +73,33 @@
 
 <script setup>
 const showDropdown = ref(false);
-import { onMounted, ref } from 'vue'
+import { onMounted, ref , onBeforeUnmount } from 'vue'
 const search_input = ref('') // for testing
 
+const showExplore = ref(false)
+const exploreMenu = ref(null)
+const exploreToggle = ref(null)
+
+function toggleExplore() {
+  showExplore.value = !showExplore.value
+}
+function handleClickOutside(event) {
+  if (
+    exploreMenu.value &&
+    exploreToggle.value &&
+    !exploreMenu.value.contains(event.target) &&
+    !exploreToggle.value.contains(event.target)
+  ) {
+    showExplore.value = false
+  }
+}
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 function handleSearch() {
   // Handle search logic here, not yet implemented
   console.log('Searching for:', search_input.value)
