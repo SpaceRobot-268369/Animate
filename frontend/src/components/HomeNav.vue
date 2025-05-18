@@ -49,6 +49,7 @@
       <li v-if="username !== 'guest'" class="nav-item">
         <div class="profile-wrapper" @click="showDropdown = !showDropdown">
           <img id="user_profile_img" :src="avatarSrc" alt="Profile image" />
+
           <ul class="dropdown-menu" v-show="showDropdown">
             <li><a href="#" @click.prevent="handleLogout">Logout</a></li>
             <li><a href="#">My Account</a></li>
