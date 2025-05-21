@@ -11,6 +11,8 @@ var apiRouter = require('./routes/api');
 const db = require('./routes/db');
 
 var app = express();
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, './views'));
 
 app.use(cors({
   origin: 'http://localhost:5173',
@@ -77,12 +79,12 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
-
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api', apiRouter);
+app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
+
+app.use(express.static(path.join(__dirname, 'public')));
 
 
 
