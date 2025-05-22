@@ -35,7 +35,7 @@ app.use('/', async (req, res, next) => {
         // Extract table names
         // const tables = rows.map(row => Object.values(row)[0]);
         // res.json({ success: true, tables });
-        console.log('successfully connected to the database, current tables in the database are:', rows);
+        console.log('successfully connected to the database');
       } catch (err) {
         console.error('Database error:', err);
         res.status(500).json({ success: false, message: 'Database error' });
