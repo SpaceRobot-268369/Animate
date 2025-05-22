@@ -54,7 +54,7 @@ const username = ref('guest') // for testing
 
 
 onMounted(() => {
-  fetch('http://localhost:3000/api/auth/status', {
+  fetch('http://139.84.201.140:3000/api/auth/status', {
     method: 'GET',
     credentials: 'include' // important to send session cookie
   })

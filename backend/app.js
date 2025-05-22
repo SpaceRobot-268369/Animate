@@ -13,7 +13,7 @@ const db = require('./routes/db');
 var app = express();
 
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: 'http://139.84.201.140:5173',
   credentials: true
 }));
 
@@ -78,6 +78,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
