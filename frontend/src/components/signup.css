@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #f7eaff, #e0d7ff);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  .container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .form-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+  }
+  
+  .logo {
+    height: 200px;
+    margin-bottom: 10px;
+  }
+  
+  h2 {
+    margin-bottom: 25px;
+    font-size: 22px;
+    color: #5d3eff;
+  }
+  
+  form input[type="text"],
+  form input[type="email"],
+  form input[type="password"],
+  form input[type="file"],
+  form input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+  
+  button {
+    width: 100%;
+    padding: 14px;
+    background: #7d47f4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  button:hover {
+    background: #5d3eff;
+  }
+  
+  .captcha-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  
+  .captcha-box,
+  .captcha-input {
+    width: 180px;
+    height: 50px;
+    font-size: 18px;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+  
+  .captcha-box {
+    width: 180px;
+    height: 50px;
+    font-size: 18px;
+    background-color: #eee1fc;
+    color: #5d3eff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: bold;
+    box-sizing: border-box;
+    padding: 0 12px;
+  }
+  
+  
+  .captcha-input {
+    width: 180px; /* 加上这一行 */
+    height: 50px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 2px solid #5d3eff;
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+  
+  
+  
+  .back-link {
+    display: block;
+    margin-top: 14px;
+    color: #5d3eff;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  form input {
+    box-sizing: border-box;
+  }
+  
+  #captcha {
+    display: block;
+    margin: 0 auto;
+    border: 2px solid #5d3eff;
+    padding: 4px;
+  }

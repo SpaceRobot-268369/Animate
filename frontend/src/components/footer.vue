@@ -1,0 +1,21 @@
+<template>
+    <footer class="site-footer">
+    <button>☀️/🌙</button>
+    <p>in the light mode, this button will display ☀️, otherwise 🌙. the web should be able to auto-detect the system setting</p>
+    <div class="footer-links">
+      <a href="#">About</a> |
+      <a href="#">Contact</a> |
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-copy">
+      © 2025 My Website. All rights reserved.
+    </div>
+
+  </footer>
+</template>
+
+
+<style scoped>
+@import './footer.css';
+</style>

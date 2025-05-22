@@ -1,0 +1,91 @@
+var express = require('express');
+var path = require('path');
+var cookieParser = require('cookie-parser');
+var logger = require('morgan');
+var cors = require('cors');
+var session = require('express-session');
+
+var indexRouter = require('./routes/index');
+var usersRouter = require('./routes/users');
+var apiRouter = require('./routes/api');
+const db = require('./routes/db');
+
+var app = express();
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, './views'));
+
+app.use(cors({
+  origin: 'http://localhost:5173',
+  credentials: true
+}));
+
+// database setup
+app.use((req, res, next) => {
+    req.db = db;
+    next();
+  });
+
+// check if the database connection is successful
+var count = 0;
+app.use('/', async (req, res, next) => {
+  if (count === 0) {
+      try {
+        // Run SHOW TABLES query
+        const [rows] = await req.db.query('SHOW TABLES');
+        // Extract table names
+        // const tables = rows.map(row => Object.values(row)[0]);
+        // res.json({ success: true, tables });
+        console.log('successfully connected to the database');
+      } catch (err) {
+        console.error('Database error:', err);
+        res.status(500).json({ success: false, message: 'Database error' });
+        console.log('if u see this message on the local machine, please check if the SSH tunnel for the database is running');
+      }
+      count = count + 1;
+  }
+  next()
+});
+
+app.use(cookieParser());
+
+// session setup
+app.use(session({
+  secret: 'asdhfniuwena123y',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    maxAge: 1000 * 60 * 60, // 1 hour
+    sameSite: 'lax', // important for local development
+    secure: false // set to true if using HTTPS
+  }
+}));
+
+
+app.use(function(req, res, next) {
+  if (req.session.user) {
+    console.log('User is logged in:', req.session.user);
+  }
+  else {
+    req.session.user = "guest";
+    console.log('User is not logged in, login as guest');
+  }
+  next();
+})
+
+
+
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+app.use('/', indexRouter);
+app.use('/users', usersRouter);
+app.use('/api', apiRouter);
+app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+
+
+module.exports = app;
