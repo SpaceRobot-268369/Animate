@@ -8,7 +8,7 @@ var session = require('express-session');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var apiRouter = require('./routes/api');
-const db = require('./routes/db');
+const {db, dbConfig} = require('./routes/db');
 
 var app = express();
 app.set('view engine', 'ejs');
@@ -22,6 +22,7 @@ app.use(cors({
 // database setup
 app.use((req, res, next) => {
     req.db = db;
+    // console.log(dbConfig.port)
     next();
   });
 

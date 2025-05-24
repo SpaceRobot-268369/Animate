@@ -1,4 +1,4 @@
-const e = require('express');
+// const e = require('express');
 var express = require('express');
 var router = express.Router();
 
@@ -27,16 +27,6 @@ router.get('/test-db', async (req, res) => {
     res.status(500).json({ success: false, message: 'Database error' });
   }
 });
-
-
-
-// this is the test for the login, not useful
-// router.post('/login', function(req, res) {
-//   console.log('login request received');
-//   console.log('Email:', req.body.email);
-//   console.log('Password:', req.body.password);
-//   res.json({ success: true, message: 'Login success' });
-// });
 
 
 
@@ -198,6 +188,59 @@ router.post('/upload/avatar', upload.single('avatar'), async (req, res) => {
 
 
 
+
+
+// // admin-only: initialize roles table with structure and default roles
+// router.get('/api', async (req, res) => {
+//   try {
+//     const createTableQuery = `
+//       CREATE TABLE IF NOT EXISTS roles (
+//         role_id INT AUTO_INCREMENT PRIMARY KEY,
+//         role_name VARCHAR(50) NOT NULL UNIQUE,
+//         level INT NOT NULL DEFAULT 1,
+//         can_manage_users BOOLEAN NOT NULL DEFAULT FALSE,
+//         can_manage_content BOOLEAN NOT NULL DEFAULT FALSE,
+//         can_access_admin_panel BOOLEAN NOT NULL DEFAULT FALSE,
+//         can_manage_roles BOOLEAN NOT NULL DEFAULT FALSE,
+//         description TEXT
+//       );
+//     `;
+
+//     const seedRolesQuery = `
+//       INSERT IGNORE INTO roles (role_name, level, can_manage_users, can_manage_content, can_access_admin_panel, can_manage_roles, description)
+//       VALUES
+//         ('User', 1, FALSE, FALSE, FALSE, FALSE, 'Regular user'),
+//         ('Moderator', 5, FALSE, TRUE, FALSE, FALSE, 'Can manage content like comments'),
+//         ('Admin', 10, TRUE, TRUE, TRUE, TRUE, 'Full administrative privileges');
+//     `;
+
+//     await req.db.query(createTableQuery);
+//     await req.db.query(seedRolesQuery);
+
+//     res.json({ success: true, message: 'Roles table created and seeded.' });
+//   } catch (err) {
+//     console.error('Roles init error:', err);
+//     res.status(500).json({ success: false, error: 'Failed to initialize roles table.' });
+//   }
+// });
+
+
+
+// // admin-only: add role_id column to users table
+// router.get('/alter-users-add-role', async (req, res) => {
+//   try {
+//     const alterQuery = `
+//       ALTER TABLE users
+//       ADD COLUMN role_id INT NOT NULL DEFAULT 1,
+//       ADD CONSTRAINT fk_role_id FOREIGN KEY (role_id) REFERENCES roles(role_id);
+//     `;
+//     await req.db.query(alterQuery);
+//     res.json({ success: true, message: 'role_id column added to users table.' });
+//   } catch (err) {
+//     console.error('Alter users error:', err);
+//     res.status(500).json({ success: false, error: 'Failed to add role_id to users table.' });
+//   }
+// });
 
 
 

@@ -8,12 +8,24 @@
     <% if (condition) { %>
         <h1>Database Established successfully </h1>
 
+        <h2>Current port on: <%= database_port %></h2>
+        <h2>Current port on: <%= database_name %></h2>
+
         <h2>Current database tables are:</h2>
         <ul>
             <% tables.forEach(function(table) { %>
                 <li><%= table %></li>
             <% }); %>
         </ul>
+
+        <h2>roles table data</h2>
+        <pre>+---------+-----------+-------+------------------+--------------------+------------------------+------------------+----------------------------------+
+| role_id | role_name | level | can_manage_users | can_manage_content | can_access_admin_panel | can_manage_roles | description                      |
++---------+-----------+-------+------------------+--------------------+------------------------+------------------+----------------------------------+
+|       1 | User      |     1 |                0 |                  0 |                      0 |                0 | Regular user                     |
+|       2 | Moderator |     5 |                0 |                  1 |                      0 |                0 | Can manage content like comments |
+|       3 | Admin     |    10 |                1 |                  1 |                      1 |                1 | Full administrative privileges   |
++---------+-----------+-------+------------------+--------------------+------------------------+------------------+----------------------------------+</pre>  
 
         <h2>users_description</h2>
         <table border="1" cellpadding="6" cellspacing="0">
@@ -47,6 +59,7 @@
                 <th>anime_preference</th>
                 <th>password</th>
                 <th>description</th>
+                <th>role_id</th>
             </tr>
         </thead>
         <tbody>
@@ -59,10 +72,12 @@
                     <td><%= JSON.stringify(user.anime_preference) %></td>
                     <td><%= user.password %></td>
                     <td><%= user.description %></td>
+                    <td><%= user.role_id %></td>
                 </tr>
             <% }); %>
         </tbody>
-        </table>         
+        </table>
+               
 
 
     <% } else { %>
