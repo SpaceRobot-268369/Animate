@@ -118,7 +118,7 @@ export default {
 
 
       try {
-        const response = await fetch('http://139.84.201.140:3000/api/auth/signup', {
+        const response = await fetch('http://localhost:3000/api/auth/signup', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -130,7 +130,7 @@ export default {
         if (response.ok) {
           alert('✅ Registered successfully!');
 
-          await fetch('http://139.84.201.140:3000/api/auth/login', {
+          await fetch('http://localhost:3000/api/auth/login', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
@@ -142,7 +142,7 @@ export default {
             })
           });
 
-            fetch('http://139.84.201.140:3000/api/auth/status', {
+            fetch('http://localhost:3000/api/auth/status', {
                 method: 'GET',
                 credentials: 'include' // important to send session cookie
             })

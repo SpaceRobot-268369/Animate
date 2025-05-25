@@ -49,7 +49,7 @@ onMounted(() => {
 async function handleSubmit() {
   try {
     console.log('Trying login with:', email.value, password.value)
-    await fetch('http://139.84.201.140:3000/api/auth/login', {
+    await fetch('http://localhost:3000/api/auth/login', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -60,7 +60,7 @@ async function handleSubmit() {
         password: password.value
       })
     })
-    const res = await fetch('http://139.84.201.140:3000/api/auth/status', {
+    const res = await fetch('http://localhost:3000/api/auth/status', {
       method: 'GET',
       credentials: 'include'
     })
