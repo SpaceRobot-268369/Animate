@@ -85,6 +85,9 @@
                 <th>password</th>
                 <th>description</th>
                 <th>role_id</th>
+                <th>is_active</th>
+                <th>suspended_at</th>
+                <th>suspension_reason</th>
             </tr>
         </thead>
         <tbody>
@@ -98,6 +101,10 @@
                     <td><%= user.password %></td>
                     <td><%= user.description %></td>
                     <td><%= user.role_id %></td>
+                    <td><%= user.is_active %></td>
+                    <td><%= user.suspended_at %></td>
+                    <td><%= user.suspension_reason %></td>
+
                 </tr>
             <% }); %>
         </tbody>

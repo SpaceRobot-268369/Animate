@@ -1,11 +1,11 @@
 <template>
   <HomeNav />
-  <Home />
+  <home_section />
   <Footer />
 </template>
 
 <script setup>
 import HomeNav from './HomeNav.vue'
-import Home from './Home.vue'
+import home_section from './home_section.vue'
 import Footer from './footer.vue'
 </script>

@@ -1,6 +1,11 @@
 // Description: Admin routes for managing users and posts
 // !!!!! admin autenthication check has been defined in api.js, on post - '/auth/login' !!!!!!!
 // there will handle the admin status check, in this file we will only handle the admin behavior routes
+
+
+// Note: All admin operations must leave a log entry in the database, so that we can track who did what and when.
+
+
 const express = require('express');
 const router = express.Router();
 
