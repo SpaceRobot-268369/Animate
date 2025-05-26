@@ -85,7 +85,9 @@ router.get('/auth/logout', (req, res) => {
 
 
 router.post('/auth/login', async (req, res) => {
-  console.log(req.body)
+  // console.log(req.body)
+
+  console.log("================= post - /auth/login ===================")
   try {
     const { email, password } = req.body;
 
@@ -94,18 +96,29 @@ router.post('/auth/login', async (req, res) => {
     }
 
     const [results] = await req.db.query(
-      'SELECT user_id, username, avatar FROM users WHERE email = ? AND password = ?',
+      'SELECT user_id, username, avatar, role_id FROM users WHERE email = ? AND password = ?',
       [email, password]
     );
 
+
     if (results.length === 1) {
       const user = results[0];
+
+      // admin status check, admin role_id check later on
+      var role_id = user.role_id;
+      var admin_status = false
+      if (role_id === 3) {
+        admin_status = true; // if role_id is 10, set admin to true
+      }
+
       req.session.user = {
         user_id: user.user_id,
         username: user.username,
         avatar: user.avatar,
+        admin: admin_status // default to false, can be set later based on role
       };
       res.json({ success: true, user: req.session.user });
+
     } else {
       res.status(401).json({ error: 'Invalid email or password.' });
     }
@@ -113,6 +126,8 @@ router.post('/auth/login', async (req, res) => {
     console.error('Login DB check error:', err);
     res.status(500).json({ error: 'Internal server error.' });
   }
+
+  console.log("================= end ===================")
 });
 
 

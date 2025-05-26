@@ -26,6 +26,31 @@
 |       2 | Moderator |     5 |                0 |                  1 |                      0 |                0 | Can manage content like comments |
 |       3 | Admin     |    10 |                1 |                  1 |                      1 |                1 | Full administrative privileges   |
 +---------+-----------+-------+------------------+--------------------+------------------------+------------------+----------------------------------+</pre>  
+        <br>
+        <pre>mysql> select * from  admin_action_types;
++----------------+----------------+-----------------------------+
+| action_type_id | action_name    | description                 |
++----------------+----------------+-----------------------------+
+|              1 | suspend        | Temporarily disable a user  |
+|              2 | unsuspend      | Restore a suspended user    |
+|              3 | delete         | Remove a user (soft delete) |
+|              4 | reset_password | Reset user's password       |
+|              5 | edit_role      | Change privilege            |
++----------------+----------------+-----------------------------+</pre>
+        <br>
+        <pre>mysql> show columns from admin_user_actions;
++----------------+----------+------+-----+-------------------+-------------------+
+| Field          | Type     | Null | Key | Default           | Extra             |
++----------------+----------+------+-----+-------------------+-------------------+
+| action_id      | int      | NO   | PRI | NULL              | auto_increment    |
+| admin_user_id  | char(36) | NO   | MUL | NULL              |                   |
+| target_user_id | char(36) | NO   | MUL | NULL              |                   |
+| action_type_id | int      | NO   | MUL | NULL              |                   |
+| action_reason  | text     | YES  |     | NULL              |                   |
+| created_at     | datetime | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++----------------+----------+------+-----+-------------------+-------------------+</pre>
+
+        <br>
 
         <h2>users_description</h2>
         <table border="1" cellpadding="6" cellspacing="0">
