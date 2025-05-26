@@ -81,5 +81,5 @@ async function handleSubmit() {
 </script>
 
 <style scoped>
-@import './Login.css';
+@import './login.css';
 </style>
