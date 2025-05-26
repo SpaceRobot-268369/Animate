@@ -1,0 +1,76 @@
+/* admin_panel.css */
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fafb;
+  color: #1f2937;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: #111827;
+}
+
+
+
+.users {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.table_background {
+  background-color: #1f2937;
+  color: #ffffff;
+}
+
+.header {
+  padding: 12px 16px;
+  font-weight: bold;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.table_rows:nth-child(even) {
+  background-color: #f3f4f6;
+}
+
+.table_rows:hover {
+  background-color: #e5e7eb;
+  transition: background-color 0.2s ease;
+}
+
+.table_row {
+  padding: 10px 16px;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 13px;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table_row img{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+@media screen and (max-width: 768px) {
+  .users {
+    font-size: 12px;
+  }
+
+  .header, .table_row {
+    padding: 8px;
+  }
+}
