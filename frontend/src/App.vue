@@ -14,6 +14,7 @@ import Login from './components/login.vue'
 import home_page from './components/home_page.vue'
 import notFound from './components/notFound.vue'
 import signup from './components/signup.vue'
+import myaccount from './components/MyAccount.vue'
 
 
 const currentPath = ref('/')
@@ -38,6 +39,7 @@ const routes = {
   '/home': home_page,
   '/login': Login,
   '/signup': signup,
+  '/my-account': myaccount
 }
 
 const currentComponent = computed(() => routes[currentPath.value] || notFound)

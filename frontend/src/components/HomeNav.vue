@@ -54,7 +54,7 @@
 
           <ul class="dropdown-menu" v-show="showDropdown">
             <li><a href="#" @click.prevent="handleLogout">Logout</a></li>
-            <li><a href="#">My Account</a></li>
+            <li><a href="/my-account">My Account</a></li>
             <li><a href="#">Settings</a></li>
           </ul>
         </div>

@@ -2,6 +2,8 @@
 var express = require('express');
 var router = express.Router();
 
+const bcrypt = require('bcrypt');
+
 // import multer from 'multer';
 // import path from 'path';
 // import fs from 'fs';
@@ -247,3 +249,69 @@ router.post('/upload/avatar', upload.single('avatar'), async (req, res) => {
 
 
 module.exports = router;
+
+// 获取当前用户资料
+router.get('/profile', async (req, res) => {
+  const userId = req.session?.user?.user_id;
+  if (!userId) return res.status(401).json({ message: 'Unauthorized' });
+
+  try {
+    const [results] = await req.db.query(
+      'SELECT username, email, avatar, description FROM users WHERE user_id = ?',
+      [userId]
+    );
+    if (results.length === 0) return res.status(404).json({ message: 'User not found' });
+    res.json(results[0]);
+  } catch (err) {
+    console.error('Get profile error:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// 修改当前用户资料
+router.post('/profile', upload.single('avatar'), async (req, res) => {
+  const userId = req.session?.user?.user_id;
+  if (!userId) return res.status(401).json({ message: 'Unauthorized' });
+
+  const { username, password, description } = req.body;
+  let avatarPath = null;
+  if (req.file) {
+    avatarPath = req.file.filename;
+  }
+
+  try {
+    const fields = [];
+    const values = [];
+
+    if (username) {
+      fields.push('username = ?');
+      values.push(username);
+    }
+    if (description !== undefined) {
+      fields.push('description = ?');
+      values.push(description);
+    }
+    if (password) {
+      const hash = await bcrypt.hash(password, 10);
+      fields.push('password = ?');
+      values.push(hash);
+    }
+    if (avatarPath) {
+      fields.push('avatar = ?');
+      values.push(avatarPath);
+    }
+
+    if (fields.length === 0) {
+      return res.status(400).json({ message: 'No valid data to update.' });
+    }
+
+    const sql = `UPDATE users SET ${fields.join(', ')} WHERE user_id = ?`;
+    values.push(userId);
+
+    await req.db.query(sql, values);
+    res.json({ message: 'Profile updated successfully.' });
+  } catch (err) {
+    console.error('Update profile error:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
