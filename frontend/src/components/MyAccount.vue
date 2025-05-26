@@ -1,5 +1,6 @@
 <template>
   <div class="account-container">
+    <button @click="goHome" class="back-button">← Back to Home</button>
     <h2>My Account</h2>
 
     <div class="avatar-section">
@@ -85,10 +86,14 @@ export default {
         });
         const data = await res.json();
         alert(data.message || 'Profile updated!');
+        window.location.href = '/home';
       } catch (err) {
         console.error(err);
         alert('Failed to update profile.');
       }
+    },
+    goHome() {
+      window.location.href = '/home';
     },
   },
 };
@@ -109,5 +114,14 @@ export default {
 
 .form-group {
   margin-bottom: 15px;
+}
+
+.back-button {
+  margin-bottom: 15px;
+  padding: 6px 12px;
+  background-color: #eee;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
 </style>
