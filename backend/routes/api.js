@@ -1,7 +1,7 @@
 // const e = require('express');
 var express = require('express');
 var router = express.Router();
-
+const bcrypt = require('bcryptjs');
 // import multer from 'multer';
 // import path from 'path';
 // import fs from 'fs';
@@ -49,11 +49,13 @@ router.post('/auth/signup', async (req, res) => {
     if (existing.length > 0) {
       return res.status(409).json({ error: 'Username or email already taken.' });
     }
+    // hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
 
 
     await req.db.query(
-      'INSERT INTO users (username, email, password, avatar) VALUES (?, ?, ?, ?)',
-      [username, email, password, avatar]
+      'INSERT INTO users (username, email,password_hashed,avatar) VALUES (?, ?, ?, ?)',
+      [username, email, hashedPassword,avatar]
     );
 
     req.session.user = { username, avatar };
@@ -104,12 +106,18 @@ router.post('/auth/login', async (req, res) => {
     }
 
     const [results] = await req.db.query(
-      'SELECT user_id, username, avatar FROM users WHERE email = ? AND password = ?',
-      [email, password]
+      'SELECT user_id, username, avatar,password_hashed FROM users WHERE email = ? ',
+      [email] // [email, password]
     );
 
     if (results.length === 1) {
       const user = results[0];
+      const isMatch = await bcrypt.compare(password, user.password_hashed);
+      if (!isMatch) {
+        return res.status(401).json({ error: 'Invalid email or password.' });
+      }
+
+      
       req.session.user = {
         user_id: user.user_id,
         username: user.username,
