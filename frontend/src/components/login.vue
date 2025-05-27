@@ -11,9 +11,23 @@
                 <button id="user-login-button" type="submit" class="login">Log In</button>
                 <a href="/signup"><button id="user-signtton" type="button" class="signup">Sign Up</button></a>
           </div>
-
         </form>
-        <a href="/" class="guest-text">Or visit as guest!</a>
+        <div class ="alt_loging" >
+         
+        
+
+         <p class="orstring">＿＿＿＿＿＿＿＿＿＿＿ Or ＿＿＿＿＿＿＿＿＿＿＿＿</p>
+         <button class="alt_login"onclick="window.location.href='http://localhost:3000/auth/google'" >
+               <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+               alt="Google logo" width="20" height="20">
+              Continue with Google
+         </button>
+         <a href="/" class="guest-text"> Visit As Guest!</a>
+
+
+
+        </div>
+
       </div>
     </div>
     <div class="login-right">

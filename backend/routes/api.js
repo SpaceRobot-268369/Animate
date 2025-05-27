@@ -84,6 +84,16 @@ router.get('/auth/logout', (req, res) => {
 });
 
 
+
+
+router.get('/status', (req, res) => {
+  if (req.session?.user) {
+    res.json({ loggedIn: true, user: req.session.user });
+  } else {
+    res.json({ loggedIn: false });
+  }
+});
+
 router.post('/auth/login', async (req, res) => {
   console.log(req.body)
   try {

@@ -49,10 +49,14 @@
 import { ref, onMounted } from 'vue';
 
 
-const isGuest = ref(false)       // if guest
+const isGuest = ref(false)// if guest
+const avatar = ref('');       
 const username = ref('guest') // for testing
 
-
+function extractNameFromEmail(email) {
+  if (!email || typeof email !== 'string') return 'guest';
+  return email.split('@')[0];
+}
 onMounted(() => {
   fetch('http://localhost:3000/api/auth/status', {
     method: 'GET',
@@ -62,7 +66,14 @@ onMounted(() => {
     .then(data => {
       if (data.loggedIn) {
         isGuest.value = false;
-        username.value = data.user;
+        // if login with third party auth
+        if (data.user.email && !data.user.username){
+          username.value = extractNameFromEmail(data.user.email);
+        }else{
+          username.value = data.user.username;
+          avatar.value = data.user.avatar;
+        }
+        avatar.value = data.user.avatar; 
         console.log('✅ Logged in as:', username.value);
       } else {
         isGuest.value = true;
@@ -73,6 +84,7 @@ onMounted(() => {
       console.error('❌ Failed to fetch login status:', err);
     });
 });
+
 
 
 

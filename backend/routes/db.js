@@ -17,7 +17,9 @@ const dbConfig = {
   user: 'myuser',
   port: 3307, // No need for changing this port anymore, fallback now is supported
   password: `SJNQOIasdfng12390&^123`,
-  database: 'myappdb'
+  database: 'myappdb',
+  //timezone: '+09:00' // offset the timezone for recorded sign-up time
+
 };
 
 const db = mysql.createPool(dbConfig);

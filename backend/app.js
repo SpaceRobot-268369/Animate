@@ -2,9 +2,10 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+const passport = require('passport');
 var cors = require('cors');
 var session = require('express-session');
-
+require('./auth/passport');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var apiRouter = require('./routes/api');
@@ -18,6 +19,7 @@ app.use(cors({
   origin: 'http://localhost:5173',
   credentials: true
 }));
+app.use(cookieParser());
 
 // database setup
 app.use((req, res, next) => {
@@ -47,7 +49,7 @@ app.use('/', async (req, res, next) => {
   next()
 });
 
-app.use(cookieParser());
+
 
 // session setup
 app.use(session({
@@ -61,6 +63,8 @@ app.use(session({
     secure: false // set to true if using HTTPS
   }
 }));
+app.use(passport.initialize());
+app.use(passport.session());
 
 
 app.use(function(req, res, next) {
@@ -74,7 +78,7 @@ app.use(function(req, res, next) {
   next();
 })
 
-
+app.use('/auth', require('./routes/auth'));
 
 app.use(logger('dev'));
 app.use(express.json());
@@ -86,7 +90,6 @@ app.use('/api', apiRouter);
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
 app.use(express.static(path.join(__dirname, 'public')));
-
 
 
 module.exports = app;

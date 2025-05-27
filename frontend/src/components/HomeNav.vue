@@ -78,13 +78,20 @@
 const showDropdown = ref(false);
 import { onMounted, ref , onBeforeUnmount } from 'vue'
 const search_input = ref('') // for testing
-const avatarSrc = ref('/guest.png');
+const avatarSrc = ref('');
 
 
 
 const showExplore = ref(false)
 const exploreMenu = ref(null)
 const exploreToggle = ref(null)
+
+
+
+function extractNameFromEmail(email) {
+  if (!email || typeof email !== 'string') return 'guest';
+  return email.split('@')[0];
+}
 
 function toggleExplore() {
   showExplore.value = !showExplore.value
@@ -164,6 +171,7 @@ onMounted(() => {
 
       } else {
         isGuest.value = true;
+        username.value = 'guest'
         console.log('⚠️ Not logged in');
       }
     })

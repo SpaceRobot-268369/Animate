@@ -116,3 +116,54 @@
   background-color: #1e90ff;
   color: white;
 }
+
+
+.guest-text {
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding-top: 15px;
+}
+
+.orstring{
+
+  display: block;
+  text-align: center;
+  width: 100%;
+  padding-top: 15px;
+
+
+
+
+
+}
+
+
+
+.alt_login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  max-width: 260px;
+  padding: 10px 20px;
+  margin: 12px auto;
+
+  background-color: #ffffff;
+  color: #444;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.alt_login:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #aaa;
+}
