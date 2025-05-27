@@ -13,12 +13,14 @@
             <th class="header">Email</th>
             <th class="header">Anime Preference</th>
             <th class="header">Password</th>
+            <th class="header">Hashed Password</th>
             <th class="header">Description</th>
             <th class="header">Role Name</th>
             <th class="header">Active Status</th>
             <th class="header">Suspend/Unsuspend Operation</th>
             <th class="header">Suspended At</th>
             <th class="header">Suspension Reason</th>
+            <th class="header">Sign-up Time</th>
         </tr>
       </thead>
       <tbody>
@@ -29,6 +31,7 @@
             <td class="table_row">{{ user.email }}</td>
             <td class="table_row">{{ user.anime_preference }}</td>
             <td class="table_row">{{ user.password }}<button>edit</button></td>
+            <td class="table_row">{{ user.password_hashed }}</td>
             <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button @click="reset_user_description(user.user_id)">reset</button></div></div></td>
             <td class="table_row">
             <select :value="user.role_id" @change="changeUserRole(user.user_id, parseInt($event.target.value))">
@@ -48,6 +51,7 @@
             <td class="table_row"><button @click="suspend_or_unsuspend_user(user.user_id, user.is_active)">Suspend/Unsuspend</button></td>
             <td class="table_row">{{ user.suspended_at }}</td>
             <td class="table_row">{{ user.suspension_reason }}</td>
+            <td class="table_row">{{ user.signup_time }}</td>
         </tr>
       </tbody>
     </table>
@@ -66,12 +70,14 @@
                     <th class="header">Email</th>
                     <th class="header">Anime Preference</th>
                     <th class="header">Password</th>
+                    <th class="header">Hashed Password</th>
                     <th class="header">Description</th>
                     <th class="header">Role Name</th>
                     <th class="header">Active Status</th>
                     <th class="header">Suspend/Unsuspend Operation</th>
                     <th class="header">Suspended At</th>
                     <th class="header">Suspension Reason</th>
+                    <th class="header">Sign-up Time</th>
                 </tr>
             </thead>
             <tbody>
@@ -82,6 +88,7 @@
                     <td class="table_row">{{ user.email }}</td>
                     <td class="table_row">{{ user.anime_preference }}</td>
                     <td class="table_row">{{ user.password }}<button>edit</button></td>
+                    <td class="table_row">{{ user.password_hashed }}</td>
                     <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button @click="reset_user_description(user.user_id)">reset</button></div></div></td>
                     <td class="table_row">
                     <select :value="user.role_id" @change="changeUserRole(user.user_id, parseInt($event.target.value))">
@@ -101,6 +108,8 @@
                     <td class="table_row"><button @click="suspend_or_unsuspend_user(user.user_id, user.is_active)">Suspend/Unsuspend</button></td>
                     <td class="table_row">{{ user.suspended_at }}</td>
                     <td class="table_row">{{ user.suspension_reason }}</td>
+                    <td class="table_row">{{ user.signup_time }}</td>
+
                 </tr>
             </tbody>
         </table>

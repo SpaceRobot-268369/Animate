@@ -41,7 +41,7 @@ router.get('/auth', async (req, res) => {
 router.get('/users', async (req, res) => {
     try {
         const [users] = await db.query(`
-            SELECT users.user_id, users.username, users.email, users.is_active, users.suspended_at, users.suspension_reason, users.avatar, users.anime_preference, users.password, users.description, users.role_id, roles.role_name
+            SELECT users.user_id, users.username, users.email, users.is_active, users.suspended_at, users.signup_time, users.suspension_reason, users.avatar, users.anime_preference, users.password, users.password_hashed, users.description, users.role_id, roles.role_name
             FROM users
             LEFT JOIN roles ON users.role_id = roles.role_id
         `);
@@ -121,7 +121,9 @@ router.post('/users/search', async (req, res) => {
         users.email,
         users.anime_preference,
         users.password,
+        users.password_hashed,
         users.is_active,
+        users.signup_time,
         users.avatar,
         users.role_id,
         users.description,
