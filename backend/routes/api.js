@@ -107,7 +107,7 @@ router.post('/auth/login', async (req, res) => {
       // admin status check, admin role_id check later on
       var role_id = user.role_id;
       var admin_status = false
-      if (role_id === 3) {
+      if (role_id === 3 || role_id === 2 || role_id === 7) {
         admin_status = true; // if role_id is 10, set admin to true
       }
 
@@ -115,7 +115,8 @@ router.post('/auth/login', async (req, res) => {
         user_id: user.user_id,
         username: user.username,
         avatar: user.avatar,
-        admin: admin_status // default to false, can be set later based on role
+        admin: admin_status, // default to false, can be set later based on role
+        role_id: user.role_id,
       };
       res.json({ success: true, user: req.session.user });
 
