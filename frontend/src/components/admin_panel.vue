@@ -8,7 +8,6 @@
       <thead class="table_background">
         <tr>
             <th class="header">Avatar</th>
-
             <th class="header">User ID</th>
             <th class="header">Username</th>
             <th class="header">Email</th>
@@ -26,23 +25,11 @@
         <tr v-for="user in users" :key="user.user_id" class="table_rows">
             <td class="table_row"><img src="https://thegoodguys.sirv.com/Content/2021FY/Brands/Apple/13--220921.png" alt="test"></td>
             <td class="table_row">{{ user.user_id }}</td>
-            <td class="table_row">{{ user.username }}<span class="edit-wrapper"><button>edit</button></span></td>
-            <td class="table_row">{{ user.email }}<button>edit</button></td>
+            <td class="table_row">{{ user.username }}<button @click="reset_user_username(user.user_id)">reset</button></td>
+            <td class="table_row">{{ user.email }}</td>
             <td class="table_row">{{ user.anime_preference }}</td>
             <td class="table_row">{{ user.password }}<button>edit</button></td>
-            <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button>edit</button></div></div></td>
-
-
-            <!-- <td class="table_row">
-                <select :value="user.role_id" @change="changeUserRole(user.user_id, user.role_id)">
-                    <option value="1">User</option>
-                    <option value="2">Moderator</option>
-                    <option value="3">Admin</option>
-                    <option value="7" disabled>Owner</option>
-                </select>
-            </td> -->
-
-
+            <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button @click="reset_user_description(user.user_id)">reset</button></div></div></td>
             <td class="table_row">
             <select :value="user.role_id" @change="changeUserRole(user.user_id, parseInt($event.target.value))">
                 <option
@@ -50,15 +37,14 @@
                 :key="role.role_id"
                 :value="role.role_id"
                 :selected="role.role_id === user.role_id"
+                :disabled="role.role_id === 7"
                 >
                 {{ role.role_name }}
                 </option>
             </select>
             </td>        
-            
             <td class="table_row" v-if="user.is_active === 1">True</td>
             <td class="table_row" v-else>False</td>
-
             <td class="table_row"><button @click="suspend_or_unsuspend_user(user.user_id, user.is_active)">Suspend/Unsuspend</button></td>
             <td class="table_row">{{ user.suspended_at }}</td>
             <td class="table_row">{{ user.suspension_reason }}</td>
@@ -68,41 +54,56 @@
     <br>
 
     <div class="search-container">
-        <h2>2. Search for users by their username or email</h2>
+        <h2>2. Search for users by their username or email (case-insensitive)</h2>
         <input type="text" v-model="search_keyword" placeholder="Search users by input their username or email here"/>
-        <button @click="search_users">Search</button>
-    <table class="users" v-if ="error == false">
-        <thead class="table_background">
-            <tr>
-                <th class="header">Avatar</th>
-                <th class="header">User ID</th>
-                <th class="header">Username</th>
-                <th class="header">Email</th>
-                <th class="header">Anime Preference</th>
-                <th class="header">Password</th>
-                <th class="header">Description</th>
-                <th class="header">Role Name</th>
-                <th class="header">Suspended At</th>
-                <th class="header">Suspension Reason</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr v-for="user in searched_users" :key="user.user_id" class="table_rows">
-                <td class="table_row"><img src="https://thegoodguys.sirv.com/Content/2021FY/Brands/Apple/13--220921.png" alt="test"></td>
-                <td class="table_row">{{ user.user_id }}</td>
-                <td class="table_row">{{ user.username }}<button>edit</button></td>
-                <td class="table_row">{{ user.email }}<button>edit</button></td>
-                <td class="table_row">{{ user.anime_preference }}</td>
-                <td class="table_row">{{ user.password }}<button>edit</button></td>
-                <td class="table_row">{{ user.description }}<button>edit</button></td>
-                <td class="table_row">{{ user.role_name }}</td>
-                <td class="table_row">{{ user.suspended_at }}</td>
-                <td class="table_row">{{ user.suspension_reason }}</td>
-            </tr>
-        </tbody>
-    </table>
-
-
+        <button @click="search_users" id="search_for_users">Search</button>
+        <table class="users" v-if ="error == false">
+            <thead class="table_background">
+                <tr>
+                    <th class="header">Avatar</th>
+                    <th class="header">User ID</th>
+                    <th class="header">Username</th>
+                    <th class="header">Email</th>
+                    <th class="header">Anime Preference</th>
+                    <th class="header">Password</th>
+                    <th class="header">Description</th>
+                    <th class="header">Role Name</th>
+                    <th class="header">Active Status</th>
+                    <th class="header">Suspend/Unsuspend Operation</th>
+                    <th class="header">Suspended At</th>
+                    <th class="header">Suspension Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="user in searched_users" :key="user.user_id" class="table_rows">
+                    <td class="table_row"><img src="https://thegoodguys.sirv.com/Content/2021FY/Brands/Apple/13--220921.png" alt="test"></td>
+                    <td class="table_row">{{ user.user_id }}</td>
+                    <td class="table_row">{{ user.username }}<button @click="reset_user_username(user.user_id)">reset</button></td>
+                    <td class="table_row">{{ user.email }}</td>
+                    <td class="table_row">{{ user.anime_preference }}</td>
+                    <td class="table_row">{{ user.password }}<button>edit</button></td>
+                    <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button @click="reset_user_description(user.user_id)">reset</button></div></div></td>
+                    <td class="table_row">
+                    <select :value="user.role_id" @change="changeUserRole(user.user_id, parseInt($event.target.value))">
+                        <option
+                        v-for="role in roles"
+                        :key="role.role_id"
+                        :value="role.role_id"
+                        :selected="role.role_id === user.role_id"
+                        :disabled="role.role_id === 7"
+                        >
+                        {{ role.role_name }}
+                        </option>
+                    </select>
+                    </td>        
+                    <td class="table_row" v-if="user.is_active === 1">True</td>
+                    <td class="table_row" v-else>False</td>
+                    <td class="table_row"><button @click="suspend_or_unsuspend_user(user.user_id, user.is_active)">Suspend/Unsuspend</button></td>
+                    <td class="table_row">{{ user.suspended_at }}</td>
+                    <td class="table_row">{{ user.suspension_reason }}</td>
+                </tr>
+            </tbody>
+        </table>
 
 
     </div>
@@ -118,19 +119,13 @@ const users = ref([])
 const error = ref(false)
 const permissionsGranted = ref(false)
 const searched_users = ref([])
-// const roles = ref([
-//     { id: 1, name: 'User' },
-//     { id: 2, name: 'Moderator' },
-//     { id: 3, name: 'Admin' },
-//     { id: 7, name: 'Owner', disabled: true }
-// ])
+// const search_button_triggered = ref(false)
 
 const roles = [{ role_id: 1, role_name: 'User' },
     { role_id: 2, role_name: 'Moderator' },
     { role_id: 3, role_name: 'Admin' },
     { role_id: 7, role_name: 'Owner', disabled: true }
 ]
-
 
 
 var search_keyword = ''
@@ -141,6 +136,7 @@ onMounted(async () => {
     users.value = await fetch_users()
     console.log('Users fetched:', users.value)
 })
+
 
 
 async function changeUserRole(user_id, new_role_id) {
@@ -165,11 +161,11 @@ async function changeUserRole(user_id, new_role_id) {
     users.value = await fetch_users(); // Refresh users list after role change
     } catch (error) {
     users.value = await fetch_users()
+    searched_users.value = await fetch_users()
     console.error('Role update failed:', error);
     alert('Failed to update user role');
     }
 }
-
 
 async function admin_authentication_check() {
     try {
@@ -198,6 +194,7 @@ async function admin_authentication_check() {
 }
 
 async function search_users() {
+    // search_button_triggered.value = true;
     try {
         console.log('Searching for users with keyword:', search_keyword)
 
@@ -223,7 +220,6 @@ async function search_users() {
         return []
     }
 }
-
 
 async function fetch_users() {
     try {
@@ -255,7 +251,6 @@ async function suspend_or_unsuspend_user(user_id, is_active) {
     }
 }
 
-
 async function suspend_user(user_id) {
     try {
         const response = await fetch(`http://localhost:3000/admin/users/suspend/${user_id}`, {
@@ -269,6 +264,8 @@ async function suspend_user(user_id) {
         const data = await response.json()
         console.log('User suspended:', data)
         users.value = await fetch_users()
+        searched_users.value = await fetch_users()
+        
     } catch (error) {
         console.error('Error suspending user:', error)
     }
@@ -287,10 +284,65 @@ async function unsuspend_user(user_id) {
         const data = await response.json()
         console.log('User unsuspended:', data)
         users.value = await fetch_users()
+        searched_users.value = await fetch_users()
     } catch (error) {
         console.error('Error unsuspending user:', error)
     }
 }
+
+async function reset_user_description(target_user_id) {
+    console.log(target_user_id)
+    try{
+        const response = await fetch('http://localhost:3000/admin/users/description_reset', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'include',
+            body: JSON.stringify({ target_user_id: target_user_id })
+        })
+
+        if (!response.ok) {
+            alert('Failed to reset user description')
+            throw new Error('Failed to reset user description')
+        }
+        const data = await response.json()
+        console.log('reset user description:', data)
+        users.value = await fetch_users()
+        searched_users.value = await fetch_users()
+
+    } catch (error) {
+        console.error('Error reset user description:', error)
+    }
+}
+
+async function reset_user_username(target_user_id) {
+    console.log(target_user_id)
+    try{
+        const response = await fetch('http://localhost:3000/admin/users/username_reset', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'include',
+            body: JSON.stringify({ target_user_id: target_user_id })
+        })
+
+        if (!response.ok) {
+            alert('Failed to reset username')
+            throw new Error('Failed to reset username')
+        }
+        const data = await response.json()
+        console.log('reset username:', data)
+        users.value = await fetch_users()
+        searched_users.value = await fetch_users()
+
+    } catch (error) {
+        console.error('Error reset user description:', error)
+    }
+}
+
+
 
 
 </script>

@@ -103,7 +103,7 @@ h1 {
 
 
 /* Edit Button Styling */
-.edit-wrapper button {
+/* .edit-wrapper button {
   margin-left: 6px;
   padding: 2px 6px;
   font-size: 12px;
@@ -116,7 +116,7 @@ h1 {
 
 .edit-wrapper button:hover {
   background-color: #2563eb;
-}
+} */
 
 /* Align avatar */
 .table_row img {
@@ -132,11 +132,11 @@ h1 {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
-.search-container h2 {
+/* .search-container h2 {
   margin-bottom: 10px;
   font-size: 18px;
   color: #1e293b;
-}
+} */
 
 .search-container input {
   padding: 8px;
@@ -147,7 +147,7 @@ h1 {
   max-width: 100%;
 }
 
-.search-container button {
+#search_for_users {
   padding: 8px 16px;
   background-color: #16a34a;
   color: white;
@@ -157,6 +157,6 @@ h1 {
   cursor: pointer;
 }
 
-.search-container button:hover {
+/* .search-container button:hover {
   background-color: #15803d;
-}
+} */

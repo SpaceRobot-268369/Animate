@@ -41,7 +41,7 @@ router.get('/auth', async (req, res) => {
 router.get('/users', async (req, res) => {
     try {
         const [users] = await db.query(`
-            SELECT users.user_id, users.username, users.email, users.is_active, users.suspended_at, users.avatar, users.anime_preference, users.password, users.description, users.role_id, roles.role_name
+            SELECT users.user_id, users.username, users.email, users.is_active, users.suspended_at, users.suspension_reason, users.avatar, users.anime_preference, users.password, users.description, users.role_id, roles.role_name
             FROM users
             LEFT JOIN roles ON users.role_id = roles.role_id
         `);
@@ -60,9 +60,9 @@ router.post('/users/suspend/:id', async (req, res) => {
         const userId = req.params.id;
         await db.query(`
             UPDATE users
-            SET is_active = FALSE, suspended_at = NOW(), suspension_reason = 'Suspended by admin'
+            SET is_active = FALSE, suspended_at = NOW(), suspension_reason = ?
             WHERE user_id = ?
-        `, [userId]);
+        `, ["Suspended by admin", userId]);
         res.json({ success: true });
     } catch (err) {
         console.error('Failed to suspend user:', err);
@@ -123,6 +123,7 @@ router.post('/users/search', async (req, res) => {
         users.password,
         users.is_active,
         users.avatar,
+        users.role_id,
         users.description,
         users.password_hashed,
         roles.role_name,
@@ -143,6 +144,7 @@ router.post('/users/search', async (req, res) => {
     res.status(500).json({ error: 'Internal server error' });
     }
 });
+
 
 
 // post: change user role
@@ -174,11 +176,14 @@ router.post('/users/change_role', async (req, res) => {
     const [newRoleLevel] = await db.query(`select level from roles where role_id = ?`, [newRoleId]);
     const [targetUserRoleLevel] = await db.query(`SELECT r.level FROM users u JOIN roles r ON u.role_id = r.role_id WHERE u.user_id = ?`, [target_userId]);
 
-    const admin_role_level = Number(adminRoleLevel[0].level);
+    var admin_role_level = Number(adminRoleLevel[0].level);
     const new_role_level = Number(newRoleLevel[0].level);
     const target_user_role_level = Number(targetUserRoleLevel[0].role_id);
 
-
+    console.log(adminRoleId)
+    if (adminRoleId == 7){
+        admin_role_level = 100
+    }
     if (admin_role_level <= new_role_level || admin_role_level <= target_user_role_level) {
         return res.status(403).json({ error: 'You do not have permission to change this user\'s role.' });
     }
@@ -193,6 +198,73 @@ router.post('/users/change_role', async (req, res) => {
         res.status(500).json({ error: 'Internal server error' });
     }
 })
+
+// reset users description
+router.post('/users/description_reset', async (req, res) => {
+    const target_user_id = req.body.target_user_id
+    var reset_reason = req.body.reset_reason
+    console.log("target_user_id:", target_user_id)
+    const [targetUserRoleLevel] = await db.query(`SELECT r.level FROM users u JOIN roles r ON u.role_id = r.role_id WHERE u.user_id = ?`, [target_user_id]);
+    const target_user_role_level = Number(targetUserRoleLevel[0].level);
+
+    const adminRoleId = req.session.user.role_id;
+    const [adminRoleLevel] = await db.query(`select level from roles where role_id = ?`, [adminRoleId]);
+    const admin_role_level = Number(adminRoleLevel[0].level);
+
+    console.log("target_user_role_level", target_user_role_level)
+    console.log("admin_role_level", admin_role_level)
+    if (admin_role_level > target_user_role_level){
+        if (!reset_reason){
+            reset_reason = 'Your description has been reset by admin'
+        }
+        const [result] = await db.query(`UPDATE users SET description = ? WHERE user_id = ?`, [reset_reason, target_user_id])
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: 'User not found.' });
+        }
+        console.log(`Description reset for user_id=${target_user_id}`);
+        res.json({ success: true });
+    } else {
+        return res.status(403).json({ error: 'You do not have permission to change this user\'s role.' });
+    }
+})
+
+
+// reset username
+function generateRandomString(length) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    for (let i = 0; i < length; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+}
+
+router.post('/users/username_reset', async (req, res) => {
+    const target_user_id = req.body.target_user_id
+    const new_username = generateRandomString(16)
+    console.log("target_user_id:", target_user_id)
+    const [targetUserRoleLevel] = await db.query(`SELECT r.level FROM users u JOIN roles r ON u.role_id = r.role_id WHERE u.user_id = ?`, [target_user_id]);
+    const target_user_role_level = Number(targetUserRoleLevel[0].level);
+
+    const adminRoleId = req.session.user.role_id;
+    const [adminRoleLevel] = await db.query(`select level from roles where role_id = ?`, [adminRoleId]);
+    const admin_role_level = Number(adminRoleLevel[0].level);
+
+    // console.log("target_user_role_level", target_user_role_level)
+    // console.log("admin_role_level", admin_role_level)
+    if (admin_role_level > target_user_role_level){
+        const [result] = await db.query(`UPDATE users SET username = ? WHERE user_id = ?`, [new_username, target_user_id])
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: 'User not found.' });
+        }
+        console.log(`Username reset for user_id=${target_user_id}`);
+        res.json({ success: true });
+    } else {
+        return res.status(403).json({ error: 'You do not have permission to change this user\'s role.' });
+    }
+})
+
+
 
 
 
