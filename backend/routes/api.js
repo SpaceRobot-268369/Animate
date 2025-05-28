@@ -50,7 +50,6 @@ router.post('/auth/signup', async (req, res) => {
       return res.status(409).json({ error: 'Username or email already taken.' });
     }
 
-
     await req.db.query(
       'INSERT INTO users (username, email, password, avatar) VALUES (?, ?, ?, ?)',
       [username, email, password, avatar]
@@ -87,7 +86,6 @@ router.get('/auth/logout', (req, res) => {
 router.post('/auth/login', async (req, res) => {
   // console.log(req.body)
 
-  console.log("================= post - /auth/login ===================")
   try {
     const { email, password } = req.body;
 
@@ -108,7 +106,7 @@ router.post('/auth/login', async (req, res) => {
       var role_id = user.role_id;
       var admin_status = false
       if (role_id === 3 || role_id === 2 || role_id === 7) {
-        admin_status = true; // if role_id is 10, set admin to true
+        admin_status = true; // if role_id is 2/3/7, set admin to true
       }
 
       req.session.user = {
