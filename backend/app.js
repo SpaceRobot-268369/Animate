@@ -11,10 +11,21 @@ var usersRouter = require('./routes/users');
 var apiRouter = require('./routes/api');
 const {db, dbConfig} = require('./routes/db');
 var adminRouter = require('./routes/admin');
+var chattingRouter = require('./routes/chatting')
 
 var app = express();
+
+// const http = require('http');
+// const { Server } = require('socket.io');
+// const server = http.createServer(app);
+// const io = new Server(server);
+
+
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, './views'));
+
+
 
 app.use(cors({
   origin: 'http://localhost:5173',
@@ -79,6 +90,9 @@ app.use(function(req, res, next) {
   next();
 })
 
+
+
+
 app.use('/auth', require('./routes/auth'));
 
 app.use(logger('dev'));
@@ -90,6 +104,7 @@ app.use('/users', usersRouter);
 app.use('/api', apiRouter);
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use('/admin', adminRouter);
+app.use('/chatting', chattingRouter);
 
 app.use(express.static(path.join(__dirname, 'public')));
 

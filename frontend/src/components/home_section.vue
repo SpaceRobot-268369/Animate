@@ -3,8 +3,11 @@
     <header class="home-header">
       <h1>Welcome to AniMate!</h1>
 
+      <p>session_content: {{ session_content }}</p>
       <p v-if="isGuest">You are browsing as a guest.</p>
       <p v-else>Hello, {{ username }} 👋</p>
+
+
     </header>
 
     <main class="home-main">
@@ -52,12 +55,15 @@ import { ref, onMounted } from 'vue';
 const isGuest = ref(false)// if guest
 const avatar = ref('');       
 const username = ref('guest') // for testing
+const session_content = ref([])
 
 function extractNameFromEmail(email) {
   if (!email || typeof email !== 'string') return 'guest';
   return email.split('@')[0];
 }
 onMounted(() => {
+  get_session()
+
   fetch('http://localhost:3000/api/auth/status', {
     method: 'GET',
     credentials: 'include' // important to send session cookie
@@ -84,6 +90,23 @@ onMounted(() => {
       console.error('❌ Failed to fetch login status:', err);
     });
 });
+
+async function get_session(){
+  fetch('http://localhost:3000/api/session', {
+    method: 'GET',
+    credentials: 'include'
+  })
+    .then(res => res.json())
+    .then(data => {
+      session_content.value = data
+    })
+    .catch(err => {
+      console.error('❌ Failed to fetch session:', err);
+    });
+
+
+
+}
 
 
 

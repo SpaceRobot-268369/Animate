@@ -34,7 +34,7 @@ router.get('/test-db', async (req, res) => {
 // update password_hashed， only for update database data, used for only once
 // router.get('/test/batch-hash-passwords', async (req, res) => {
 //   try {
-//     // 1. 查询所有 password_hashed 为空但 password 有值的用户
+//     // 1. query all users for password_hashed with valued password 
 //     const [users] = await req.db.query(
 //       "SELECT user_id, password FROM users WHERE password IS NOT NULL AND (password_hashed IS NULL OR password_hashed = '')"
 //     );
@@ -43,9 +43,9 @@ router.get('/test-db', async (req, res) => {
 //       return res.json({ message: "No users need to be updated." });
 //     }
 
-//     // 2. 批量加密并准备更新
+//     // 2. batch-encrypt and prepare to update 
 //     for (const user of users) {
-//       // 跳过空密码（保险起见）
+//       // skip empty password for better insurance 
 //       if (!user.password) continue;
 
 //       const hashed = await bcrypt.hash(user.password, 10);
@@ -314,6 +314,12 @@ router.post('/upload/avatar', upload.single('avatar'), async (req, res) => {
 //   }
 // });
 
+
+// ‼️‼️‼️‼️‼️‼️‼️‼️ this should be deleted after testing
+router.get('/session', async (req, res) => {
+  res.status(200).json(req.session)
+  return
+})
 
 
 
