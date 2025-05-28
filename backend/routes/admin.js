@@ -267,6 +267,63 @@ router.post('/users/username_reset', async (req, res) => {
 })
 
 
+function isValidEmail(email) {
+  // Simple regex for basic email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+router.post('/add_new_user', async (req, res) => {
+    // check the email 
+    const new_user_email = req.body.new_user_email
+    if (!new_user_email) {
+        res.status(404).json({error: "New user email cannot be empty!"})
+        return
+    }
+
+    // check the if email is valid
+    const validation = isValidEmail(new_user_email)
+    if (!validation) {
+        res.status(404).json({error: "This is not a valid email address"})
+        console.log("This is not a valid email address")
+        return
+    }
+
+    // check if the email is already existed in the database
+    console.log("Now, check if the email is already existed in the database")
+    try{
+        const [result] = await db.query(`SELECT user_id, email FROM users WHERE email = ?`, [new_user_email])
+        if (result.length !== 0) {
+            res.status(403).json({error: `${new_user_email} has already been registered`})
+            return
+        }
+    }catch (err) {
+        console.log("Database error", err)
+        res.status(403).json({error: `Database error occured`})
+        return
+    }
+
+    var default_password = 'test123';
+    var default_avatar = 'default_avatar.png';
+    var default_username = generateRandomString(16);
+
+    // Authenticated, now try to add a new user
+    console.log("Authenticated, now try to add a new user")
+    try{
+        const [add_result] = await db.query(`INSERT INTO users (username, email, password, avatar) VALUES (?, ?, ?, ?)`, [default_username, new_user_email, default_password, default_avatar])
+        const [check_result] = await db.query(`SELECT user_id, email, role_id from users where email = ?`, [new_user_email])
+        if (check_result.length !== 0) {
+            res.json(check_result)
+            console.log('Successfully add a new user')
+            return
+        }
+    }catch(err){
+        console.log("Database error", err)
+        res.status(403).json({error: `Database error occured`})
+        return
+    }
+})
+
 
 
 
