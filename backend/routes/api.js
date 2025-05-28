@@ -31,7 +31,44 @@ router.get('/test-db', async (req, res) => {
 
 
 
+// update password_hashed， only for update database data, used for only once
+// router.get('/test/batch-hash-passwords', async (req, res) => {
+//   try {
+//     // 1. 查询所有 password_hashed 为空但 password 有值的用户
+//     const [users] = await req.db.query(
+//       "SELECT user_id, password FROM users WHERE password IS NOT NULL AND (password_hashed IS NULL OR password_hashed = '')"
+//     );
+
+//     if (!users.length) {
+//       return res.json({ message: "No users need to be updated." });
+//     }
+
+//     // 2. 批量加密并准备更新
+//     for (const user of users) {
+//       // 跳过空密码（保险起见）
+//       if (!user.password) continue;
+
+//       const hashed = await bcrypt.hash(user.password, 10);
+//       await req.db.query(
+//         "UPDATE users SET password_hashed = ? WHERE user_id = ?",
+//         [hashed, user.user_id]
+//       );
+//     }
+
+//     res.json({ message: "Passwords hashed and updated for all relevant users.", count: users.length });
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ error: "Internal Server Error" });
+//   }
+// });
+
+
+
+
+
+
 // signup route
+// note from Lucas, one merging conflict appears at this route
 router.post('/auth/signup', async (req, res) => {
   try {
     const { username, email, password, confirmPassword, avatar } = req.body;
@@ -51,7 +88,6 @@ router.post('/auth/signup', async (req, res) => {
     }
     // hash password
     const hashedPassword = await bcrypt.hash(password, 10);
-
 
     await req.db.query(
       'INSERT INTO users (username, email,password_hashed,avatar) VALUES (?, ?, ?, ?)',
@@ -96,8 +132,14 @@ router.get('/status', (req, res) => {
   }
 });
 
+
+
+
+// note from Lucas, one merging conflict appears at this route, post - /auth/login
+
 router.post('/auth/login', async (req, res) => {
-  console.log(req.body)
+  // console.log(req.body)
+
   try {
     const { email, password } = req.body;
 
@@ -106,24 +148,34 @@ router.post('/auth/login', async (req, res) => {
     }
 
     const [results] = await req.db.query(
-      'SELECT user_id, username, avatar,password_hashed FROM users WHERE email = ? ',
-      [email] // [email, password]
+      'SELECT user_id, role_id, username, password_hashed, avatar FROM users WHERE email = ?',
+      [email]
     );
+
 
     if (results.length === 1) {
       const user = results[0];
+      // admin status check, set admin/user status later on in session
+      var role_id = user.role_id;
+      var admin_status = false
+      if (role_id === 3 || role_id === 2 || role_id === 7) {
+        admin_status = true; // if role_id is 2/3/7, set admin to true
+      }
+
+      // user email and password check
       const isMatch = await bcrypt.compare(password, user.password_hashed);
       if (!isMatch) {
         return res.status(401).json({ error: 'Invalid email or password.' });
       }
-
-      
       req.session.user = {
         user_id: user.user_id,
         username: user.username,
         avatar: user.avatar,
+        admin: admin_status,
+        role_id: user.role_id,
       };
       res.json({ success: true, user: req.session.user });
+
     } else {
       res.status(401).json({ error: 'Invalid email or password.' });
     }
@@ -131,6 +183,8 @@ router.post('/auth/login', async (req, res) => {
     console.error('Login DB check error:', err);
     res.status(500).json({ error: 'Internal server error.' });
   }
+
+  console.log("================= end ===================")
 });
 
 

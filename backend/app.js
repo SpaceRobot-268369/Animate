@@ -10,6 +10,7 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var apiRouter = require('./routes/api');
 const {db, dbConfig} = require('./routes/db');
+var adminRouter = require('./routes/admin');
 
 var app = express();
 app.set('view engine', 'ejs');
@@ -69,11 +70,11 @@ app.use(passport.session());
 
 app.use(function(req, res, next) {
   if (req.session.user) {
-    console.log('User is logged in:', req.session.user);
+    // console.log('User is logged in:', req.session.user);
   }
   else {
     req.session.user = "guest";
-    console.log('User is not logged in, login as guest');
+    // console.log('User is not logged in, login as guest');
   }
   next();
 })
@@ -88,6 +89,7 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api', apiRouter);
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
+app.use('/admin', adminRouter);
 
 app.use(express.static(path.join(__dirname, 'public')));
 

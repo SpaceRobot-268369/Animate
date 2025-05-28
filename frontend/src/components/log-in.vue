@@ -17,7 +17,7 @@
         
 
          <p class="orstring">＿＿＿＿＿＿＿＿＿＿＿ Or ＿＿＿＿＿＿＿＿＿＿＿＿</p>
-         <button class="alt_login"onclick="window.location.href='http://localhost:3000/auth/google'" >
+         <button class="alt_login" @click="redirect_to_google_auth" >
                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
                alt="Google logo" width="20" height="20">
               Continue with Google
@@ -92,8 +92,13 @@ async function handleSubmit() {
 }
 
 
+async function redirect_to_google_auth() {
+  window.location.href='http://localhost:3000/auth/google'
+}
+
+
 </script>
 
 <style scoped>
-@import './Login.css';
+@import './log-in.css';
 </style>

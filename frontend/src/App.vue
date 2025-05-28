@@ -2,18 +2,24 @@
   <component :is="currentComponent" />
 
   <div v-if="showLayoutComponents">
-    <HomeNav />
-    <Footer />
+    <!-- <HomeNav />
+    <Footer /> -->
   </div>
+
 </template>
 
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import Login from './components/login.vue'
+import login from './components/log-in.vue'
 import home_page from './components/home_page.vue'
 import notFound from './components/notFound.vue'
 import signup from './components/signup.vue'
+import admin_panel from './components/admin_panel.vue'
+import forbidden_access from './components/forbidden_access.vue'
+
+// import HomeNav from './components/HomeNav.vue'
+// import Footer from './components/Footer.vue'
 
 
 const currentPath = ref('/')
@@ -36,8 +42,10 @@ onMounted(() => {
 
 const routes = {
   '/home': home_page,
-  '/login': Login,
+  '/login': login,
   '/signup': signup,
+  '/admin': admin_panel,
+  '/forbidden': forbidden_access,
 }
 
 const currentComponent = computed(() => routes[currentPath.value] || notFound)

@@ -92,5 +92,5 @@ onMounted(() => {
 </script>
 
 <style scoped>
-@import './Home.css';
+@import './home_section.css';
 </style>
