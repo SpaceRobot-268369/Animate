@@ -15,12 +15,11 @@ import login from './components/log-in.vue'
 import home_page from './components/home_page.vue'
 import notFound from './components/notFound.vue'
 import signup from './components/signup.vue'
+import myaccount from './components/MyAccount.vue'
 import admin_panel from './components/admin_panel.vue'
 import forbidden_access from './components/forbidden_access.vue'
 import chatting_room from './components/chatting_room.vue'
 
-// import HomeNav from './components/HomeNav.vue'
-// import Footer from './components/Footer.vue'
 
 
 const currentPath = ref('/')
@@ -45,6 +44,7 @@ const routes = {
   '/home': home_page,
   '/login': login,
   '/signup': signup,
+  '/my-account': myaccount,
   '/admin': admin_panel,
   '/forbidden': forbidden_access,
   '/chatting_room': chatting_room,
