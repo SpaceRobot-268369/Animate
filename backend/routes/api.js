@@ -363,7 +363,8 @@ router.post('/profile', upload.single('avatar'), async (req, res) => {
     const values = [];
 
     if (username) {
-      fields.push('username = ?');
+      // fields.push('username = ?');
+      fields.push('password_hashed = ?');
       values.push(username);
     }
     if (description !== undefined) {
