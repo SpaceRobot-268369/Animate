@@ -19,6 +19,7 @@ import myaccount from './components/MyAccount.vue'
 import admin_panel from './components/admin_panel.vue'
 import forbidden_access from './components/forbidden_access.vue'
 import chatting_room from './components/chatting_room.vue'
+import anime_page from './components/anime_page.vue'
 
 
 
@@ -48,6 +49,7 @@ const routes = {
   '/admin': admin_panel,
   '/forbidden': forbidden_access,
   '/chatting_room': chatting_room,
+  '/anime': anime_page
 }
 
 const currentComponent = computed(() => routes[currentPath.value] || notFound)

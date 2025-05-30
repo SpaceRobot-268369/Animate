@@ -14,31 +14,31 @@
       <section class="cards">
         <h2>Daily Recommendation</h2>
         <div class="card">
-          <img src="http://www.example.com" alt="example image 1" />
-          <img src="http://www.example.com" alt="example image 2" />
-          <img src="http://www.example.com" alt="example image 2" />
+          <a href="/anime"><img class="show_example" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178680-nIAhCizY46ZU.jpg" alt="example image 1" /></a>
+          <a href="/anime"><img class="show_example" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178680-nIAhCizY46ZU.jpg" alt="example image 1" /></a>
+          <a href="/anime"><img class="show_example" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178680-nIAhCizY46ZU.jpg" alt="example image 1" /></a>
         </div>
 
         <h2>Animation</h2>
         <h3>Weekly</h3>
         <div class="card">
-          <img src="http://www.example.com" alt="example image 1" />
-          <img src="http://www.example.com" alt="example image 2" />
-          <img src="http://www.example.com" alt="example image 2" />
+          <img class="show_example" src="http://www.example.com" alt="example image 1" />
+          <img class="show_example" src="http://www.example.com" alt="example image 2" />
+          <img class="show_example" src="http://www.example.com" alt="example image 2" />
         </div>
 
         <h3>The best of the year</h3>
         <div class="card">
-          <img src="http://www.example.com" alt="example image 1" />
-          <img src="http://www.example.com" alt="example image 2" />
-          <img src="http://www.example.com" alt="example image 2" />
+          <img class="show_example" src="http://www.example.com" alt="example image 1" />
+          <img class="show_example" src="http://www.example.com" alt="example image 2" />
+          <img class="show_example" src="http://www.example.com" alt="example image 2" />
         </div>
 
         <h2>Anime Roles</h2>
         <div class="card">
-          <img src="http://www.example.com" alt="example image 1" />
-          <img src="http://www.example.com" alt="example image 2" />
-          <img src="http://www.example.com" alt="example image 2" />
+          <img class="role_example" src="http://www.example.com" alt="example image 1" />
+          <img class="role_example" src="http://www.example.com" alt="example image 2" />
+          <img class="role_example" src="http://www.example.com" alt="example image 2" />
         </div>
 
 
