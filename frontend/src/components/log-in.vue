@@ -79,11 +79,12 @@ async function handleSubmit() {
       credentials: 'include'
     })
     const data = await res.json()
+    
     if (data.loggedIn) {
       console.log('Login successful')
       window.location.href = '/home'
     } else {
-      alert('Incorrect email or password. Login failed. Please try again.')
+      alert(`⚠️ Incorrect email or password. Or, suspended by admin. \nLogin failed. Please try again.`)
     }
   }
   catch (err) {
