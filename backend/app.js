@@ -28,7 +28,7 @@ app.set('views', path.join(__dirname, './views'));
 
 
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: 'http://139.84.201.140:5173',
   credentials: true
 }));
 app.use(cookieParser());

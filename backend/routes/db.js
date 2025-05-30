@@ -15,7 +15,7 @@ const mysql = require('mysql2/promise');
 const dbConfig = {
   host: '127.0.0.1',
   user: 'myuser',
-  port: 3307, // No need for changing this port anymore, fallback now is supported
+  port: 3306, // No need for changing this port anymore, fallback now is supported
   password: `SJNQOIasdfng12390&^123`,
   database: 'myappdb',
   //timezone: '+09:00' // offset the timezone for recorded sign-up time
