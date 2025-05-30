@@ -177,7 +177,7 @@ async function changeUserRole(user_id, new_role_id) {
     };
 
     try {
-    const response = await fetch(`http://localhost:3000/admin/users/change_role`, {
+    const response = await fetch(`http://139.84.201.140:3000/admin/users/change_role`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -197,7 +197,7 @@ async function changeUserRole(user_id, new_role_id) {
 
 async function admin_authentication_check() {
     try {
-        const response = await fetch('http://localhost:3000/admin/auth', {
+        const response = await fetch('http://139.84.201.140:3000/admin/auth', {
             method: 'GET',
             credentials: 'include'
         })
@@ -226,7 +226,7 @@ async function search_users() {
     try {
         console.log('Searching for users with keyword:', search_keyword)
 
-        const response = await fetch('http://localhost:3000/admin/users/search', {
+        const response = await fetch('http://139.84.201.140:3000/admin/users/search', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -251,7 +251,7 @@ async function search_users() {
 
 async function fetch_users() {
     try {
-    const response = await fetch('http://localhost:3000/admin/users', {
+    const response = await fetch('http://139.84.201.140:3000/admin/users', {
         method: 'GET',
         credentials: 'include'
     })
@@ -281,7 +281,7 @@ async function suspend_or_unsuspend_user(user_id, is_active) {
 
 async function suspend_user(user_id) {
     try {
-        const response = await fetch(`http://localhost:3000/admin/users/suspend/${user_id}`, {
+        const response = await fetch(`http://139.84.201.140:3000/admin/users/suspend/${user_id}`, {
             method: 'POST',
             credentials: 'include'
         })
@@ -301,7 +301,7 @@ async function suspend_user(user_id) {
 
 async function unsuspend_user(user_id) {
     try {
-        const response = await fetch(`http://localhost:3000/admin/users/unsuspend/${user_id}`, {
+        const response = await fetch(`http://139.84.201.140:3000/admin/users/unsuspend/${user_id}`, {
             method: 'POST',
             credentials: 'include'
         })
@@ -321,7 +321,7 @@ async function unsuspend_user(user_id) {
 async function reset_user_description(target_user_id) {
     console.log(target_user_id)
     try{
-        const response = await fetch('http://localhost:3000/admin/users/description_reset', {
+        const response = await fetch('http://139.84.201.140:3000/admin/users/description_reset', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -347,7 +347,7 @@ async function reset_user_description(target_user_id) {
 async function reset_user_username(target_user_id) {
     console.log(target_user_id)
     try{
-        const response = await fetch('http://localhost:3000/admin/users/username_reset', {
+        const response = await fetch('http://139.84.201.140:3000/admin/users/username_reset', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -373,7 +373,7 @@ async function reset_user_username(target_user_id) {
 async function add_new_user(new_user_email){
 console.log(new_user_email)
     try{
-        const response = await fetch('http://localhost:3000/admin/add_new_user', {
+        const response = await fetch('http://139.84.201.140:3000/admin/add_new_user', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

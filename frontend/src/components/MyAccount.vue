@@ -50,7 +50,7 @@ export default {
   },
   mounted() {
     // 初始化加载用户信息
-    fetch('http://localhost:3000/api/profile', { credentials: 'include' })
+    fetch('http://139.84.201.140:3000/api/profile', { credentials: 'include' })
       .then(res => res.json())
       .then(data => {
         this.form.username = data.username;
@@ -79,7 +79,7 @@ export default {
       if (this.form.avatar) formData.append('avatar', this.form.avatar);
 
       try {
-        const res = await fetch('http://localhost:3000/api/profile', {
+        const res = await fetch('http://139.84.201.140:3000/api/profile', {
           method: 'POST',
           body: formData,
           credentials: 'include'
