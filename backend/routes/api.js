@@ -12,6 +12,7 @@ const bcrypt = require('bcryptjs');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const { error } = require('console');
 
 
 
@@ -143,6 +144,7 @@ router.get('/status', (req, res) => {
 router.post('/auth/login', async (req, res) => {
   // console.log(req.body)
 
+  // empty request check
   try {
     const { email, password } = req.body;
 
@@ -151,13 +153,22 @@ router.post('/auth/login', async (req, res) => {
     }
 
     const [results] = await req.db.query(
-      'SELECT user_id, role_id, username, password_hashed, avatar FROM users WHERE email = ?',
-      [email]
-    );
+      'SELECT user_id, is_active, suspension_reason, role_id, username, password_hashed, avatar FROM users WHERE email = ?', [email]);
 
 
     if (results.length === 1) {
       const user = results[0];
+
+      // suspend status check
+      if (user.is_active === 0){
+        var suspension_reason = user.suspension_reason
+        if (!suspension_reason) {
+          suspension_reason = "suspended by admin"
+        }
+        res.status(403).json({error: `your account has been suspend, due to ${suspension_reason}`})
+        return
+      }
+
       // admin status check, set admin/user status later on in session
       var role_id = user.role_id;
       var admin_status = false
