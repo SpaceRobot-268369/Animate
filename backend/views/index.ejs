@@ -1,0 +1,121 @@
+<!-- backend/views/index.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Express</title>
+</head>
+<body>
+    <% if (condition) { %>
+        <h1>Database Established successfully </h1>
+
+        <h2>Current port on: <%= database_port %></h2>
+        <h2>Current port on: <%= database_name %></h2>
+
+        <h2>Current database tables are:</h2>
+        <ul>
+            <% tables.forEach(function(table) { %>
+                <li><%= table %></li>
+            <% }); %>
+        </ul>
+
+        <h2>roles table data</h2>
+        <pre>+---------+-----------+-------+------------------+--------------------+------------------------+------------------+----------------------------------+
+| role_id | role_name | level | can_manage_users | can_manage_content | can_access_admin_panel | can_manage_roles | description                      |
++---------+-----------+-------+------------------+--------------------+------------------------+------------------+----------------------------------+
+|       1 | User      |     1 |                0 |                  0 |                      0 |                0 | Regular user                     |
+|       2 | Moderator |     5 |                0 |                  1 |                      0 |                0 | Can manage content like comments |
+|       3 | Admin     |    10 |                1 |                  1 |                      1 |                1 | Full administrative privileges   |
++---------+-----------+-------+------------------+--------------------+------------------------+------------------+----------------------------------+</pre>  
+        <br>
+        <pre>mysql> select * from  admin_action_types;
++----------------+----------------+-----------------------------+
+| action_type_id | action_name    | description                 |
++----------------+----------------+-----------------------------+
+|              1 | suspend        | Temporarily disable a user  |
+|              2 | unsuspend      | Restore a suspended user    |
+|              3 | delete         | Remove a user (soft delete) |
+|              4 | reset_password | Reset user's password       |
+|              5 | edit_role      | Change privilege            |
++----------------+----------------+-----------------------------+</pre>
+        <br>
+        <pre>mysql> show columns from admin_user_actions;
++----------------+----------+------+-----+-------------------+-------------------+
+| Field          | Type     | Null | Key | Default           | Extra             |
++----------------+----------+------+-----+-------------------+-------------------+
+| action_id      | int      | NO   | PRI | NULL              | auto_increment    |
+| admin_user_id  | char(36) | NO   | MUL | NULL              |                   |
+| target_user_id | char(36) | NO   | MUL | NULL              |                   |
+| action_type_id | int      | NO   | MUL | NULL              |                   |
+| action_reason  | text     | YES  |     | NULL              |                   |
+| created_at     | datetime | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++----------------+----------+------+-----+-------------------+-------------------+</pre>
+
+        <br>
+
+        <h2>users_description</h2>
+        <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <% fields_names.forEach(function(item) { %>
+                    <th><%= item %></th>
+                <% }); %>
+            </tr>
+        </thead>
+        <tbody>
+            <% user_descriptions.forEach(function(user_description) { %>
+                <tr>
+                    <% user_description.forEach(function(item) { %>
+                        <td><%= item %></td>
+                    <% }); %>
+                </tr>
+            <% }); %>
+        </tbody>
+        </table>
+
+
+        <h2>users data</h2>
+        <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>user_id</th>
+                <th>username</th>
+                <th>email</th>
+                <th>avatar</th>
+                <th>anime_preference</th>
+                <th>password</th>
+                <th>description</th>
+                <th>role_id</th>
+                <th>is_active</th>
+                <th>suspended_at</th>
+                <th>suspension_reason</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach(function(user) { %>
+                <tr>
+                    <td><%= user.user_id %></td>
+                    <td><%= user.username %></td>
+                    <td><%= user.email %></td>
+                    <td><%= user.avatar %></td>
+                    <td><%= JSON.stringify(user.anime_preference) %></td>
+                    <td><%= user.password %></td>
+                    <td><%= user.description %></td>
+                    <td><%= user.role_id %></td>
+                    <td><%= user.is_active %></td>
+                    <td><%= user.suspended_at %></td>
+                    <td><%= user.suspension_reason %></td>
+
+                </tr>
+            <% }); %>
+        </tbody>
+        </table>
+               
+
+
+    <% } else { %>
+        <h1>Database establish failed</h1>
+        <p>plz make sure the SSH tunnel has been successfully established</p>
+        <p>also check the port if it is correct</p>
+    <% } %>
+</body>
+</html>
