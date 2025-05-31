@@ -11,38 +11,104 @@
     </header>
 
     <main class="home-main">
-      <section class="cards">
-        <h2>Daily Recommendation</h2>
-        <div class="card">
-          <a href="/anime"><img class="show_example" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178680-nIAhCizY46ZU.jpg" alt="example image 1" /></a>
-          <a href="/anime"><img class="show_example" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178680-nIAhCizY46ZU.jpg" alt="example image 1" /></a>
-          <a href="/anime"><img class="show_example" src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178680-nIAhCizY46ZU.jpg" alt="example image 1" /></a>
+
+      <!-- trending section -->
+      <div class="trending-section">
+        <div class="section-header">
+          <h2>Trending Now</h2>
+          <a class="view-all" href="#">View All</a>
         </div>
-
-        <h2>Animation</h2>
-        <h3>Weekly</h3>
-        <div class="card">
-          <img class="show_example" src="http://www.example.com" alt="example image 1" />
-          <img class="show_example" src="http://www.example.com" alt="example image 2" />
-          <img class="show_example" src="http://www.example.com" alt="example image 2" />
+        <div class="anime-list">
+          <div v-for="anime in trending_anime" :key="anime.id" class="anime-card">
+            <a href="/anime">
+              <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
+              <div class="anime-title">{{ anime.title.romaji }}</div>
+          </a>
+          </div>
         </div>
+      </div>
 
-        <h3>The best of the year</h3>
-        <div class="card">
-          <img class="show_example" src="http://www.example.com" alt="example image 1" />
-          <img class="show_example" src="http://www.example.com" alt="example image 2" />
-          <img class="show_example" src="http://www.example.com" alt="example image 2" />
+      <!-- popular this season section -->
+      <div class="popular-section">
+        <div class="section-header">
+          <h2>Popular This Season</h2>
+          <a class="view-all" href="#">View All</a>
         </div>
-
-        <h2>Anime Roles</h2>
-        <div class="card">
-          <img class="role_example" src="http://www.example.com" alt="example image 1" />
-          <img class="role_example" src="http://www.example.com" alt="example image 2" />
-          <img class="role_example" src="http://www.example.com" alt="example image 2" />
+        <div class="anime-list">
+          <div v-for="anime in season_popular" :key="anime.id" class="anime-card">
+            <a href="/anime">
+              <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
+              <div class="anime-title">{{ anime.title.romaji }}</div>
+            </a>
+          </div>
         </div>
+      </div>
 
 
-      </section>
+      <!-- upcoming section -->
+      <div class="upcoming-section">
+        <div class="section-header">
+          <h2>Upcoming Next Season</h2>
+          <a class="view-all" href="#">View All</a>
+        </div>
+        <div class="anime-list">
+          <div v-for="anime in upcoming_anime" :key="anime.id" class="anime-card">
+            <a href="/anime">
+              <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
+              <div class="anime-title">{{ anime.title.romaji }}</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- all time popular section -->
+      <div class="alltime-popular-section">
+        <div class="section-header">
+          <h2>All-Time Popular</h2>
+          <a class="view-all" href="#">View All</a>
+        </div>
+        <div class="anime-list">
+          <div v-for="anime in all_time_popular_anime" :key="anime.id" class="anime-card">
+            <a href="/anime">
+              <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
+              <div class="anime-title">{{ anime.title.romaji }}</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- top 100 -->
+      <div class="top-100-anime-list">
+        <div class="section-header">
+          <h2>Top 100</h2>
+          <a class="view-all" href="#">View All</a>
+        </div>
+        <div v-for="(anime, index) in top_100_anime" :key="anime.id" class="top-100-anime-item">
+          <div class="top-100-anime-rank">#{{ index + 1 }}</div>
+          <img :src="anime.coverImage.large" alt="cover" class="top-100-anime-cover" />
+          <div class="top-100-anime-info">
+            <h2 class="top-100-anime-title">{{ anime.title.romaji }}</h2>
+            <div class="top-100-anime-genres">
+              <span v-for="genre in anime.genres" :key="genre" class="top-100-genre">{{ genre }}</span>
+            </div>
+            <div class="top-100-anime-meta">
+              <span class="top-100-score">😊 {{ anime.averageScore }}%</span>
+              <span class="top-100-separator">|</span>
+              <span>{{ anime.format }}</span>
+              <span class="top-100-separator">|</span>
+              <span>{{ anime.episodes }} episodes</span>
+              <span class="top-100-separator">|</span>
+              <span>{{ anime.startDate.year }} {{ monthName(anime.startDate.month) }}</span>
+              <span class="top-100-separator">|</span>
+              <span>{{ anime.status.toLowerCase() }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
     </main>
   </div>
 </template>
@@ -56,13 +122,130 @@ const isGuest = ref(false)// if guest
 const avatar = ref('');       
 const username = ref('guest') // for testing
 const session_content = ref([])
+const trending_anime = ref([]);
+const season_popular = ref([])
+const upcoming_anime = ref([])
+const all_time_popular_anime = ref([])
+const top_100_anime = ref([])
+
+function monthName(month) {
+  const months = [
+    '', 'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  return months[month] || '';
+}
 
 function extractNameFromEmail(email) {
   if (!email || typeof email !== 'string') return 'guest';
   return email.split('@')[0];
 }
+
+
+async function fetchTrendingAnime() {
+  try {
+    fetch('http://localhost:3000/api/trending', {
+      method: 'GET',
+      credentials: 'include' // important to send session cookie
+    })
+      .then(res => res.json())
+      .then(data => {
+        trending_anime.value = data
+      })
+      .catch(err => {
+        console.error('Failed to load tending data from backend server', err)
+      })
+  } catch (error) {
+    console.error('Failed to fetch trending anime:', error);
+  }
+};
+
+async function fetchPopularThisSeason() {
+  try {
+    fetch('http://localhost:3000/api/season_popular', {
+      method: 'GET',
+      credentials: 'include' // important to send session cookie
+    })
+      .then(res => res.json())
+      .then(data => {
+        season_popular.value = data
+      })
+      .catch(err => {
+        console.error('Failed to load tending data from backend server', err)
+      })
+  } catch (error) {
+    console.error('Failed to fetch trending anime:', error);
+  }
+};
+
+async function fetchUpcomingSeason() {
+  try {
+    fetch('http://localhost:3000/api/upcoming-season', {
+      method: 'GET',
+      credentials: 'include' // important to send session cookie
+    })
+      .then(res => res.json())
+      .then(data => {
+        upcoming_anime.value = data
+      })
+      .catch(err => {
+        console.error('Failed to load tending data from backend server', err)
+      })
+  } catch (error) {
+    console.error('Failed to fetch trending anime:', error);
+  }
+};
+
+async function fetchAllTimePopular() {
+  try {
+    fetch('http://localhost:3000/api/popular-alltime', {
+      method: 'GET',
+      credentials: 'include' // important to send session cookie
+    })
+      .then(res => res.json())
+      .then(data => {
+        all_time_popular_anime.value = data
+      })
+      .catch(err => {
+        console.error('Failed to load tending data from backend server', err)
+      })
+  } catch (error) {
+    console.error('Failed to fetch trending anime:', error);
+  }
+};
+
+async function fetchTop100() {
+  try {
+    fetch('http://localhost:3000/api/top-100', {
+      method: 'GET',
+      credentials: 'include' // important to send session cookie
+    })
+      .then(res => res.json())
+      .then(data => {
+        top_100_anime.value = data
+        console.log(top_100_anime.value)
+      })
+      .catch(err => {
+        console.error('Failed to load tending data from backend server', err)
+      })
+  } catch (error) {
+    console.error('Failed to fetch trending anime:', error);
+  }
+};
+
+
+
+
+
+
+
 onMounted(() => {
-  get_session()
+  get_session() //used for testing
+  fetchTrendingAnime()
+  fetchPopularThisSeason()
+  fetchUpcomingSeason()
+  fetchAllTimePopular()
+  fetchTop100()
 
   fetch('http://localhost:3000/api/auth/status', {
     method: 'GET',

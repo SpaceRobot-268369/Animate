@@ -59,3 +59,145 @@
   margin-left: 40px;
   margin-right: 40px;
 }
+
+
+
+
+
+/* trending section */
+.trending-section {
+  padding: 20px;
+  /* background-color: #121212; */
+  color: #fff;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 24px;
+  font-weight: bold;
+  color: black;
+}
+
+.view-all {
+  font-size: 14px;
+  color: #bbb;
+  text-decoration: none;
+}
+
+.anime-list {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+}
+
+.anime-card {
+  flex: 0 0 auto;
+  width: 200px;
+  text-align: center;
+}
+
+.anime-cover {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.anime-title {
+  color: black;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+
+
+
+
+
+
+.top-100-anime-list {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.top-100-anime-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 20px;
+  background-color: gray;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.top-100-anime-item:hover {
+  background-color: #292929;
+}
+
+.top-100-anime-rank {
+  font-size: 26px;
+  font-weight: bold;
+  width: 60px;
+  color: #cccccc;
+  flex-shrink: 0;
+}
+
+.top-100-anime-cover {
+  width: 80px;
+  height: 120px;
+  object-fit: cover;
+  margin: 0 20px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.top-100-anime-info {
+  flex: 1;
+}
+
+.top-100-anime-title {
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.top-100-anime-genres {
+  margin-bottom: 10px;
+}
+
+.top-100-genre {
+  display: inline-block;
+  background-color: #333333;
+  padding: 5px 10px;
+  margin-right: 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-transform: capitalize;
+  color: #88f;
+}
+
+.top-100-anime-meta {
+  font-size: 14px;
+  color: #aaaaaa;
+}
+
+.top-100-separator {
+  margin: 0 8px;
+  color: #555555;
+}
+
+.top-100-score {
+  color: #6f6;
+}
