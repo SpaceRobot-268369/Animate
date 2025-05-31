@@ -12,9 +12,8 @@ const bcrypt = require('bcryptjs');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const axios = require('axios');
 const { error } = require('console');
-
-
 
 // this is the test route for the database connection
 // if successful, it will return the list of tables in the database
@@ -403,5 +402,333 @@ router.post('/profile', upload.single('avatar'), async (req, res) => {
   } catch (err) {
     console.error('Update profile error:', err);
     res.status(500).json({ message: 'Server error' });
+  }
+});
+
+
+
+
+// fetch data for trending anime
+router.get('/trending', async (req, res) => {
+  const url = 'https://graphql.anilist.co';
+  const trendingQuery = `
+  query ($perPage: Int) {
+    Page(perPage: $perPage) {
+      media(type: ANIME, sort: TRENDING_DESC) {
+        id
+        title {
+          romaji
+          english
+          native
+        }
+        coverImage {
+          large
+        }
+        popularity
+        siteUrl
+      }
+    }
+  }
+`;
+  const variables = {
+    perPage: 5 // You can change this if needed
+  };
+
+  try {
+    const response = await axios.post(url, {
+      query: trendingQuery,
+      variables
+    }, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      }
+    });
+
+    const trendingAnime = response.data.data.Page.media;
+
+    res.json(trendingAnime); // Return JSON to client
+  } catch (error) {
+    console.error('Error fetching trending anime:', error.message);
+    res.status(500).json({ error: 'Failed to fetch trending anime' });
+  }
+});
+
+
+
+// fetch data for popular this season, 
+// get current season
+function getCurrentSeasonAndYear() {
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  const year = now.getFullYear();
+  
+  let season = '';
+  if ([12, 1, 2].includes(month)) {
+    season = 'WINTER';
+  } else if ([3, 4, 5].includes(month)) {
+    season = 'SPRING';
+  } else if ([6, 7, 8].includes(month)) {
+    season = 'SUMMER';
+  } else {
+    season = 'FALL';
+  }
+  
+  return { season, year };
+}
+
+// GraphQL Query for Popular This Season
+const popularSeasonQuery = `
+  query ($page: Int, $perPage: Int, $season: MediaSeason, $seasonYear: Int) {
+    Page(page: $page, perPage: $perPage) {
+      media(
+        type: ANIME,
+        season: $season,
+        seasonYear: $seasonYear,
+        sort: POPULARITY_DESC
+      ) {
+        id
+        title {
+          romaji
+          english
+          native
+        }
+        coverImage {
+          large
+        }
+        popularity
+        siteUrl
+      }
+    }
+  }
+`;
+
+router.get('/season_popular', async (req, res) => {
+  const url = 'https://graphql.anilist.co';
+  const { season, year } = getCurrentSeasonAndYear();
+  
+  const variables = {
+    page: 1,
+    perPage: 5, // Fetch first 5
+    season,
+    seasonYear: year
+  };
+
+  try {
+    const response = await axios.post(url, {
+      query: popularSeasonQuery,
+      variables
+    }, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      }
+    });
+
+    const popularAnime = response.data.data.Page.media;
+
+    res.json(popularAnime);
+  } catch (error) {
+    console.error('Error fetching popular season anime:', error.message);
+    res.status(500).json({ error: 'Failed to fetch popular season anime' });
+  }
+});
+
+
+
+// fetch data for upcoming next season
+function getNextSeasonAndYear() {
+  const now = new Date();
+  let month = now.getMonth() + 1; // 1-12
+  let year = now.getFullYear();
+  let nextSeason = '';
+  if (month >= 12) {
+    nextSeason = 'WINTER';
+    year += 1; // If December, next season is Winter of next year
+  } else if (month >= 9) {
+    nextSeason = 'WINTER'; // Next after Fall
+    year += 1;
+  } else if (month >= 6) {
+    nextSeason = 'FALL';
+  } else if (month >= 3) {
+    nextSeason = 'SUMMER';
+  } else {
+    nextSeason = 'SPRING';
+  }
+  return { season: nextSeason, year };
+}
+const upcomingSeasonQuery = `
+  query ($page: Int, $perPage: Int, $season: MediaSeason, $seasonYear: Int) {
+    Page(page: $page, perPage: $perPage) {
+      media(
+        type: ANIME,
+        season: $season,
+        seasonYear: $seasonYear,
+        status: NOT_YET_RELEASED,
+        sort: POPULARITY_DESC
+      ) {
+        id
+        title {
+          romaji
+          english
+          native
+        }
+        coverImage {
+          large
+        }
+        popularity
+        siteUrl
+      }
+    }
+  }
+`;
+
+// New route for Upcoming Next Season
+router.get('/upcoming-season', async (req, res) => {
+  const url = 'https://graphql.anilist.co';
+  const { season, year } = getNextSeasonAndYear();
+  
+  const variables = {
+    page: 1,
+    perPage: 5, // First 5 upcoming
+    season,
+    seasonYear: year
+  };
+
+  try {
+    const response = await axios.post(url, {
+      query: upcomingSeasonQuery,
+      variables
+    }, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      }
+    });
+
+    const upcomingAnime = response.data.data.Page.media;
+
+    res.json(upcomingAnime);
+  } catch (error) {
+    console.error('Error fetching upcoming season anime:', error.message);
+    res.status(500).json({ error: 'Failed to fetch upcoming season anime' });
+  }
+});
+
+
+// fetch data for all time popular
+const allTimePopularQuery = `
+  query ($page: Int, $perPage: Int) {
+    Page(page: $page, perPage: $perPage) {
+      media(
+        type: ANIME,
+        sort: POPULARITY_DESC
+      ) {
+        id
+        title {
+          romaji
+          english
+          native
+        }
+        coverImage {
+          large
+        }
+        popularity
+        siteUrl
+      }
+    }
+  }
+`;
+
+router.get('/popular-alltime', async (req, res) => {
+  const url = 'https://graphql.anilist.co';
+
+  const variables = {
+    page: 1,
+    perPage: 5 // Fetch top 5 most popular anime
+  };
+
+  try {
+    const response = await axios.post(url, {
+      query: allTimePopularQuery,
+      variables
+    }, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      }
+    });
+
+    const popularAnime = response.data.data.Page.media;
+
+    res.json(popularAnime);
+  } catch (error) {
+    console.error('Error fetching all-time popular anime:', error.message);
+    res.status(500).json({ error: 'Failed to fetch all-time popular anime' });
+  }
+});
+
+
+
+
+
+
+// GraphQL Query for Top 10 by Score
+const top100Query = `
+  query ($page: Int, $perPage: Int) {
+    Page(page: $page, perPage: $perPage) {
+      media(
+        type: ANIME,
+        sort: SCORE_DESC
+      ) {
+        id
+        title {
+          romaji
+          english
+          native
+        }
+        coverImage {
+          large
+        }
+        genres
+        averageScore
+        popularity
+        format
+        episodes
+        startDate {
+          year
+          month
+        }
+        status
+      }
+    }
+  }
+`;
+
+router.get('/top-100', async (req, res) => {
+  const url = 'https://graphql.anilist.co';
+
+  const variables = {
+    page: 1,
+    perPage: 10
+  };
+
+  try {
+    const response = await axios.post(url, {
+      query: top100Query,
+      variables
+    }, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      }
+    });
+
+    const topAnime = response.data.data.Page.media;
+
+    res.json(topAnime);
+  } catch (error) {
+    console.error('Error fetching top 100 anime:', error.message);
+    res.status(500).json({ error: 'Failed to fetch top 100 anime' });
   }
 });
