@@ -10,8 +10,9 @@
         <div class="media-main">
             <h1 class="media-title">{{ show.title }}</h1>
             <h2 class="media-subtitle">{{ show.subtitle }}</h2>
-            <p class="media-description">{{ show.description }}</p>
-            <p class="media-source">{{ show.source }}</p>
+            <div class="media-description" v-html="show.description"></div>
+            <!-- <p class="media-description">{{ show.description }}</p> -->
+            <!-- <p class="media-source">{{ show.source }}</p> -->
             <div class="media-header-actions">
             <button class="btn blue">Add to List <span class="arrow">&#9660;</span></button>
             <button class="btn heart"><span class="icon-heart">&#10084;</span></button>
@@ -43,20 +44,36 @@ const show = ref({
   title: '', 
   subtitle: '',
   description: 'replace description here',
-  source: ''
+  // source: ''
 })
+
+async function get_anime_data() {
+    try {
+    fetch('http://localhost:3000/api/anime/id', {
+      method: 'GET',
+      credentials: 'include' // important to send session cookie
+    })
+      .then(res => res.json())
+      .then(data => {
+        show.value.cover_img = data.data.Media.coverImage.large
+        show.value.title = data.data.Media.title.english
+        show.value.subtitle = data.data.Media.title.native
+        show.value.description = data.data.Media.description
+        // show.value.source = data.data.Media.source
+      })
+      .catch(err => {
+        console.error('Failed to load tending data from backend server', err)
+      })
+  } catch (error) {
+    console.error('Failed to fetch trending anime:', error);
+  }
+};
+
 
 
 // fetch media info by route, which are waited to be done
 onMounted(async() => {
-  show.value.title = 'WIND BREAKER Season 2'
-  show.value.subtitle = `The second season of WIND BREAKER`
-  show.value.description = `Welcome back to Furin High School, 
-  an institution infamous for its population of brawny brutes who solve every conflict with a show of strength. 
-  Some of the students even formed a group, Bofurin, which protects the town. Haruka Sakura, 
-  a first-year student who moved in from out of town, is only interested in one thing: fighting his way to the top!`
-  show.value.source = 'test test'
-  show.value.cover_img = 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178680-nIAhCizY46ZU.jpg'
+  get_anime_data()
 })
 
 

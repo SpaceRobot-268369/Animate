@@ -288,7 +288,6 @@ async function get_session(){
     });
 
 
-
 }
 
 
