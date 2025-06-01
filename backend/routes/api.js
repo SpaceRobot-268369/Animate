@@ -749,10 +749,23 @@ router.get('/anime/example', async (req, res) =>{
     }
     description
     episodes
+    duration
     averageScore
     genres
+    tags {
+      name
+      description
+      rank
+      category
+      isMediaSpoiler
+    }
     format
     startDate {
+      year
+      month
+      day
+    }
+    endDate {
       year
       month
       day
@@ -760,6 +773,8 @@ router.get('/anime/example', async (req, res) =>{
     status
     source
     popularity
+    favourites
+    hashtag
     season
     seasonYear
     bannerImage
@@ -767,6 +782,12 @@ router.get('/anime/example', async (req, res) =>{
       id
       site
       thumbnail
+    }
+    streamingEpisodes {
+      title
+      thumbnail
+      url
+      site
     }
     relations {
       edges {
@@ -777,6 +798,58 @@ router.get('/anime/example', async (req, res) =>{
             romaji
           }
           type
+          format
+          status
+          coverImage {
+            large
+          }
+        }
+      }
+    }
+    characters(perPage: 10) {
+      edges {
+        role
+        node {
+          id
+          name {
+            full
+            native
+          }
+          image {
+            large
+          }
+        }
+      }
+    }
+    staff(perPage: 10) {
+      edges {
+        role
+        node {
+          id
+          name {
+            full
+            native
+          }
+          image {
+            large
+          }
+        }
+      }
+    }
+    recommendations(perPage: 10, sort: RATING_DESC) {
+      nodes {
+        id
+        rating
+        mediaRecommendation {
+          id
+          title {
+            romaji
+            english
+            native
+          }
+          coverImage {
+            large
+          }
           format
         }
       }
@@ -884,6 +957,7 @@ router.get('/anime/id/:id', async (req, res) =>{
           }
           type
           format
+          status
           coverImage {
             large
           }
@@ -899,6 +973,16 @@ router.get('/anime/id/:id', async (req, res) =>{
             full
             native
           }
+          image {
+            large
+          }
+        }
+        voiceActors(language: JAPANESE) {
+          id
+          name {
+            full
+          }
+          language
           image {
             large
           }
