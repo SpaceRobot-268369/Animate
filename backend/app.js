@@ -12,6 +12,7 @@ var apiRouter = require('./routes/api');
 const {db, dbConfig} = require('./routes/db');
 var adminRouter = require('./routes/admin');
 var chattingRouter = require('./routes/chatting')
+var commentsRouter = require('./routes/comments');
 
 var app = express();
 
@@ -102,6 +103,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api', apiRouter);
+app.use('/api/comments', commentsRouter);
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use('/admin', adminRouter);
 app.use('/chatting', chattingRouter);
