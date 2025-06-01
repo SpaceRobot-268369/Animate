@@ -734,8 +734,8 @@ router.get('/top-100', async (req, res) => {
 });
 
 
-
-router.get('/anime/id', async (req, res) =>{
+// only used for debug/dev
+router.get('/anime/example', async (req, res) =>{
   const query = `query ($id: Int) {
   Media(id: $id, type: ANIME) {
     id
@@ -798,6 +798,91 @@ router.get('/anime/id', async (req, res) =>{
 }`;
 
   const variables = {id: 176301};
+  fetch('https://graphql.anilist.co', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+  },
+  body: JSON.stringify({
+    query,
+    variables
+  })
+})
+  .then(response => response.json())
+  .then(data => {
+    res.status(200).json(data);
+    // console.log(data.data.Media);
+  })
+  .catch(error => {
+    console.error(error);
+  });
+})
+
+
+router.get('/anime/id/:id', async (req, res) =>{
+  const query = `query ($id: Int) {
+  Media(id: $id, type: ANIME) {
+    id
+    title {
+      romaji
+      english
+      native
+    }
+    coverImage {
+      large
+    }
+    description
+    episodes
+    averageScore
+    genres
+    format
+    startDate {
+      year
+      month
+      day
+    }
+    status
+    source
+    popularity
+    season
+    seasonYear
+    bannerImage
+    trailer {
+      id
+      site
+      thumbnail
+    }
+    relations {
+      edges {
+        relationType
+        node {
+          id
+          title {
+            romaji
+          }
+          type
+          format
+        }
+      }
+    }
+    studios(isMain: true) {
+      nodes {
+        id
+        name
+      }
+    }
+    airingSchedule(notYetAired: true, perPage: 1) {
+      nodes {
+        airingAt
+        timeUntilAiring
+        episode
+      }
+    }
+  }
+}`;
+  const anime_id = req.params.id
+  const variables = {id: anime_id};
   fetch('https://graphql.anilist.co', {
   method: 'POST',
   headers: {

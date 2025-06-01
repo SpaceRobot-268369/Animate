@@ -10,7 +10,7 @@
 
 
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, provide } from 'vue'
 import login from './components/log-in.vue'
 import home_page from './components/home_page.vue'
 import notFound from './components/notFound.vue'
@@ -24,6 +24,7 @@ import anime_page from './components/anime_page.vue'
 
 
 const currentPath = ref('/')
+provide('currentPath', currentPath)
 
 onMounted(() => {
   let normalizedPath = window.location.pathname.trim()
@@ -51,8 +52,29 @@ const routes = {
   '/chatting_room': chatting_room,
   '/anime': anime_page
 }
+const dynamicRoutes = [
+  { pattern: /^\/anime\/id\/\d+$/, component: anime_page },
+];
 
-const currentComponent = computed(() => routes[currentPath.value] || notFound)
+// const currentComponent = computed(() => routes[currentPath.value] || notFound)
+
+const currentComponent = computed(() => {
+  // Try static match first
+  const staticComponent = routes[currentPath.value];
+  if (staticComponent) {
+    return staticComponent;
+  }
+
+  // Try dynamic match
+  for (const route of dynamicRoutes) {
+    if (route.pattern.test(currentPath.value)) {
+      return route.component;
+    }
+  }
+
+  return notFound;
+});
+
 const showLayoutComponents = computed(() => currentComponent.value === home_page)
 
 

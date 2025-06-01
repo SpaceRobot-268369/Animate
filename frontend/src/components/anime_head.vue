@@ -35,21 +35,30 @@
 
 
 <script setup>
-import {ref, onMounted} from 'vue'
-
+import {ref, inject, onMounted, computed} from 'vue'
 
 // fill data into the 'show' object to render the page
 const show = ref({
   cover_img: '',
-  title: '', 
-  subtitle: '',
-  description: 'replace description here',
+  title: 'Title', 
+  subtitle: 'Subtitle',
+  description: 'Description',
   // source: ''
 })
 
-async function get_anime_data() {
+const currentPath = inject('currentPath')
+
+function get_id_from_currentPath(currentPath) {
+  const match = currentPath.match(/^\/anime\/id\/(\d+)$/);
+  if (match) {
+    return match[1]; // This will be '1234' as a string
+  }
+  return null; // Not matched
+}
+
+async function get_anime_data(anime_id) {
     try {
-    fetch('http://localhost:3000/api/anime/id', {
+    fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -70,10 +79,15 @@ async function get_anime_data() {
 };
 
 
-
 // fetch media info by route, which are waited to be done
 onMounted(async() => {
-  get_anime_data()
+  console.log(currentPath.value)
+  const anime_id = get_id_from_currentPath(currentPath.value)
+  if (anime_id) {
+    get_anime_data(anime_id)
+  } else {
+    console.error("the id is not valid")
+  }
 })
 
 

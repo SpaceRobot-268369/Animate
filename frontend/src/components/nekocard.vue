@@ -25,4 +25,6 @@ onMounted(async () => {
 
 <style scoped>
 @import './NekoCard.css';
+
+
 </style>
