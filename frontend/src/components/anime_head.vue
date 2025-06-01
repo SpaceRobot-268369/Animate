@@ -58,21 +58,16 @@ function get_id_from_currentPath(currentPath) {
 
 async function get_anime_data(anime_id) {
     try {
-    fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
-      method: 'GET',
-      credentials: 'include' // important to send session cookie
-    })
-      .then(res => res.json())
-      .then(data => {
-        show.value.cover_img = data.data.Media.coverImage.large
-        show.value.title = data.data.Media.title.english
-        show.value.subtitle = data.data.Media.title.native
-        show.value.description = data.data.Media.description
-        // show.value.source = data.data.Media.source
-      })
-      .catch(err => {
-        console.error('Failed to load tending data from backend server', err)
-      })
+      const res = await fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
+          method: 'GET',
+          credentials: 'include'
+        });
+      const data = await res.json();
+      show.value.title = data.data.Media.title.english;
+      show.value.cover_img = data.data.Media.coverImage.large
+      show.value.title = data.data.Media.title.english
+      show.value.subtitle = data.data.Media.title.native
+      show.value.description = data.data.Media.description
   } catch (error) {
     console.error('Failed to fetch trending anime:', error);
   }

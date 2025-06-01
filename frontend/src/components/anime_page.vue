@@ -15,14 +15,44 @@
 </style>
 
 <script setup>
+import { onMounted, inject, ref } from 'vue'
 import anime_head from './anime_head.vue'
 import anime_description from './anime_description.vue'
 import Footer from './footer.vue'
 
+// const currentPath = inject('currentPath')  // this returns object
+const show = ref({
+  title: 'Anime - Title', 
+})
 
-import { onMounted } from 'vue'
+const currentPath = inject('currentPath')
+
+
+function get_id_from_currentPath(currentPath) {
+    const match = currentPath.match(/^\/anime\/id\/(\d+)$/);
+    if (match) {
+        return match[1]; // This will be '1234' as a string
+    }
+    return null; // Not matched
+}
+
+async function get_anime_data(anime_id) {
+    try {
+        const res = await fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
+            method: 'GET',
+            credentials: 'include'
+        });
+        const data = await res.json();
+        show.value.title = data.data.Media.title.english;
+    } catch (error) {
+        console.error('Failed to fetch anime data:', error);
+    }
+};
 
 onMounted(async () => {
-    document.title = 'AniMate - Shows'
+    document.title = "Anime";
+    const anime_id = get_id_from_currentPath(currentPath.value);
+    await get_anime_data(anime_id);
+    document.title = "Anime - " + show.value.title;
 })
 </script>
