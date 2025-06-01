@@ -8,6 +8,14 @@
 
 <script setup>
 // No logic needed, static fallback
+import { onMounted } from 'vue';
+
+onMounted( async () =>{
+  document.title = "AniMate - Page Not found"
+}
+)
+
+
 </script>
 
 <style scoped>

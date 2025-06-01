@@ -8,6 +8,13 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue';
+
+onMounted(async () => {
+    document.title = 'AniMate - Access Denied'
+})
+
+
 </script>
 
 <style src="./forbidden_access.css"></style>
