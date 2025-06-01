@@ -4,8 +4,8 @@
         <div class="anime-intro-sidebar">
             <!-- Meta Info -->
             <div class="anime-meta">
-                <div class="meta-badge"><span>⭐ #453 Highest Rated All Time</span></div>
-                <div class="meta-badge"><span>⭐ #12 Highest Rated 2025</span></div>
+                <div class="meta-badge"><span>Unfinished!! ⭐ #453 Highest Rated All Time</span></div>
+                <div class="meta-badge"><span>Unfinished!! ⭐ #12 Highest Rated 2025</span></div>
 
                 <p>Metadata</p>
                 <div v-for="item in metadata" :key="item.label" class="meta-section">
@@ -27,11 +27,11 @@
             <br>
             <p>Streaming</p>
             <div class="anime-links">
-                <a class="watch-link" 
+                <!-- <a class="watch-link" 
                     v-for="streaming_platform in metadata[metadata.length - 1].value" 
                     :key="streaming_platform" 
                     :href="streaming_platform.address">{{ streaming_platform.platform }}
-                </a>
+                </a> -->
             </div>
             </div>
 
@@ -103,36 +103,7 @@
 
 import {ref, onMounted, inject} from 'vue'
 
-
-
-// modify metadata here, the page will be automatically re-rendered.
-const metadata = ref([
-  { label: 'Airing', value: 'Ep 10: 6d 14m', class: 'blue' },
-  { label: 'Format', value: 'TV' },
-  { label: 'Episodes', value: '12' },
-  { label: 'Episode Duration', value: '24 mins' },
-  { label: 'Status', value: 'Releasing' },
-  { label: 'Start Date', value: 'Apr 4, 2025' },
-  { label: 'End Date', value: 'Jun 20, 2025' },
-  { label: 'Season', value: 'Spring 2025' },
-  { label: 'Average Score', value: '77%' },
-  { label: 'Popularity', value: '59,618' },
-  { label: 'Favorites', value: '1,298' },
-  { label: 'Studios', value: 'CloverWorks' },
-  { label: 'Source', value: 'Manga' },
-  { label: 'Hashtag', value: '#ウィンブレ' },
-  { label: 'Tags', value: ['Action', 'Comedy', 'Drama', 'Delinquents', 'Shounen','Found Family', 'Primarily Male Cast']},
-  { label: 'Streaming', value: [
-        {platform: 'bilibili', address: 'http://www.bilibili.com'}, 
-        {platform: 'YouTube', address: 'https://www.youtube.com'}
-  ] }
-])
-
-
-onMounted(async () => {
-    metadata.value.airing = 'Ep 10: 6d 14m'
-})
-
+const currentPath = inject('currentPath')  // this returns object
 
 
 
@@ -167,6 +138,137 @@ const staffList = [
   },
   // ...add more staff as needed
 ];
+
+
+// modify metadata here, the page will be automatically re-rendered.
+const metadata = ref([
+  { label: 'Airing', value: 'Ep 10: 6d 14m', class: 'blue' },
+  { label: 'Format', value: 'TV' },
+  { label: 'Episodes', value: '12' },
+  { label: 'Episode Duration', value: '24 mins' },
+  { label: 'Status', value: 'Releasing' },
+  { label: 'Start Date', value: 'Apr 4, 2025' },
+  { label: 'End Date', value: 'Jun 20, 2025' },
+  { label: 'Season', value: 'Spring 2025' },
+  { label: 'Average Score', value: '77%' },
+  { label: 'Popularity', value: '59,618' },
+  { label: 'Favorites', value: '1,298' },
+  { label: 'Studios', value: 'CloverWorks' },
+  { label: 'Source', value: 'Manga' },
+  { label: 'Hashtag', value: '#ウィンブレ' },
+  { label: 'Tags', value: ['Action', 'Comedy', 'Drama', 'Delinquents', 'Shounen','Found Family', 'Primarily Male Cast']},
+])
+
+const response_data = ref({})
+
+function get_id_from_currentPath(currentPath) {
+  const match = currentPath.match(/^\/anime\/id\/(\d+)$/);
+  if (match) {
+    return match[1]; // This will be '1234' as a string
+  }
+  return null; // Not matched
+}
+
+async function get_anime_data(anime_id) {
+    try {
+        const res = await fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
+            method: 'GET',
+            credentials: 'include'
+        });
+        const data = await res.json();
+        response_data.value = data
+    } catch (error) {
+        console.error('Failed to fetch anime data:', error);
+    }
+};
+
+function fillMetadataFromResponse(response_data) {
+  const media = response_data.value.data.Media;
+
+  metadata.value = [
+    {
+      label: 'Airing',
+      value: media.airingSchedule.nodes.length > 0
+        ? `Ep ${media.airingSchedule.nodes[0].episode}: ${formatTime(media.airingSchedule.nodes[0].timeUntilAiring)}`
+        : 'Finished',
+      class: 'blue'
+    },
+    { label: 'Format', value: media.format || '' },
+    { label: 'Episodes', value: media.episodes || '' },
+    { label: 'Episode Duration', value: media.duration ? `${media.duration} mins` : '' },
+    { label: 'Status', value: media.status || '' },
+    {
+      label: 'Start Date',
+      value: media.startDate ? formatDate(media.startDate) : ''
+    },
+    {
+      label: 'End Date',
+      value: media.endDate ? formatDate(media.endDate) : ''
+    },
+    {
+      label: 'Season',
+      value: media.season && media.seasonYear
+        ? `${capitalize(media.season)} ${media.seasonYear}`
+        : ''
+    },
+    { label: 'Average Score', value: media.averageScore ? `${media.averageScore}%` : '' },
+    { label: 'Popularity', value: media.popularity?.toLocaleString() || '' },
+    { label: 'Favorites', value: media.favourites?.toLocaleString() || '' },
+    {
+      label: 'Studios',
+      value: media.studios.nodes.map(node => node.name).join(', ')
+    },
+    {
+      label: 'Source',
+      value: media.source ? capitalize(media.source.replace(/_/g, ' ')) : ''
+    },
+    { label: 'Hashtag', value: media.hashtag || 'None' },
+    { label: 'Tags', value: media.genres || [] },
+    {
+      label: 'Streaming',
+      value: media.streamingEpisodes?.map(ep => ({
+        platform: ep.site,
+        address: ep.url
+      })) || []
+    }
+  ];
+}
+
+// helper function: format seconds to 'Xd Xh'
+function formatTime(seconds) {
+  const days = Math.floor(seconds / (60 * 60 * 24));
+  const hours = Math.floor((seconds % (60 * 60 * 24)) / (60 * 60));
+  return `${days}d ${hours}h`;
+}
+
+// helper function: format date
+function formatDate(date) {
+  const monthNames = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+  ];
+  return `${monthNames[date.month - 1]} ${date.day}, ${date.year}`;
+}
+
+// helper function: capitalize first letter
+function capitalize(str) {
+  if (!str) return '';
+  return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+}
+
+
+
+
+onMounted(async () => {
+    const anime_id = get_id_from_currentPath(currentPath.value);
+    await get_anime_data(anime_id);
+    fillMetadataFromResponse(response_data);
+})
+
+
+
+
+
 </script>
 
 
