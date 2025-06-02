@@ -96,10 +96,14 @@
                 </div>
             </div>
             </div>
-        </div>
+        
+          </div>
 
+        <div class="block comment-block">
         <!-- ...more blocks like Status Distribution, Recommendations, etc. -->
+              <comment_section/>
         </div>
+      </div>  
     </div>
 </template>
 
@@ -108,6 +112,8 @@
 
 <script setup>
 // import { meta } from 'eslint-plugin-vue';
+import comment_section from './comment_section.vue'
+
 
 import {ref, onMounted, inject, reactive} from 'vue'
 const currentPath = inject('currentPath')  // this returns object
