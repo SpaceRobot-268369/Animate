@@ -9,7 +9,7 @@
 
     </div>
 
-    <div>
+    <div  class="search_bar">
       <!-- <textarea name="search" id="" placeholder="type here"></textarea> -->
       <input type="text" id="search_input" v-model="search_input" placeholder="Search..." />
       <button id="search_button" @click="handleSearch">Search</button>
@@ -61,7 +61,7 @@
       </li>
 
       <li v-if="username ==='guest'" class="nav-item dropdown">
-        <a href="/login"><button type="button">log in</button></a>
+        <a href="/login"><button type="button" class="loginbtn">Login</button></a>
       </li>
     </ul>
   </nav>

@@ -6,6 +6,7 @@
   color: white;
   padding: 0 2rem;
   height: 64px;
+  
 }
 
 .nav-logo {
@@ -41,8 +42,9 @@
 .nav-item a {
   text-decoration: none;
   color: white;
-  font-weight: bold;
+  
   padding: 8px 12px;
+
 }
 
 
@@ -91,7 +93,8 @@
 
 a {
   text-decoration: none;
-  color: inherit;
+  color:inherit;
+  
 }
 
 
@@ -144,3 +147,44 @@ a {
 
 
 .nav-item.dropdown:hover .dropdown-toggle {background-color: #3e8e41;}
+
+#search_input {
+  border: none;
+  outline: none;
+  padding: 8px 12px;
+  flex: 1;
+  border-radius: 0; /* 由容器處理圓角 */
+}
+
+
+
+#search_button {
+  border: none;
+  padding: 8px 16px;
+  background-color: #3838a1;
+  color: white;
+  cursor: pointer;
+  border-radius: 0; 
+}
+
+
+
+.search_bar {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 6px;
+  overflow: hidden; 
+}
+
+.loginbtn{
+  border-radius: 5px;
+  background-color: #3838a1;
+  color: white;
+  cursor: pointer;
+
+
+
+
+
+}
