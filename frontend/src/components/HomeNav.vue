@@ -50,7 +50,7 @@
 
       <li v-if="username !== 'guest'" class="nav-item">
         <div class="profile-wrapper" @click="showDropdown = !showDropdown">
-          <img id="user_profile_img" :src="avatarSrc" alt="Profile image" />
+          <img id="user_profile_img" :src="avatarSrc" alt="Profile image" referrerpolicy="no-referrer" />
 
           <ul class="dropdown-menu" v-show="showDropdown">
             <li><a href="#" @click.prevent="handleLogout">Logout</a></li>
@@ -154,21 +154,8 @@ onMounted(() => {
       if (data.loggedIn) {
         isGuest.value = false;
         username.value = data.user;
+        avatarSrc.value = data.avatar;
         console.log('✅ Logged in as:', username.value);
-
-        
-        // Fetch user profile image if available
-        fetch('http://localhost:3000/api/get_avatar', {
-          credentials: 'include'
-        })
-          .then(res => res.blob())
-          .then(blob => {
-            avatarSrc.value = URL.createObjectURL(blob);
-          })
-          .catch(err => {
-            console.error('❌ Failed to load avatar image:', err);
-          });
-
       } else {
         isGuest.value = true;
         username.value = 'guest'

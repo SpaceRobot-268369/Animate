@@ -108,10 +108,14 @@ router.post('/auth/signup', async (req, res) => {
 
 // login status check
 router.get('/auth/status', (req, res) => {
-  if (req.session.user !== "guest") {
-    res.json({ loggedIn: true, user: req.session.user });
+  if (req.session?.user) {
+    res.json({
+      loggedIn: true,
+      user: req.session.user.username,
+      avatar: req.session.user.avatar
+    });
   } else {
-    res.json({ loggedIn: false, user: req.session.user });
+    res.json({ loggedIn: false });
   }
 });
 
@@ -127,13 +131,7 @@ router.get('/auth/logout', (req, res) => {
 
 
 
-router.get('/status', (req, res) => {
-  if (req.session?.user) {
-    res.json({ loggedIn: true, user: req.session.user });
-  } else {
-    res.json({ loggedIn: false });
-  }
-});
+
 
 
 

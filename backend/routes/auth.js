@@ -20,7 +20,7 @@ router.get('/google/callback',
     req.session.user={
       email: req.user.email,
       username: req.user.name,
-      avatar: req.user.avatar    
+      avatar: req.user.photos?.[0]?.value    
 
     };
     

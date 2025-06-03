@@ -6,6 +6,18 @@
       <p>session_content: {{ session_content }}</p>
       <p v-if="isGuest">You are browsing as a guest.</p>
       <p v-else>Hello, {{ username }} 👋</p>
+      <img 
+        v-if="!isGuest && avatar" 
+        :src="avatar" 
+        alt="User Avatar" 
+        class="avatar-img" 
+      />
+      <img 
+        v-else 
+        src="/default-avatar.png" 
+        alt="Default Avatar" 
+        class="avatar-img" 
+      />
 
 
     </header>
@@ -240,7 +252,6 @@ async function fetchTop100() {
 
 
 onMounted(() => {
-  get_session() //used for testing
   fetchTrendingAnime()
   fetchPopularThisSeason()
   fetchUpcomingSeason()
@@ -255,14 +266,8 @@ onMounted(() => {
     .then(data => {
       if (data.loggedIn) {
         isGuest.value = false;
-        // if login with third party auth
-        if (data.user.email && !data.user.username){
-          username.value = extractNameFromEmail(data.user.email);
-        }else{
-          username.value = data.user.username;
-          avatar.value = data.user.avatar;
-        }
-        avatar.value = data.user.avatar; 
+        username.value = data.user;
+        avatar.value = data.avatar;
         console.log('✅ Logged in as:', username.value);
       } else {
         isGuest.value = true;
@@ -274,21 +279,6 @@ onMounted(() => {
     });
 });
 
-async function get_session(){
-  fetch('http://localhost:3000/api/session', {
-    method: 'GET',
-    credentials: 'include'
-  })
-    .then(res => res.json())
-    .then(data => {
-      session_content.value = data
-    })
-    .catch(err => {
-      console.error('❌ Failed to fetch session:', err);
-    });
-
-
-}
 
 
 
@@ -298,4 +288,11 @@ async function get_session(){
 
 <style scoped>
 @import './home_section.css';
+.avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-left: 8px;
+  vertical-align: middle;
+}
 </style>
