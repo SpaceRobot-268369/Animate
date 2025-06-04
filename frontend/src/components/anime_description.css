@@ -5,8 +5,12 @@
   max-width: 1240px;
   margin: 32px auto 0 auto;
   gap: 38px;
-  color: #f4f4f4;
+  color:#062ef7;
   font-family: "Overpass", Arial, sans-serif;
+}
+.dark .anime-intro-wrap{
+  background-color: #1c1d24;
+
 }
 
 /* SIDEBAR */

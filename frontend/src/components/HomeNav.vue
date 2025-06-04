@@ -9,11 +9,11 @@
 
     </div>
 
-    <div  class="search_bar">
-      <!-- <textarea name="search" id="" placeholder="type here"></textarea> -->
+    <!-- <div  class="search_bar">
+      <textarea name="search" id="" placeholder="type here"></textarea> 
       <input type="text" id="search_input" v-model="search_input" placeholder="Search..." />
       <button id="search_button" @click="handleSearch">Search</button>
-    </div>
+    </div>-->
 
     <ul class="nav-menu">
       <li class="nav-item">
