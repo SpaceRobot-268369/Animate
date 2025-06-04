@@ -20,6 +20,7 @@ import admin_panel from './components/admin_panel.vue'
 import forbidden_access from './components/forbidden_access.vue'
 import chatting_room from './components/chatting_room.vue'
 import anime_page from './components/anime_page.vue'
+import my_profile from './components/MY.vue'
 
 
 
@@ -47,6 +48,7 @@ const routes = {
   '/login': login,
   '/signup': signup,
   '/my-account': myaccount,
+  '/my': my_profile,
   '/admin': admin_panel,
   '/forbidden': forbidden_access,
   '/chatting_room': chatting_room,

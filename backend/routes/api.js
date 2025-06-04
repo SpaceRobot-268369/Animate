@@ -382,7 +382,7 @@ router.post('/profile', upload.single('avatar'), async (req, res) => {
     }
     if (password) {
       const hash = await bcrypt.hash(password, 10);
-      fields.push('password = ?');
+      fields.push('password_hashed = ?');
       values.push(hash);
     }
     if (avatarPath) {
