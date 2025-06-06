@@ -60,7 +60,82 @@ app.use('/', async (req, res, next) => {
   }
   next()
 });
+app.get('/api/comments/:noteId', async (req, res) => {
+  const { noteId } = req.params;
+  const sql = `
+    SELECT
+      c.comment_id,
+      c.comment_text,
+      c.user_id,
+      u.username,
+      c.note_id,
+      c.parent_id,
+      c.isSuspended
+    FROM Comments c
+    JOIN Users u ON c.user_id = u.user_id
+    WHERE c.note_id = ?
+    ORDER BY c.created_at ASC
+  `;
+  try {
+    const [rows] = await db.execute(sql, [noteId]);
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to fetch comments' });
+  }
+});
+app.get('/api/current_user', async (req, res) => {
+  const userId = req.headers['x-user-id'];
 
+  if (!userId) {
+    return res.status(401).json({ error: 'Missing user ID' });
+  }
+
+  try {
+    const [rows] = await db.execute(`
+      SELECT user_id, username, avatar
+      FROM Users
+      WHERE user_id = ?
+      LIMIT 1
+    `, [userId]);
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    res.json(rows[0]);
+  } catch (err) {
+    console.error('Error fetching current user:', err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+/* app.get('/api/current_user', async (req, res) => {
+  try {
+    // ✅ 假設已登入者的 user_id 存在 session 中（你可以根據實作方式調整）
+    const userId = req.session?.user_id
+
+    if (!userId) {
+      return res.status(401).json({ error: 'Not logged in' })
+    }
+
+    const [rows] = await db.execute(`
+      SELECT user_id, username, avatar
+      FROM Users
+      WHERE user_id = ?
+      LIMIT 1
+    `, [userId])
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' })
+    }
+
+    res.json(rows[0])
+  } catch (err) {
+    console.error('Error fetching current user:', err)
+    res.status(500).json({ error: 'Internal server error' })
+  }
+})
+ */
 
 
 // session setup
