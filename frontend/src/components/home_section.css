@@ -5,9 +5,7 @@
   font-family: 'Segoe UI', sans-serif;
   transition: background-color 0.3s ease;
 }
-.dark .home-container{
-  background-color: #252c47;
-}
+
 
 .home-header {
   text-align: center;
@@ -17,11 +15,19 @@
 
 }
 
-.dark p{
-color:white;
+
+.darl-mode.home-container{
+
+  min-height: 100vh;
+  padding: 2rem;
+  background-color:black;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background-color 0.3s ease;
+
+
+
 
 }
-
 
 
 .cards {
