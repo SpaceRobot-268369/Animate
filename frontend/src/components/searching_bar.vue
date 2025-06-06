@@ -87,14 +87,22 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount ,computed} from 'vue'
 
 const search = ref('')
 const genres = [
   'Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror',
   'Mahou Shoujo', 'Mecha', 'Music', 'Mystery', 'Psychological', 'Romance'
 ]
-const years = Array.from({ length: 2026 - 1950 + 1 }, (_, i) => `${2026 - i}`)
+const allYears = Array.from({ length: 2026 - 1980 + 1 }, (_, i) => 2026 - i);
+
+const years = computed(() => {
+  const cutoff = 2020;
+  const filtered = allYears.filter(y => y >= cutoff);
+  filtered.push('Before 2020');
+  return filtered;
+});
+
 const seasons = ['Winter', 'Spring', 'Summer', 'Fall']
 const formats = ['TV Show', 'Movie', 'TV Short', 'Special', 'OVA', 'ONA', 'Music']
 
