@@ -2,6 +2,17 @@
   <div class="comment-section">
     <h2 class="section-title">Comments</h2>
 
+    <!-- 新评论输入 -->
+    <div class="new-comment">
+      <textarea
+        v-model="newContent"
+        placeholder="写下你的评论…"
+        rows="3"
+      ></textarea>
+      <button @click="submitComment">发布评论</button>
+    </div>
+
+    <!-- 评论列表 -->
     <div 
       v-for="comment in comments" 
       :key="comment.id" 
@@ -9,13 +20,10 @@
     >
       <p>
         <strong>{{ comment.username }}:</strong>
-        <span 
-          :class="{ suspended: comment.isSuspended }"
-        >
+        <span :class="{ suspended: comment.isSuspended }">
           {{ comment.isSuspended ? '[Suspended]' : comment.content }}
         </span>
       </p>
-
       <button 
         v-if="isAdmin && !comment.isSuspended" 
         class="suspend-btn" 
@@ -28,26 +36,91 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue';
 
-// 模擬目前登入狀態（實務中應由 props / store / cookie 傳入）
-const isAdmin = true
+// 接收父组件传入的 animeId
+const props = defineProps({
+  animeId: {
+    type: Number,
+    required: false
+  }
+});
 
-// 模擬評論資料（實務中應由 props 或 fetch API 獲得）
-const comments = ref([
-  { id: 1, username: 'Alice', content: 'Amazing animation and story!', isSuspended: false },
-  { id: 2, username: 'Bob', content: 'Not my type, too slow.', isSuspended: false },
-  { id: 3, username: 'Charlie', content: 'Voice acting is top-tier.', isSuspended: false }
-])
+// 允许通过 props 传递 animeId，否则从 URL 路径解析
+let animeIdValue = props.animeId;
+if (!animeIdValue) {
+  const segments = window.location.pathname.split('/');
+  const last = segments.pop() || segments.pop(); // handle trailing slash
+  animeIdValue = parseInt(last, 10);
+}
 
-// Suspend 處理（應改為後端串接）
-function suspendComment(id) {
-  const target = comments.value.find(c => c.id === id)
-  if (target) {
-    target.isSuspended = true
-    // TODO: 發送 API 更新資料庫中的 suspend 狀態
+// 管理员标识（真环境可从 store 或 session 中获取）
+const isAdmin = true;
+
+// 评论数据与新评论内容
+const comments = ref([]);
+const newContent = ref('');
+
+// 拉取评论
+async function fetchComments() {
+  try {
+    const res = await fetch(
+      `http://localhost:3000/api/comments/${animeIdValue}`,
+      { credentials: 'include' }
+    );
+    comments.value = await res.json();
+  } catch (err) {
+    console.error('Failed to fetch comments:', err);
   }
 }
+
+// 提交新评论
+async function submitComment() {
+  const trimmed = newContent.value.trim();
+  if (!trimmed) {
+    console.warn('Empty comment, skip submit');
+    return;
+  }
+  const payload = { anime_id: animeIdValue, content: trimmed };
+  console.log('Submitting comment payload:', payload);
+  try {
+    const res = await fetch('http://localhost:3000/api/comments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const errorData = await res.json();
+      console.error('Submit failed:', errorData);
+      return;
+    }
+    const added = await res.json();
+    comments.value.unshift(added);
+    newContent.value = '';
+  } catch (err) {
+    console.error('Failed to submit comment:', err);
+  }
+}
+
+// 暂停评论
+async function suspendComment(id) {
+  const target = comments.value.find(c => c.id === id);
+  if (target) {
+    target.isSuspended = true;
+    try {
+      await fetch(`http://localhost:3000/api/comments/suspend/${id}`, {
+        method: 'POST',
+        credentials: 'include'
+      });
+    } catch (err) {
+      console.error('Failed to suspend comment:', err);
+    }
+  }
+}
+
+// 组件挂载后拉取评论
+onMounted(fetchComments);
 </script>
 
 <style scoped>
@@ -66,6 +139,41 @@ function suspendComment(id) {
   margin-bottom: 1rem;
   border-bottom: 1px solid #444;
   padding-bottom: 0.5rem;
+}
+
+.new-comment {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 60px;
+  background: #232343;
+  border: 1px solid #444;
+  color: #eee;
+  border-radius: 5px;
+  padding: 0.7rem;
+  font-size: 1rem;
+}
+
+.new-comment button {
+  align-self: flex-end;
+  background: #00bcd4;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.new-comment button:hover {
+  background: #0097a7;
 }
 
 .comment-item {
