@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Anime Detail</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    .anime-detail {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #252632;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .anime-detail img {
+      width: 100%;
+      border-radius: 6px;
+    }
+    .anime-detail h1 {
+      margin: 1rem 0 0.5rem;
+    }
+    .anime-detail p {
+      margin: 0.5rem 0;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="anime-detail" id="anime-detail">
+    Loading anime details...
+  </div>
+
+  <script>
+    async function fetchAnimeDetail() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('id');
+
+      if (!id) {
+        document.getElementById('anime-detail').innerHTML = '<p>Invalid anime ID.</p>';
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/anime/id/${id}`);
+        const result = await response.json();
+        const anime = result.data.Media;
+
+        document.getElementById('anime-detail').innerHTML = `
+          <img src="${anime.coverImage.large}" alt="${anime.title.romaji}">
+          <h1>${anime.title.romaji}</h1>
+          <p><strong>English:</strong> ${anime.title.english || 'N/A'}</p>
+          <p><strong>Native:</strong> ${anime.title.native}</p>
+          <p><strong>Format:</strong> ${anime.format}</p>
+          <p><strong>Status:</strong> ${anime.status}</p>
+          <p><strong>Episodes:</strong> ${anime.episodes}</p>
+          <p><strong>Season:</strong> ${anime.season} ${anime.seasonYear}</p>
+          <p><strong>Genres:</strong> ${anime.genres.join(', ')}</p>
+          <p>${anime.description}</p>
+        `;
+      } catch (error) {
+        document.getElementById('anime-detail').innerHTML = '<p>Error loading anime details.</p>';
+        console.error('Fetch error:', error);
+      }
+    }
+
+    fetchAnimeDetail();
+  </script>
+</body>
+</html>
