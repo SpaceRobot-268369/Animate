@@ -23,6 +23,10 @@
       width: 200px;
       padding: 1rem;
       box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    .anime-card:hover {
+      transform: scale(1.03);
     }
     .anime-card img {
       width: 100%;
@@ -38,9 +42,10 @@
       font-size: 0.9rem;
       color: #ccc;
     }
-    .anime-card a {
+    a.anime-link {
       text-decoration: none;
       color: inherit;
+      display: block;
     }
   </style>
 </head>
@@ -74,15 +79,14 @@
 
         container.innerHTML = '';
         data.forEach(anime => {
-          const card = document.createElement('div');
-          card.className = 'anime-card';
+          const card = document.createElement('a');
+          card.className = 'anime-card anime-link';
+          card.href = `/anime/id/${anime.id}`;
           card.innerHTML = `
-            <a href="/anime.html?id=${anime.id}">
-              <img src="${anime.coverImage.large}" alt="${anime.title.romaji}" />
-              <h3>${anime.title.romaji}</h3>
-            </a>
-            <p>${anime.format} | ${anime.season} ${anime.seasonYear}</p>
-            <p>${anime.genres.join(', ')}</p>
+            <img src="${anime.coverImage?.large || ''}" alt="${anime.title?.romaji || 'No Title'}" />
+            <h3>${anime.title?.romaji || 'No Title'}</h3>
+            <p>${anime.format || ''} | ${anime.season || ''} ${anime.seasonYear || ''}</p>
+            <p>${Array.isArray(anime.genres) ? anime.genres.join(', ') : ''}</p>
           `;
           container.appendChild(card);
         });
