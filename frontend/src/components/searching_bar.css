@@ -148,3 +148,17 @@
     padding: 16px 6px 10px 6px;
   }
 }
+
+.search-btn {
+  padding: 10px 20px;
+  background-color: #222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 20px;
+}
+.search-btn:hover {
+  background-color: #444;
+}

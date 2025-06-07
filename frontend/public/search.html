@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Search Results</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+#search-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-start;
+}
+
+.anime-card {
+  background-color: #252632;
+  border-radius: 8px;
+  width: 200px;
+  padding: 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+.anime-card:hover {
+  transform: scale(1.03);
+}
+
+.anime-card img {
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.anime-card h3 {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 1.1rem;
+}
+
+.anime-card p {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+a.anime-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* 新增：搜索标签区域样式 */
+.search-tags {
+  margin: 1rem 0 1.5rem;
+  font-size: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search-tags span {
+  background-color: #2e2f3e;
+  color: #ddd;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}  </style>
+</head>
+<body>
+  <h1>Search Results</h1>
+  <div id="search-tags" class="search-tags"></div>
+  <div id="search-results">Loading search results...</div>
+  <script>
+    const params = JSON.parse(localStorage.getItem('searchPayload') || '{}');
+    const container = document.getElementById('search-results');
+
+    // 渲染搜索条件标签
+    function renderSearchTags(params) {
+      const tagArea = document.getElementById('search-tags');
+      const tagTexts = [
+        `Search: ${params.keyword?.trim() || 'Any'}`,
+        `Genre: ${params.genres?.[0] || 'Any'}`,
+        `Year: ${params.year || 'Any'}`,
+        `Season: ${params.season || 'Any'}`,
+        `Format: ${params.format || 'Any'}`
+      ];
+      tagArea.innerHTML = tagTexts.map(t => `<span>${t}</span>`).join('');
+    }
+
+    // 请求并渲染搜索结果
+    async function fetchResults() {
+      try {
+        const res = await fetch('http://localhost:3000/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(params)
+        });
+
+        if (!res.ok) {
+          container.innerHTML = `<p>Error: ${res.status} ${res.statusText}</p>`;
+          return;
+        }
+
+        const data = await res.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          container.innerHTML = '<p>No results found.</p>';
+          return;
+        }
+
+        container.innerHTML = '';
+        data.forEach(anime => {
+          const card = document.createElement('a');
+          card.className = 'anime-card anime-link';
+          card.href = `/anime/id/${anime.id}`;
+          card.innerHTML = `
+            <img src="${anime.coverImage?.large || ''}" alt="${anime.title?.romaji || 'No Title'}" />
+            <h3>${anime.title?.romaji || 'No Title'}</h3>
+            <p>${anime.format || ''} | ${anime.season || ''} ${anime.seasonYear || ''}</p>
+            <p>${Array.isArray(anime.genres) ? anime.genres.join(', ') : ''}</p>
+          `;
+          container.appendChild(card);
+        });
+
+      } catch (error) {
+        container.innerHTML = `<p>Error loading results: ${error.message}</p>`;
+        console.error('Fetch error:', error);
+      }
+    }
+
+    renderSearchTags(params);
+    fetchResults();
+  </script>
+</body>
+</html>

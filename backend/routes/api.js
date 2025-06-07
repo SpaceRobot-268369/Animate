@@ -1062,69 +1062,68 @@ router.get('/anime/id/:id', async (req, res) =>{
 
 
 
-// searching function
-// not working !!!!
-// router.post('/search', async (req, res) => {
-//   const ANILIST_API = 'https://graphql.anilist.co';
-//   const { keyword, genres, year, season, format } = req.body;
+// Search anime with filters (working version)
+router.post('/search', async (req, res) => {
+  const ANILIST_API = 'https://graphql.anilist.co';
+  const { keyword, genres, year, season, format } = req.body;
 
-//   const query = `
-//     query ($search: String, $genres: [String], $season: MediaSeason, $seasonYear: Int, $format: MediaFormat) {
-//       Page(perPage: 10) {
-//         media(
-//           search: $search,
-//           type: ANIME,
-//           genre_in: $genres,
-//           season: $season,
-//           seasonYear: $seasonYear,
-//           format: $format
-//         ) {
-//           id
-//           title {
-//             romaji
-//             english
-//             native
-//           }
-//           coverImage {
-//             large
-//           }
-//           format
-//           status
-//           season
-//           seasonYear
-//           genres
-//         }
-//       }
-//     }
-//   `;
+  const query = `
+    query ($search: String, $genres: [String], $season: MediaSeason, $seasonYear: Int, $format: MediaFormat) {
+      Page(perPage: 20) {
+        media(
+          search: $search,
+          type: ANIME,
+          genre_in: $genres,
+          season: $season,
+          seasonYear: $seasonYear,
+          format: $format
+        ) {
+          id
+          title {
+            romaji
+            english
+            native
+          }
+          coverImage {
+            large
+          }
+          format
+          status
+          season
+          seasonYear
+          genres
+        }
+      }
+    }
+  `;
 
-//   const variables = {
-//     search: keyword || null,
-//     genres: (Array.isArray(genres) && genres.length > 0) ? genres : undefined,
-//     season: season?.trim() || undefined,
-//     seasonYear: (year && !isNaN(parseInt(year))) ? parseInt(year) : undefined,
-//     format: format?.trim() || undefined
-//   };
+  const variables = {
+    ...(keyword?.trim() && { search: keyword.trim() }),
+    ...(Array.isArray(genres) && genres.length > 0 && { genres }),
+    ...(season?.trim() && { season: season.trim().toUpperCase() }),
+    ...(year && !isNaN(parseInt(year)) && { seasonYear: parseInt(year) }),
+    ...(format?.trim() && { format: format.trim().toUpperCase() })
+  };
 
-//   try {
-//     const response = await fetch(ANILIST_API, {
-//       method: 'POST',
-//       headers: {
-//         'Content-Type': 'application/json',
-//         'Accept': 'application/json',
-//       },
-//       body: JSON.stringify({ query, variables }),
-//     });
+  try {
+    const response = await fetch(ANILIST_API, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify({ query, variables }),
+    });
 
-//     const data = await response.json();
+    const data = await response.json();
 
-//     if (data.errors) {
-//       return res.status(500).json({ error: 'AniList API Error', details: data.errors });
-//     }
+    if (data.errors) {
+      return res.status(500).json({ error: 'AniList API Error', details: data.errors });
+    }
 
-//     return res.json(data.data.Page.media);
-//   } catch (error) {
-//     console.error('AniList Search Error:', error);
-//     return res.status(500).json({ error: 'Internal Server Error' });
-//   }
-// });
+    return res.json(data.data.Page.media);
+  } catch (error) {
+    console.error('AniList Search Error:', error);
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+});
