@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Search Results</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    #search-results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: flex-start;
+    }
+    .anime-card {
+      background-color: #252632;
+      border-radius: 8px;
+      width: 200px;
+      padding: 1rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    .anime-card img {
+      width: 100%;
+      border-radius: 6px;
+    }
+    .anime-card h3 {
+      margin: 0.5rem 0 0.2rem;
+      font-size: 1.1rem;
+    }
+    .anime-card p {
+      margin: 0.2rem 0;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Search Results</h1>
+  <div id="search-results">Loading search results...</div>
+  <script>
+async function fetchResults() {
+  const params = JSON.parse(localStorage.getItem('searchPayload') || '{}');
+  const container = document.getElementById('search-results');
+
+  try {
+    console.log("Sending search payload:", params);
+
+    const res = await fetch('http://localhost:3000/api/search', {  // 注意改成你的后端服务器地址
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params)
+    });
+
+    if (!res.ok) {
+      container.innerHTML = `<p>Error: ${res.status} ${res.statusText}</p>`;
+      return;
+    }
+
+    const data = await res.json();
+
+    if (!Array.isArray(data) || data.length === 0) {
+      container.innerHTML = '<p>No results found.</p>';
+      return;
+    }
+
+    container.innerHTML = '';
+    data.forEach(anime => {
+      const card = document.createElement('div');
+      card.className = 'anime-card';
+      card.innerHTML = `
+        <img src="${anime.coverImage.large}" alt="${anime.title.romaji}" />
+        <h3>${anime.title.romaji}</h3>
+        <p>${anime.format} | ${anime.season} ${anime.seasonYear}</p>
+        <p>${anime.genres.join(', ')}</p>
+      `;
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    container.innerHTML = `<p>Error loading results: ${error.message}</p>`;
+    console.error('Fetch error:', error);
+  }
+}
+
+fetchResults();
+</script>
+
+</body>
+</html>
