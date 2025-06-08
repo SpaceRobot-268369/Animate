@@ -21,7 +21,7 @@ import { onMounted, inject, ref } from 'vue'
 import anime_head from './anime_head.vue'
 import anime_description from './anime_description.vue'
 import Footer from './footer.vue'
-import HomeNav from './Homenav.vue'
+import HomeNav from './HomeNav.vue'
 
 // const currentPath = inject('currentPath')  // this returns object
 const show = ref({
@@ -41,7 +41,7 @@ function get_id_from_currentPath(currentPath) {
 
 async function get_anime_data(anime_id) {
     try {
-        const res = await fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
+        const res = await fetch(`http://139.84.201.140:3000/api/anime/id/${anime_id}`, {
             method: 'GET',
             credentials: 'include'
         });

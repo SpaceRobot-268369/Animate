@@ -147,7 +147,7 @@ function extractNameFromEmail(email) {
 
 async function fetchTrendingAnime() {
   try {
-    fetch('http://localhost:3000/api/trending', {
+    fetch('http://139.84.201.140:3000/api/trending', {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -165,7 +165,7 @@ async function fetchTrendingAnime() {
 
 async function fetchPopularThisSeason() {
   try {
-    fetch('http://localhost:3000/api/season_popular', {
+    fetch('http://139.84.201.140:3000/api/season_popular', {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -183,7 +183,7 @@ async function fetchPopularThisSeason() {
 
 async function fetchUpcomingSeason() {
   try {
-    fetch('http://localhost:3000/api/upcoming-season', {
+    fetch('http://139.84.201.140:3000/api/upcoming-season', {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -201,7 +201,7 @@ async function fetchUpcomingSeason() {
 
 async function fetchAllTimePopular() {
   try {
-    fetch('http://localhost:3000/api/popular-alltime', {
+    fetch('http://139.84.201.140:3000/api/popular-alltime', {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -219,7 +219,7 @@ async function fetchAllTimePopular() {
 
 async function fetchTop100() {
   try {
-    fetch('http://localhost:3000/api/top-100', {
+    fetch('http://139.84.201.140:3000/api/top-100', {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -250,7 +250,7 @@ onMounted(() => {
   fetchAllTimePopular()
   fetchTop100()
 
-  fetch('http://localhost:3000/api/auth/status', {
+  fetch('http://139.84.201.140:3000/api/auth/status', {
     method: 'GET',
     credentials: 'include' // important to send session cookie
   })
@@ -278,7 +278,7 @@ onMounted(() => {
 });
 
 async function get_session(){
-  fetch('http://localhost:3000/api/session', {
+  fetch('http://139.84.201.140:3000/api/session', {
     method: 'GET',
     credentials: 'include'
   })

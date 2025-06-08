@@ -65,7 +65,7 @@ const newContent = ref('');
 async function fetchComments() {
   try {
     const res = await fetch(
-      `http://localhost:3000/api/comments/${animeIdValue}`,
+      `http://139.84.201.140:3000/api/comments/${animeIdValue}`,
       { credentials: 'include' }
     );
     comments.value = await res.json();
@@ -84,7 +84,7 @@ async function submitComment() {
   const payload = { anime_id: animeIdValue, content: trimmed };
   console.log('Submitting comment payload:', payload);
   try {
-    const res = await fetch('http://localhost:3000/api/comments', {
+    const res = await fetch('http://139.84.201.140:3000/api/comments', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -109,7 +109,7 @@ async function suspendComment(id) {
   if (target) {
     target.isSuspended = true;
     try {
-      await fetch(`http://localhost:3000/api/comments/suspend/${id}`, {
+      await fetch(`http://139.84.201.140:3000/api/comments/suspend/${id}`, {
         method: 'POST',
         credentials: 'include'
       });

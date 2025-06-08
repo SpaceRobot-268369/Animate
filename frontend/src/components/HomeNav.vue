@@ -123,7 +123,7 @@ function handleSearch() {
 
 const handleLogout = async () => {
   try {
-    const res = await fetch('http://localhost:3000/api/auth/logout', {
+    const res = await fetch('http://139.84.201.140:3000/api/auth/logout', {
       method: 'GET',
       credentials: 'include', // important to include session cookie
     });
@@ -145,7 +145,7 @@ const username = ref('guest') // for testing
 
 onMounted(async () => {
   try {
-    const res = await fetch('http://localhost:3000/api/my', {
+    const res = await fetch('http://139.84.201.140:3000/api/my', {
       method: 'GET',
       credentials: 'include'
     });
@@ -162,9 +162,9 @@ onMounted(async () => {
     if (data.avatar) {
       avatarSrc.value = data.avatar.startsWith('http')
         ? data.avatar
-        : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+        : `http://139.84.201.140:3000/uploads/avatars/${data.avatar}`;
     } else {
-      avatarSrc.value = 'http://localhost:3000/uploads/guest.png'; // 默认头像
+      avatarSrc.value = 'http://139.84.201.140:3000/uploads/guest.png'; // 默认头像
     }
   } catch (err) {
     console.error('Error fetching profile:', err);
@@ -173,7 +173,7 @@ onMounted(async () => {
   }
 
   try {
-    const res = await fetch('http://localhost:3000/admin/auth', {
+    const res = await fetch('http://139.84.201.140:3000/admin/auth', {
       method: 'GET',
       credentials: 'include'
     });

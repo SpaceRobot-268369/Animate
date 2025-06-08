@@ -55,7 +55,7 @@ import Footer from "./footer.vue"
 // Generate a random username for demonstration
 var username = ref('')
 
-const socket = io('http://localhost:3000') // Change to your backend port if needed
+const socket = io('http://139.84.201.140:3000') // Change to your backend port if needed
 
 const messages = ref([])
 const message = ref('')
@@ -116,7 +116,7 @@ function sendMsg() {
 
 async function get_user_name(){
     try {
-        const res = await fetch('http://localhost:3000/chatting/get_username', {
+        const res = await fetch('http://139.84.201.140:3000/chatting/get_username', {
             method: 'GET',
             credentials: 'include'
         });

@@ -65,7 +65,7 @@ export default {
         if (data.avatar) {
           avatarUrl = data.avatar.startsWith('http')
           ? data.avatar
-          : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+          : `http://139.84.201.140:3000/uploads/avatars/${data.avatar}`;
           }
           data.avatar = avatarUrl;
         // Map favorites to display format

@@ -61,7 +61,7 @@ async function addToFavorites() {
   };
 
   try {
-    const res = await fetch('http://localhost:3000/api/my/favorites', {
+    const res = await fetch('http://139.84.201.140:3000/api/my/favorites', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -92,7 +92,7 @@ function get_id_from_currentPath(currentPath) {
 
 async function get_anime_data(anime_id) {
     try {
-      const res = await fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
+      const res = await fetch(`http://139.84.201.140:3000/api/anime/id/${anime_id}`, {
           method: 'GET',
           credentials: 'include'
         });
