@@ -4,6 +4,12 @@
     <h2 class="my-title">My Profile</h2>
     <button @click="goEdit" class="back-button">← Edit </button>
     <button @click="downloadData" class="download-button">⬇️ Download My Data</button>
+    <div class="achievements">
+      <span v-if="user.favorites.length >= 20">🥇 Gold Collector</span>
+      <span v-else-if="user.favorites.length >= 10">🥈 Silver Collector</span>
+      <span v-else-if="user.favorites.length >= 5">🥉 Bronze Collector</span>
+      <span v-else>Collect more anime to earn medals!</span>
+    </div>
     <div class="profile-card">
       <img :src="user.avatar" alt="Avatar" class="avatar" />
       <div class="info">
@@ -139,5 +145,14 @@ export default {
 }
 .download-button:hover {
   background: #218838;
+}
+.achievements {
+  display: inline-block;
+  margin-left: 1rem;
+  font-size: 1rem;
+  vertical-align: middle;
+}
+.achievements span {
+  margin-right: 0.5rem;
 }
 </style>

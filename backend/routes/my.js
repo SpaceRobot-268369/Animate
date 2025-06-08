@@ -113,4 +113,53 @@ router.get('/export', async (req, res) => {
   }
 });
 
+// 添加用户收藏动漫
+router.post('/favorites', async (req, res) => {
+  const userId = req.session?.user?.user_id;
+  if (!userId) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+
+  const { anime_id, anime_title, anime_image_url } = req.body;
+  if (!anime_id || !anime_title || !anime_image_url) {
+    return res.status(400).json({ message: 'Missing anime data' });
+  }
+
+  try {
+    // 插入收藏
+    await req.db.query(
+      'INSERT IGNORE INTO favorites (user_id, anime_id, anime_title, anime_image_url) VALUES (?, ?, ?, ?)',
+      [userId, anime_id, anime_title, anime_image_url]
+    );
+
+    // 统计当前收藏总数
+    const [countRows] = await req.db.query(
+      'SELECT COUNT(*) AS cnt FROM favorites WHERE user_id = ?',
+      [userId]
+    );
+    const total = countRows[0].cnt;
+
+    // 根据阈值给出奖励
+    let reward = null;
+    if (total === 5) {
+      reward = "Congratulations! You've collected 5 anime and earned the 'Bronze Collector' badge!";
+    } else if (total === 10) {
+      reward = "Great! You've collected 10 anime and earned the 'Silver Collector' badge!";
+    } else if (total === 20) {
+      reward = "Legendary! You've collected 20 anime and earned the 'Gold Collector' badge!";
+    }
+
+    // 返回消息与奖励（如果有）
+    return res.json({
+      message: 'Favorite added successfully',
+      reward,      // 只有达到阈值时才会有非 null 的 reward
+      totalCount: total
+    });
+  } catch (err) {
+    console.error('Add favorite error:', err);
+    return res.status(500).json({ message: 'Server error' });
+  }
+});
+
+
 module.exports = router;
