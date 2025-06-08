@@ -44,20 +44,20 @@ html, body {
   word-break: break-word;
 }
 
-.chat-message.other {
-  align-self: flex-start;
-  background: #fff;
-  border-radius: 15px 15px 15px 0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  padding: 9px 13px;
-}
-
 .chat-message.self {
   align-self: flex-end;
   background: #4f8cff;
   color: #fff;
   border-radius: 15px 15px 0 15px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  padding: 9px 13px;
+}
+
+.chat-message.other {
+  align-self: flex-start;
+  background: #fff;
+  border-radius: 15px 15px 15px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   padding: 9px 13px;
 }
 
