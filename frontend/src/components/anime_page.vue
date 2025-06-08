@@ -1,7 +1,6 @@
 <template>
     <div class="background">
         <HomeNav />
-
         <anime_head />
         <anime_description />
         <Footer />
@@ -21,7 +20,7 @@ import { onMounted, inject, ref } from 'vue'
 import anime_head from './anime_head.vue'
 import anime_description from './anime_description.vue'
 import Footer from './footer.vue'
-import HomeNav from './Homenav.vue'
+import HomeNav from './HomeNav.vue'
 
 // const currentPath = inject('currentPath')  // this returns object
 const show = ref({
