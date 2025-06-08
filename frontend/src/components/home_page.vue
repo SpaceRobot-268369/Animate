@@ -1,7 +1,6 @@
 <template>
   <div class="background">
     <HomeNav />
-
     <home_section />
     <Footer />
   </div>
@@ -18,7 +17,7 @@
 import HomeNav from './HomeNav.vue'
 import home_section from './home_section.vue'
 import Footer from './footer.vue'
-import searching_bar from './searching_bar.vue'
+// import searching_bar from './searching_bar.vue'
 
 import { onMounted } from 'vue'
 
