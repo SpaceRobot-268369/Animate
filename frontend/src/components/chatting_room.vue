@@ -1,43 +1,56 @@
 <!-- prerequisite: npm install socket.io-client -->
 
 <template>
-  <div class="chat-root">
-    <div class="chat-header">Chat Room</div>
-    <div class="chat-messages" ref="msgBox">
-      <div
-        v-for="(msg, idx) in messages"
-        :key="idx"
-        :class="['chat-message', msg.self ? 'self' : 'other']"
-      >
-        <!-- Show username ONLY for others -->
-        <span class="username" v-if="!msg.self">
-          <template v-if="msg.username !== 'guest'">
-            {{ msg.username }}
-          </template>
-          <template v-else>
-            Guest - {{ msg.id }}
-          </template>
-        </span>
-
-        <!-- Message text -->
-        <span class="msg-text">{{ msg.text }}</span>
+  <HomeNav />
+    <div class="chat-root">
+      <div class="chat-header">
+        <h2>Chat Room</h2>
+        <h3 v-if="username == 'guest'">Welcome Guest - {{ self_id }} !</h3>
+        <h3 v-else>Welcome {{ username }} !</h3>
       </div>
+      <div class="chat-messages" ref="msgBox">
+        <div
+          v-for="(msg, idx) in messages"
+          :key="idx"
+          :class="['chat-message', msg.self ? 'self' : 'other']"
+        >
+          <!-- Show username ONLY for others -->
+          <span class="username" v-if="!msg.self">
+            <template v-if="msg.username !== 'guest'">
+              {{ msg.username }}
+            </template>
+            <template v-else>
+              Guest - {{ msg.id }}
+            </template>
+          </span>
+
+          <!-- Message text -->
+          <span class="msg-text">{{ msg.text }}</span>
+        </div>
+      </div>
+      <form class="chat-form" @submit.prevent="sendMsg">
+        <input
+          v-model="message"
+          type="text"
+          placeholder="Type your message..."
+          class="chat-input"
+        />
+        <button type="submit" class="chat-send">Send</button>
+      </form>
     </div>
-    <form class="chat-form" @submit.prevent="sendMsg">
-      <input
-        v-model="message"
-        type="text"
-        placeholder="Type your message..."
-        class="chat-input"
-      />
-      <button type="submit" class="chat-send">Send</button>
-    </form>
-  </div>
+
+  <Footer />
 </template>
+
+
+
+
 
 <script setup>
 import { ref, onMounted, nextTick } from 'vue'
 import { io } from 'socket.io-client'
+import HomeNav from './HomeNav.vue'
+import Footer from './footer.vue'
 
 // Generate a random username for demonstration
 var username = ref('')
