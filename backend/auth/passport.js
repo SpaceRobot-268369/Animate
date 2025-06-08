@@ -35,7 +35,6 @@ passport.use(new GoogleStrategy({
     }
 
     
-      
     await db.query(`
         INSERT INTO users (
           user_id,

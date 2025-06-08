@@ -1,5 +1,5 @@
 // backend/db.js
-
+require('dotenv').config();
 const mysql = require('mysql2/promise');
 
 // another account for the database, not used in the production version
@@ -13,11 +13,11 @@ const mysql = require('mysql2/promise');
 
 // const custom_port = 3307
 const dbConfig = {
-  host: '127.0.0.1',
-  user: 'myuser',
-  port: 3307, // No need for changing this port anymore, fallback now is supported
-  password: `SJNQOIasdfng12390&^123`,
-  database: 'myappdb',
+  host: process.env.DB_HOST || '127.0.0.1',
+  user: process.env.DB_USER || 'myuser',
+  port: process.env.DB_PORT || 3307,
+  password: process.env.DB_PASSWORD || 'SJNQOIasdfng12390&^123',
+  database: process.env.DB_NAME || 'myappdb',
   //timezone: '+09:00' // offset the timezone for recorded sign-up time
 
 };
