@@ -15,7 +15,9 @@
             <!-- <p class="media-source">{{ show.source }}</p> -->
             <div class="media-header-actions">
             <button class="btn blue">Add to List <span class="arrow">&#9660;</span></button>
-            <button class="btn heart"><span class="icon-heart">&#10084;</span></button>
+            <button class="btn heart" @click="addToFavorites">
+              <span class="icon-heart">&#10084;</span>
+            </button>
             </div>
         </div>
         </div>
@@ -45,6 +47,38 @@ const show = ref({
   description: 'Description',
   // source: ''
 })
+
+
+async function addToFavorites() {
+  const anime_id = get_id_from_currentPath(currentPath.value);
+
+  if (!anime_id) return;
+
+  const payload = {
+    anime_id: anime_id,
+    anime_title: show.value.title,
+    anime_image_url: show.value.cover_img,
+  };
+
+  try {
+    const res = await fetch('http://localhost:3000/api/my/favorites', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(payload),
+    });
+
+    const result = await res.json();
+    if (res.ok) {
+      alert('Favorite added successfully!');
+    } else {
+      alert(`Failed to add favorite: ${result.message}`);
+    }
+  } catch (error) {
+    console.error('Failed to send favorite request:', error);
+    alert('Failed to add favorite: Server error');
+  }
+}
 
 const currentPath = inject('currentPath')
 
