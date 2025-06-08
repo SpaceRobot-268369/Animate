@@ -11,6 +11,26 @@ html, body {
   height: 100%;
 }
 
+
+.dark .chat-header{
+  background-color: black;
+
+
+}
+
+.dark .chat-messages{
+  background-color: black;
+
+
+}
+
+.dark .chat-form{
+  background-color: black;
+
+
+
+
+}
 .chat-root {
   display: flex;
   flex-direction: column;

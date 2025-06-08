@@ -49,8 +49,8 @@
 <script setup>
 import { ref, onMounted, nextTick } from 'vue'
 import { io } from 'socket.io-client'
-import HomeNav from './HomeNav.vue'
-import Footer from './footer.vue'
+import HomeNav from "./HomeNav.vue"
+import Footer from "./footer.vue"
 
 // Generate a random username for demonstration
 var username = ref('')

@@ -6,10 +6,10 @@
     <div class="new-comment">
       <textarea
         v-model="newContent"
-        placeholder="写下你的评论…"
+        placeholder="How about this show!"
         rows="3"
       ></textarea>
-      <button @click="submitComment">发布评论</button>
+      <button @click="submitComment">POST</button>
     </div>
 
     <!-- 评论列表 -->
@@ -18,7 +18,7 @@
       :key="comment.id" 
       class="comment-item"
     >
-      <p>
+      <p class="commentpara">
         <strong>{{ comment.username }}:</strong>
         <span :class="{ suspended: comment.isSuspended }">
           {{ comment.isSuspended ? '[Suspended]' : comment.content }}
@@ -149,7 +149,7 @@ onMounted(fetchComments);
 }
 
 textarea {
-  width: 100%;
+  width: 95%;
   resize: vertical;
   min-height: 60px;
   background: #232343;
@@ -180,6 +180,13 @@ textarea {
   margin-bottom: 1.2rem;
   padding-bottom: 0.8rem;
   border-bottom: 1px solid #333;
+}
+
+.commentpara{
+  color:orange
+
+
+
 }
 
 .suspended {
