@@ -9,6 +9,7 @@
 
 
     </header>
+    <searching_bar />
 
     <main class="home-main">
 
@@ -87,6 +88,7 @@
           <a class="view-all" href="#">View All</a>
         </div>
         <div v-for="(anime, index) in top_100_anime" :key="anime.id" class="top-100-anime-item">
+          <a :href="`/anime/id/${anime.id}`" :id="anime.id" class="top-100-anime-link">
           <div class="top-100-anime-rank">#{{ index + 1 }}</div>
           <img :src="anime.coverImage.large" alt="cover" class="top-100-anime-cover" />
           <div class="top-100-anime-info">
@@ -106,9 +108,9 @@
               <span>{{ anime.status.toLowerCase() }}</span>
             </div>
           </div>
+          </a>
         </div>
       </div>
-
 
     </main>
   </div>
@@ -117,7 +119,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-
+import searching_bar from './searching_bar.vue';
 
 const isGuest = ref(false)// if guest
 const avatar = ref('');       
