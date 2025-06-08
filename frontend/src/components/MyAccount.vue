@@ -51,12 +51,18 @@ export default {
   mounted() {
     // 初始化加载用户信息
     fetch('http://localhost:3000/api/profile', { credentials: 'include' })
-      .then(res => res.json())
-      .then(data => {
-        this.form.username = data.username;
-        this.form.description = data.description;
-        this.avatarUrl = data.avatar || '/guest.png';
-      });
+  .then(res => res.json())
+  .then(data => {
+    this.form.username = data.username;
+    this.form.description = data.description;
+    if (data.avatar) {
+      this.avatarUrl = data.avatar.startsWith('http')
+        ? data.avatar
+        : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+    } else {
+     this.avatarUrl = '/guest.png';
+   }
+  });
   },
   methods: {
     handleAvatarChange(e) {

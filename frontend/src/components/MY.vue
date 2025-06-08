@@ -43,14 +43,21 @@ export default {
   methods: {
     async fetchUserProfile() {
       try {
-        const response = await fetch('/profile', {
+        const response = await fetch('/api/my', {
           method: 'GET',
-          credentials: 'include'  // 等价于 axios 的 withCredentials: true
+          credentials: 'include'
         });
 
         if (!response.ok) throw new Error('Network response was not ok');
 
         const data = await response.json();
+        let avatarUrl = '/guest.png';
+        if (data.avatar) {
+          avatarUrl = data.avatar.startsWith('http')
+          ? data.avatar
+          : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+          }
+          data.avatar = avatarUrl;
         this.user = data;
         this.user.favorites = data.favorites || [];
       } catch (err) {

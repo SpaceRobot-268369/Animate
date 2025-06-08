@@ -8,6 +8,7 @@ var session = require('express-session');
 require('./auth/passport');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+const profileRouter = require('./routes/my');
 var apiRouter = require('./routes/api');
 var commentsRouter = require('./routes/comments');
 const {db, dbConfig} = require('./routes/db');
@@ -102,11 +103,13 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/api/my', profileRouter);
 app.use('/api/comments', commentsRouter);
 app.use('/api', apiRouter);
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use('/admin', adminRouter);
 app.use('/chatting', chattingRouter);
+
 
 app.use(express.static(path.join(__dirname, 'public')));
 
