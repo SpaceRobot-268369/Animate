@@ -144,40 +144,32 @@ const handleLogout = async () => {
 const isGuest = ref(false)       // if guest
 const username = ref('guest') // for testing
 
-onMounted(() => {
-  fetch('http://localhost:3000/api/auth/status', {
-    method: 'GET',
-    credentials: 'include' // important to send session cookie
-  })
-    .then(res => res.json())
-    .then(data => {
-      if (data.loggedIn) {
-        isGuest.value = false;
-        username.value = data.user;
-        console.log('✅ Logged in as:', username.value);
-
-        
-        // Fetch user profile image if available
-        fetch('http://localhost:3000/api/get_avatar', {
-          credentials: 'include'
-        })
-          .then(res => res.blob())
-          .then(blob => {
-            avatarSrc.value = URL.createObjectURL(blob);
-          })
-          .catch(err => {
-            console.error('❌ Failed to load avatar image:', err);
-          });
-
-      } else {
-        isGuest.value = true;
-        username.value = 'guest'
-        console.log('⚠️ Not logged in');
-      }
-    })
-    .catch(err => {
-      console.error('❌ Failed to fetch login status:', err);
+onMounted(async () => {
+  try {
+    const res = await fetch('http://localhost:3000/api/my', {
+      method: 'GET',
+      credentials: 'include'
     });
+    if (!res.ok) {
+      isGuest.value = true;
+      username.value = 'guest';
+      return;
+    }
+    const data = await res.json();
+    isGuest.value = false;
+    // 优先显示 username，其次显示 email 的本地部分
+    username.value = data.username || data.email.split('@')[0] || 'user';
+    // 处理 avatar 路径
+    if (data.avatar) {
+      avatarSrc.value = data.avatar.startsWith('http')
+        ? data.avatar
+        : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+    }
+  } catch (err) {
+    console.error('Error fetching profile:', err);
+    isGuest.value = true;
+    username.value = 'guest';
+  }
 });
 
 
