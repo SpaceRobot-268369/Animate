@@ -9,7 +9,17 @@
         :key="idx"
         :class="['chat-message', msg.self ? 'self' : 'other']"
       >
-        <span class="username" v-if="!msg.self">{{ msg.username || 'Guest' }}</span>
+        <!-- Show username ONLY for others -->
+        <span class="username" v-if="!msg.self">
+          <template v-if="msg.username !== 'guest'">
+            {{ msg.username }}
+          </template>
+          <template v-else>
+            Guest - {{ msg.id }}
+          </template>
+        </span>
+
+        <!-- Message text -->
         <span class="msg-text">{{ msg.text }}</span>
       </div>
     </div>
@@ -37,34 +47,52 @@ const socket = io('http://localhost:3000') // Change to your backend port if nee
 const messages = ref([])
 const message = ref('')
 const msgBox = ref(null)
+const self_id = ref('')
 
-onMounted(() => {
-    document.title = "Chat Room"
+onMounted(async () => {
+    document.title = "Chat Room";
 
-    username.value = get_user_name
-    socket.on('chat message', (msg) => {
-    // Mark messages as self or other
-    var isSelf = msg.username === username.value
-    if (username.value === 'guest') {
-        isSelf = false
-    }
-    messages.value.push({ ...msg, self: isSelf })
+    username.value = await get_user_name(); // Assume this is set elsewhere (string like "Alice")
 
-    // Auto-scroll
-    nextTick(() => {
-        if (msgBox.value) msgBox.value.scrollTop = msgBox.value.scrollHeight
-    })
-    })
-})
+    // 🧡 First: Get your own socket id when connected
+    socket.on('your_id', (id) => {
+        self_id.value = id;
+        console.log('My socket id is:', id);
+    });
+
+    // 💬 Listen for incoming chat messages
+    socket.on('chat message', (data) => {
+        const { id, message } = data;
+        message["id"] = id;
+
+        // 🧡 Mark whether it's sent by me
+        let isSelf = (id === self_id.value);
+        if (isSelf) {
+            message["self"] = true; // Add self flag to message
+        } else {
+            message["self"] = false; // Not self
+        }
+
+        messages.value.push({ ...message, self: isSelf});
+        // console.log("myself id:", self_id.value, "isSelf:", isSelf);
+        console.log('Received message:', message, 'from id:', id);
+        console.log('All messages:', messages.value);
+
+        // 🧡 Auto-scroll
+        nextTick(() => {
+            if (msgBox.value) msgBox.value.scrollTop = msgBox.value.scrollHeight;
+        });
+    });
+});
 
 function sendMsg() {
   if (message.value.trim() !== '') {
     const msgObj = {
       text: message.value,
-      username: username,
+      username: username.value,
     }
     // Add self message locally for instant feedback
-    messages.value.push({ ...msgObj, self: true })
+    // messages.value.push({ ...msgObj, id: self_id.value, self: true });
     socket.emit('chat message', msgObj)
     message.value = ''
     nextTick(() => {
@@ -74,17 +102,16 @@ function sendMsg() {
 }
 
 async function get_user_name(){
-    fetch('http://localhost:3000/chatting/get_username', {
-    method: 'GET',
-    credentials: 'include'
-    })
-    .then(res => res.json())
-    .then(data => {
-        return data.username
-    })
-    .catch(err => {
+    try {
+        const res = await fetch('http://localhost:3000/chatting/get_username', {
+            method: 'GET',
+            credentials: 'include'
+        });
+        const data = await res.json();
+        return data.username;
+    } catch (err) {
         console.error('❌ Failed to fetch session:', err);
-    });
+    }
 }
 
 </script>

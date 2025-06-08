@@ -329,11 +329,11 @@ router.post('/upload/avatar', upload.single('avatar'), async (req, res) => {
 
 
 // ‼️‼️‼️‼️‼️‼️‼️‼️ this should be deleted after testing
-// router.get('/session', async (req, res) => {
-//   res.status(200).json(req.session)
-//   return
-// })
-
+router.get('/session', async (req, res) => {
+  res.status(200).json(req.session)
+  return
+})
+// ‼️‼️‼️‼️‼️‼️‼️‼️ this should be deleted after testing
 
 
 
