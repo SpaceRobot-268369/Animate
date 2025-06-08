@@ -24,6 +24,7 @@
               <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
               <div class="anime-title">{{ anime.title.romaji }}</div>
           </a>
+          
           </div>
         </div>
       </div>

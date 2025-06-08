@@ -6,7 +6,7 @@
   transition: background-color 0.3s ease;
 }
 .dark .home-container{
-  background-color: #252c47;
+  background-color: black;
 }
 
 .home-header {
@@ -23,6 +23,19 @@ color:white;
 }
 
 
+.dark .section-header h2{
+  color:white;
+
+}
+
+.dark .anime-list .anime-title{
+  color:white;
+
+
+
+
+
+}
 
 .cards {
   display: flex;

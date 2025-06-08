@@ -1,6 +1,9 @@
 <!-- prerequisite: npm install socket.io-client -->
 
 <template>
+  <div>
+    <HomeNav/>
+  </div>
   <div class="chat-root">
     <div class="chat-header">Chat Room</div>
     <div class="chat-messages" ref="msgBox">
@@ -23,11 +26,16 @@
       <button type="submit" class="chat-send">Send</button>
     </form>
   </div>
+  <div>
+    <Footer/>
+  </div>
 </template>
 
 <script setup>
 import { ref, onMounted, nextTick } from 'vue'
 import { io } from 'socket.io-client'
+import HomeNav from "./HomeNav.vue"
+import Footer from "./footer.vue"
 
 // Generate a random username for demonstration
 var username = ref('')

@@ -21,8 +21,8 @@ import forbidden_access from './components/forbidden_access.vue'
 import chatting_room from './components/chatting_room.vue'
 import anime_page from './components/anime_page.vue'
 
-import { useDark } from "@vueuse/core";
-const isDark = useDark();
+//import { useDark } from "@vueuse/core";
+///const isDark = useDark(); not allow
 
 import my_profile from './components/MY.vue'
 
@@ -85,5 +85,22 @@ const currentComponent = computed(() => {
 const showLayoutComponents = computed(() => currentComponent.value === home_page)
 
 
+const isDarkMode = ref(false);
 
+onMounted(() => {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    isDarkMode.value = true;
+    document.documentElement.classList.add('dark');
+  }
+});
+
+function toggleTheme() {
+  isDarkMode.value = !isDarkMode.value
+  document.documentElement.classList.toggle('dark', isDarkMode.value)
+  localStorage.setItem('theme', isDarkMode.value ? 'dark' : 'light')
+}
+
+provide('isDarkMode', isDarkMode);
+provide('toggleTheme', toggleTheme);
 </script>

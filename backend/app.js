@@ -80,16 +80,16 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 
-// app.use(function(req, res, next) {
-//   if (req.session.user) {
-//     // console.log('User is logged in:', req.session.user);
-//   }
-//   else {
-//     req.session.user = "guest";
-//     // console.log('User is not logged in, login as guest');
-//   }
-//   next();
-// })
+ app.use(function(req, res, next) {
+   if (req.session.user) {
+     // console.log('User is logged in:', req.session.user);
+   }
+   else {
+     req.session.user = "guest";
+     // console.log('User is not logged in, login as guest');
+   }
+   next();
+ })
 
 
 

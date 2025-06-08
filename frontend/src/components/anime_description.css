@@ -5,11 +5,11 @@
   max-width: 1240px;
   margin: 32px auto 0 auto;
   gap: 38px;
-  color:#062ef7;
+  background-color:#f2f2e7;
   font-family: "Overpass", Arial, sans-serif;
 }
 .dark .anime-intro-wrap{
-  background-color: #1c1d24;
+  background-color: black;
 
 }
 
@@ -17,13 +17,30 @@
 .anime-intro-sidebar {
   min-width: 270px;
   max-width: 310px;
-  background: #202127;
+  background: dimgray;
   border-radius: 10px;
   padding: 28px 20px 24px 22px;
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
+
+.dark .anime-intro-sidebar{
+
+  min-width: 270px;
+  max-width: 310px;
+  background: #1f2937;
+  border-radius: 10px;
+  padding: 28px 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+
+
+
 .anime-meta {
   display: flex;
   flex-direction: column;
@@ -95,11 +112,21 @@
   gap: 32px;
 }
 .block {
-  background: #23242b;
+  background: dimgray;
   border-radius: 10px;
   padding: 22px 24px;
   margin-bottom: 18px;
   /* display: flex; */
+}
+.dark .block{
+  background: #1f2937;
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+
+
+
+
 }
 .relations-title, .section-title {
   font-size: 1.15rem;

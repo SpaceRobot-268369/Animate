@@ -11,6 +11,7 @@
 .dark .background {
     background-color:#1c1d24;
 }
+
 </style>
 
 <script setup>
