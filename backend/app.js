@@ -154,6 +154,8 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 
+// must keep this one
+
 app.use(function(req, res, next) {
   if (req.session.user) {
     // console.log('User is logged in:', req.session.user);
