@@ -1,3 +1,4 @@
+/* Global Container */
 .home-container {
   min-height: 100vh;
   padding: 2rem;
@@ -5,84 +6,61 @@
   font-family: 'Segoe UI', sans-serif;
   transition: background-color 0.3s ease;
 }
-.dark .home-container{
-  background-color: #252c47;
+
+/* Dark Mode for Home Container */
+.dark .home-container {
+  background-color: #1e1e1e; /* 🔥 dark grey background */
 }
 
+/* Header */
 .home-header {
   text-align: center;
   margin-bottom: 2rem;
-  color:black;
-  position: -webkit-sticky;
-
 }
 
-.dark p{
-color:white;
-
+.home-header h1 {
+  font-size: 2rem;
+  color: #222; /* dark text for light mode */
 }
 
-
-
-.cards {
-  display: flex;
-  flex-direction: column;
-
-  justify-content: space-around;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+.home-header p {
+  color: #555;
+  margin-top: 0.5rem;
 }
 
-.card {
-  flex: 1 1 200px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  padding: 1.5rem;
-  text-align: center;
-
-
-}
-.home-header h1{
-    text-align: centerh;
-    color: orange;
-
-
-
-
+/* Dark Mode for Header */
+.dark .home-header h1,
+.dark .home-header p {
+  color: #eee;
 }
 
-.home-header-bar {
-  width: 100%;
-  height: 60px;
-  background-color: #5e60ce;
-  color: white;
-  display: flex;
-  align-items: center;
-  padding: 0 2rem;
-  font-weight: bold;
-  font-size: 1.2rem;
+/* Common Section Styling */
+.trending-section,
+.popular-section,
+.upcoming-section,
+.alltime-popular-section,
+.top-100-anime-list {
+  background-color: #fff; /* light mode */
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  margin-bottom: 40px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
 }
 
-.show_example {
-  width: 200px;
-  margin-top: 20px;
-  margin-bottom: 20px;
-  margin-left: 40px;
-  margin-right: 40px;
+/* Dark Mode Sections */
+.dark .trending-section,
+.dark .popular-section,
+.dark .upcoming-section,
+.dark .alltime-popular-section,
+.dark .top-100-anime-list {
+  background-color: #2a2a2a; /* Dark Grey */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  /* justify-content: center; */
 }
 
-
-
-
-
-/* trending section */
-.trending-section {
-  padding: 20px;
-  /* background-color: #121212; */
-  color: #fff;
-}
-
+/* Section Header */
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -93,76 +71,120 @@ color:white;
 .section-header h2 {
   font-size: 24px;
   font-weight: bold;
-  color: black;
+  color: #222;
 }
 
+/* Dark Mode Section Header */
+.dark .section-header h2 {
+  color: #fff;
+}
+
+/* View All Link */
 .view-all {
   font-size: 14px;
-  color: #bbb;
+  color: #777;
   text-decoration: none;
 }
 
+/* Dark Mode View All */
+.dark .view-all {
+  color: #ccc;
+}
+
+/* Anime Card List */
 .anime-list {
   display: flex;
   gap: 20px;
   overflow-x: auto;
+  padding-bottom: 10px;
+  justify-content: center;
+  /* animation: scroll 30s linear infinite; */
 }
 
+/* Anime Card */
 .anime-card {
   flex: 0 0 auto;
   width: 200px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
+.anime-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.anime-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Anime Cover Image */
 .anime-cover {
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 10px 10px 0 0;
   object-fit: cover;
 }
 
+/* Anime Title */
 .anime-title {
-  color: black;
-  margin-top: 10px;
+  color: #333;
+  margin: 10px 0;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;            /* 🔥 Key for multi-line */
+  -webkit-line-clamp: 2;           /* 🔥 2 lines */
+  -webkit-box-orient: vertical;    /* 🔥 vertical clamp */
+  white-space: normal;
+  height: 48px;                    /* Approx for 2 lines */
+  padding: 0 8px;
+  line-height: 1.2;
 }
 
-
-
-
-
-
-
-
-.top-100-anime-list {
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 0 20px;
+/* Dark Mode Anime Card */
+.dark .anime-card {
+  background: #2f2f2f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+.dark .anime-title {
+  color: #eee;
+}
+
+/* Top 100 Specific */
 .top-100-anime-item {
+  margin-bottom: 20px;
+}
+
+.top-100-anime-link {
   display: flex;
   align-items: center;
   padding: 15px;
-  margin-bottom: 20px;
-  background-color: gray;
-  border-radius: 10px;
-  transition: background-color 0.3s ease;
+  text-decoration: none;
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  color: inherit;
 }
 
-.top-100-anime-item:hover {
-  background-color: #292929;
+.top-100-anime-link:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
 }
 
 .top-100-anime-rank {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: bold;
   width: 60px;
-  color: #cccccc;
+  color: #888;
   flex-shrink: 0;
 }
 
@@ -181,7 +203,7 @@ color:white;
 
 .top-100-anime-title {
   font-size: 20px;
-  color: #ffffff;
+  color: #333;
   margin: 0 0 10px;
 }
 
@@ -191,25 +213,49 @@ color:white;
 
 .top-100-genre {
   display: inline-block;
-  background-color: #333333;
+  background-color: #f0f0f0;
   padding: 5px 10px;
   margin-right: 8px;
   border-radius: 12px;
   font-size: 12px;
   text-transform: capitalize;
-  color: #88f;
+  color: #555;
 }
 
 .top-100-anime-meta {
   font-size: 14px;
-  color: #aaaaaa;
+  color: #777;
 }
 
 .top-100-separator {
   margin: 0 8px;
-  color: #555555;
+  color: #bbb;
 }
 
 .top-100-score {
-  color: #6f6;
+  color: #28a745;
+}
+
+/* Dark Mode for Top 100 */
+.dark .top-100-anime-link {
+  background-color: #2f2f2f;
+  border: 1px solid #444;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.dark .top-100-anime-title {
+  color: #eee;
+}
+
+.dark .top-100-genre {
+  background-color: #444;
+  color: #dcdcdc;
+}
+
+.dark .top-100-anime-meta {
+  color: #bbb;
+}
+
+.dark .top-100-separator {
+  color: #777;
 }

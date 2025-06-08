@@ -9,7 +9,8 @@
             <path fill="#bab1a4" d="M14.45 13.05l3.77 3.77a1 1 0 1 1-1.42 1.42l-3.77-3.77A6.96 6.96 0 0 1 8 15a7 7 0 1 1 7-7c0 1.66-.57 3.19-1.55 4.38zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
           </svg>
         </span>
-        <input type="text" v-model="search" placeholder="" />
+        <input type="text" v-model="search" placeholder="Search anime..." />
+        <span class="clear-icon" v-if="search" @click="search = ''">✕</span>
       </div>
     </div>
 
@@ -17,15 +18,23 @@
     <div class="filter-col">
       <label class="filter-label">Genres</label>
       <div class="filter-input" @click="toggleDropdown('genre')">
-        <span class="filter-value">{{ selectedGenre || 'Any' }}</span>
+        <span class="filter-value">
+          <template v-if="selectedGenres.length">
+            {{ selectedGenres.join(', ') }}
+          </template>
+          <template v-else>
+            Any
+          </template>
+        </span>
         <span class="icon">
           <svg width="18" height="18" viewBox="0 0 24 24">
             <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
           </svg>
         </span>
         <div class="filter-dropdown" v-if="dropdown === 'genre'">
-          <div class="dropdown-title">GENRES</div>
-          <div v-for="g in genres" :key="g" class="dropdown-item" :class="{ active: selectedGenre === g }" @click.stop="selectGenre(g)">
+          <div v-for="g in genres" :key="g" class="dropdown-item"
+            :class="{ active: selectedGenres.includes(g) }"
+            @click.stop="toggleGenre(g)">
             {{ g }}
           </div>
         </div>
@@ -43,7 +52,9 @@
           </svg>
         </span>
         <div class="filter-dropdown" v-if="dropdown === 'year'">
-          <div v-for="y in years" :key="y" class="dropdown-item" :class="{ active: selectedYear === y }" @click.stop="selectYear(y)">
+          <div v-for="y in years" :key="y" class="dropdown-item"
+            :class="{ active: selectedYear === y }"
+            @click.stop="selectYear(y)">
             {{ y }}
           </div>
         </div>
@@ -61,7 +72,9 @@
           </svg>
         </span>
         <div class="filter-dropdown" v-if="dropdown === 'season'">
-          <div v-for="s in seasons" :key="s" class="dropdown-item" :class="{ active: selectedSeason === s }" @click.stop="selectSeason(s)">
+          <div v-for="s in seasons" :key="s" class="dropdown-item"
+            :class="{ active: selectedSeason === s }"
+            @click.stop="selectSeason(s)">
             {{ s }}
           </div>
         </div>
@@ -79,22 +92,20 @@
           </svg>
         </span>
         <div class="filter-dropdown" v-if="dropdown === 'format'">
-          <div v-for="f in formats" :key="f" class="dropdown-item" :class="{ active: selectedFormat === f }" @click.stop="selectFormat(f)">
+          <div v-for="f in formats" :key="f" class="dropdown-item"
+            :class="{ active: selectedFormat === f }"
+            @click.stop="selectFormat(f)">
             {{ f }}
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Search Button -->
-    <div class="filter-col">
-      <button class="search-btn" @click="performSearch">Search</button>
-    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref } from 'vue'
 
 const search = ref('')
 const genres = [
@@ -105,7 +116,7 @@ const years = Array.from({ length: 2026 - 1950 + 1 }, (_, i) => `${2026 - i}`)
 const seasons = ['Winter', 'Spring', 'Summer', 'Fall']
 const formats = ['TV Show', 'Movie', 'TV Short', 'Special', 'OVA', 'ONA', 'Music']
 
-const selectedGenre = ref('')
+const selectedGenres = ref([]) // 🆕 Multiple genre selection
 const selectedYear = ref('')
 const selectedSeason = ref('')
 const selectedFormat = ref('')
@@ -114,9 +125,12 @@ const dropdown = ref(null)
 function toggleDropdown(type) {
   dropdown.value = dropdown.value === type ? null : type
 }
-function selectGenre(g) {
-  selectedGenre.value = g
-  dropdown.value = null
+function toggleGenre(g) {
+  if (selectedGenres.value.includes(g)) {
+    selectedGenres.value = selectedGenres.value.filter(genre => genre !== g)
+  } else {
+    selectedGenres.value.push(g)
+  }
 }
 function selectYear(y) {
   selectedYear.value = y
@@ -130,28 +144,10 @@ function selectFormat(f) {
   selectedFormat.value = f
   dropdown.value = null
 }
-function onClickOutside(e) {
-  if (!e.target.closest('.filter-input')) dropdown.value = null
-}
-onMounted(() => document.addEventListener('click', onClickOutside))
-onBeforeUnmount(() => document.removeEventListener('click', onClickOutside))
-
-function performSearch() {
-  const payload = {
-    keyword: search.value,
-    genres: selectedGenre.value ? [selectedGenre.value] : [],
-    year: selectedYear.value,
-    season: selectedSeason.value,
-    format: selectedFormat.value,
-  };
-
-  // 存储搜索数据到 localStorage，以便新页面使用
-  localStorage.setItem('searchPayload', JSON.stringify(payload));
-
-  // 跳转到 search.html
-  window.location.href = '/search.html';
-}
 </script>
+
+
+
 
 <style scoped>
 @import './searching_bar.css';

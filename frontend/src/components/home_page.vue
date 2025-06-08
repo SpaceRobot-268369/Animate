@@ -1,7 +1,7 @@
 <template>
   <div class="background">
     <HomeNav />
-    <searching_bar />
+
     <home_section />
     <Footer />
   </div>
