@@ -8,7 +8,7 @@ const bcrypt = require('bcryptjs');
 // import multer from 'multer';
 // import path from 'path';
 // import fs from 'fs';
-
+const { db } = require('./db');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
@@ -893,174 +893,303 @@ router.get('/anime/example', async (req, res) =>{
 })
 
 
-router.get('/anime/id/:id', async (req, res) =>{
-  const query = `query ($id: Int) {
-  Media(id: $id, type: ANIME) {
-    id
-    title {
-      romaji
-      english
-      native
+// router.get('/anime/id/:id', async (req, res) =>{
+//   const query = `query ($id: Int) {
+//   Media(id: $id, type: ANIME) {
+//     id
+//     title {
+//       romaji
+//       english
+//       native
+//     }
+//     coverImage {
+//       large
+//     }
+//     description
+//     episodes
+//     duration
+//     averageScore
+//     genres
+//     tags {
+//       name
+//       description
+//       rank
+//       category
+//       isMediaSpoiler
+//     }
+//     format
+//     startDate {
+//       year
+//       month
+//       day
+//     }
+//     endDate {
+//       year
+//       month
+//       day
+//     }
+//     status
+//     source
+//     popularity
+//     favourites
+//     hashtag
+//     season
+//     seasonYear
+//     bannerImage
+//     trailer {
+//       id
+//       site
+//       thumbnail
+//     }
+//     streamingEpisodes {
+//       title
+//       thumbnail
+//       url
+//       site
+//     }
+//     relations {
+//       edges {
+//         relationType
+//         node {
+//           id
+//           title {
+//             romaji
+//           }
+//           type
+//           format
+//           status
+//           coverImage {
+//             large
+//           }
+//         }
+//       }
+//     }
+//     characters(perPage: 10) {
+//       edges {
+//         role
+//         node {
+//           id
+//           name {
+//             full
+//             native
+//           }
+//           image {
+//             large
+//           }
+//         }
+//         voiceActors(language: JAPANESE) {
+//           id
+//           name {
+//             full
+//           }
+//           language
+//           image {
+//             large
+//           }
+//         }
+//       }
+//     }
+//     staff(perPage: 10) {
+//       edges {
+//         role
+//         node {
+//           id
+//           name {
+//             full
+//             native
+//           }
+//           image {
+//             large
+//           }
+//         }
+//       }
+//     }
+//     recommendations(perPage: 10, sort: RATING_DESC) {
+//       nodes {
+//         id
+//         rating
+//         mediaRecommendation {
+//           id
+//           title {
+//             romaji
+//             english
+//             native
+//           }
+//           coverImage {
+//             large
+//           }
+//           format
+//         }
+//       }
+//     }
+//     studios(isMain: true) {
+//       nodes {
+//         id
+//         name
+//       }
+//     }
+//     airingSchedule(notYetAired: true, perPage: 1) {
+//       nodes {
+//         airingAt
+//         timeUntilAiring
+//         episode
+//       }
+//     }
+//   }
+// }`;
+//   const anime_id = req.params.id
+//   const variables = {id: anime_id};
+//   fetch('https://graphql.anilist.co', {
+//   method: 'POST',
+//   headers: {
+//     'Content-Type': 'application/json',
+//     'Accept': 'application/json',
+//   },
+//   body: JSON.stringify({
+//     query,
+//     variables
+//   })
+// })
+//   .then(response => response.json())
+//   .then(data => {
+//     res.status(200).json(data);
+//     // console.log(data.data.Media);
+//   })
+//   .catch(error => {
+//     console.error(error);
+//   });
+// })
+
+
+// 
+
+// cached version
+router.get('/anime/id/:id', async (req, res) => {
+  const anime_id = req.params.id;
+  const apiUrl = `/api/anime/id/${anime_id}`;
+  const CACHE_EXPIRATION_MINUTES = 5;
+
+  try {
+    // Check cache
+    const [rows] = await db.query(
+      `SELECT response_data, created_at FROM api_cache_simple WHERE url = ? LIMIT 1`,
+      [apiUrl]
+    );
+
+    // const now = new Date();
+    let shouldFetchFromApi = true;
+    const now = new Date();
+    if (rows.length > 0) {
+      console.log('🔍 Cache hit');
+      const cache = rows[0];
+      const createdAt = new Date(cache.created_at);
+      console.log('now:', now);
+      console.log('created_at:', createdAt);
+      const diffMinutes = (now - createdAt) / (1000 * 60); // milliseconds to minutes
+      // console.log('now, checking cache if it is valid');
+      // console.log("cached data:", cache.response_data);
+      console.log("diffMinutes:", diffMinutes);
+      if (cache.response_data && diffMinutes < CACHE_EXPIRATION_MINUTES) {
+        // Cache valid
+        shouldFetchFromApi = false;
+        console.log('✅ Serving from cache');
+        return res.status(200).json(JSON.parse(cache.response_data));
+      }
     }
-    coverImage {
-      large
-    }
-    description
-    episodes
-    duration
-    averageScore
-    genres
-    tags {
-      name
-      description
-      rank
-      category
-      isMediaSpoiler
-    }
-    format
-    startDate {
-      year
-      month
-      day
-    }
-    endDate {
-      year
-      month
-      day
-    }
-    status
-    source
-    popularity
-    favourites
-    hashtag
-    season
-    seasonYear
-    bannerImage
-    trailer {
-      id
-      site
-      thumbnail
-    }
-    streamingEpisodes {
-      title
-      thumbnail
-      url
-      site
-    }
-    relations {
-      edges {
-        relationType
-        node {
+
+    if (shouldFetchFromApi) {
+      // Prepare GraphQL query
+      const query = `query ($id: Int) {
+        Media(id: $id, type: ANIME) {
           id
-          title {
-            romaji
-          }
-          type
+          title { romaji english native }
+          coverImage { large }
+          description
+          episodes
+          duration
+          averageScore
+          genres
+          tags { name description rank category isMediaSpoiler }
           format
+          startDate { year month day }
+          endDate { year month day }
           status
-          coverImage {
-            large
+          source
+          popularity
+          favourites
+          hashtag
+          season
+          seasonYear
+          bannerImage
+          trailer { id site thumbnail }
+          streamingEpisodes { title thumbnail url site }
+          relations {
+            edges {
+              relationType
+              node { id title { romaji } type format status coverImage { large } }
+            }
+          }
+          characters(perPage: 10) {
+            edges {
+              role
+              node { id name { full native } image { large } }
+              voiceActors(language: JAPANESE) { id name { full } language image { large } }
+            }
+          }
+          staff(perPage: 10) {
+            edges {
+              role
+              node { id name { full native } image { large } }
+            }
+          }
+          recommendations(perPage: 10, sort: RATING_DESC) {
+            nodes {
+              id rating
+              mediaRecommendation {
+                id title { romaji english native }
+                coverImage { large }
+                format
+              }
+            }
+          }
+          studios(isMain: true) {
+            nodes { id name }
+          }
+          airingSchedule(notYetAired: true, perPage: 1) {
+            nodes { airingAt timeUntilAiring episode }
           }
         }
-      }
+      }`;
+
+      const variables = { id: anime_id };
+
+      const response = await fetch('https://graphql.anilist.co', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({ query, variables }),
+      });
+
+      const data = await response.json();
+
+      // Save to DB (insert or update)
+      await db.query(
+        `INSERT INTO api_cache_simple (url, response_data, created_at) VALUES (?, ?, ?)
+        ON DUPLICATE KEY UPDATE response_data = VALUES(response_data), created_at = VALUES(created_at)`,
+        [apiUrl, JSON.stringify(data), now]  // ⬅️ Pass JS Date object here
+      );
+
+      console.log('📡 Fetched from API and cached');
+      return res.status(200).json(data);
     }
-    characters(perPage: 10) {
-      edges {
-        role
-        node {
-          id
-          name {
-            full
-            native
-          }
-          image {
-            large
-          }
-        }
-        voiceActors(language: JAPANESE) {
-          id
-          name {
-            full
-          }
-          language
-          image {
-            large
-          }
-        }
-      }
-    }
-    staff(perPage: 10) {
-      edges {
-        role
-        node {
-          id
-          name {
-            full
-            native
-          }
-          image {
-            large
-          }
-        }
-      }
-    }
-    recommendations(perPage: 10, sort: RATING_DESC) {
-      nodes {
-        id
-        rating
-        mediaRecommendation {
-          id
-          title {
-            romaji
-            english
-            native
-          }
-          coverImage {
-            large
-          }
-          format
-        }
-      }
-    }
-    studios(isMain: true) {
-      nodes {
-        id
-        name
-      }
-    }
-    airingSchedule(notYetAired: true, perPage: 1) {
-      nodes {
-        airingAt
-        timeUntilAiring
-        episode
-      }
-    }
+
+  } catch (error) {
+    console.error('❌ Error:', error);
+    return res.status(500).json({ error: 'Internal Server Error' });
   }
-}`;
-  const anime_id = req.params.id
-  const variables = {id: anime_id};
-  fetch('https://graphql.anilist.co', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-  },
-  body: JSON.stringify({
-    query,
-    variables
-  })
-})
-  .then(response => response.json())
-  .then(data => {
-    res.status(200).json(data);
-    // console.log(data.data.Media);
-  })
-  .catch(error => {
-    console.error(error);
-  });
-})
-
-
+});
 
 // Search anime with filters (working version)
 router.post('/search', async (req, res) => {
@@ -1127,3 +1256,7 @@ router.post('/search', async (req, res) => {
     return res.status(500).json({ error: 'Internal Server Error' });
   }
 });
+
+
+
+

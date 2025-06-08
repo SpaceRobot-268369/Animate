@@ -1,10 +1,30 @@
 <template>
-  <div class="main" v-if="permissionsGranted">
-    <h1 class="text-2xl font-bold mb-4">Admin: User Management</h1>
+    <div class="page-container">
 
-    <div class="all_users_container">
-        <h2 v-if ="error"> Cannot fetch users data, due to the database error</h2>
-        <h2 v-else>1. List all users</h2>
+    <HomeNav />
+    <nav class="admin_navbar">
+    <ul class="admin_nav-list">
+      <li
+        v-for="(item, idx) in navItems"
+        :key="idx"
+        :class="['admin_nav-item', activeIndex === idx ? 'active' : '']"
+        @click="activeIndex = idx"
+      >
+        {{ item }}
+      </li>
+    </ul>
+  </nav>
+
+  <div class="main" v-if="permissionsGranted">
+    <h1 class="text-2xl font-bold mb-4 admin_title">Admin: User Management</h1>
+    <p>Hi, {{ currentUser.username }}. You have successfully logged in as admin.</p>
+    <p v-if="currentUser.role_id === 7">Your role is Admin - Owner.</p>
+    <p v-if="currentUser.role_id === 3">Your role is Admin - Manager.</p>
+    <p v-if="currentUser.role_id === 2">Your role is Admin - Moderator.</p>
+    <div class="section1_container" v-if="activeIndex === 0">
+    <h2 v-if ="error"> Cannot fetch users data, due to the database error</h2>
+    <h2 v-else>List all users</h2>
+    <div class="all_users_table_container">
         <table class="users" v-if ="error == false">
         <thead class="table_background">
             <tr>
@@ -26,14 +46,14 @@
         </thead>
         <tbody>
             <tr v-for="user in users" :key="user.user_id" class="table_rows">
-                <td class="table_row"><img src="https://thegoodguys.sirv.com/Content/2021FY/Brands/Apple/13--220921.png" alt="test"></td>
+                <td class="table_row"><img :src="user.avatar ? 'http://localhost:3000/uploads/avatars/' + user.avatar : 'http://localhost:3000/uploads/guest.png'" alt="test"></td>
                 <td class="table_row">{{ user.user_id }}</td>
-                <td class="table_row">{{ user.username }}<button @click="reset_user_username(user.user_id)">reset</button></td>
+                <td class="table_row">{{ user.username }}<button class="reset_edit_button" @click="reset_user_username(user.user_id)">reset</button></td>
                 <td class="table_row">{{ user.email }}</td>
                 <td class="table_row">{{ user.anime_preference }}</td>
-                <td class="table_row">{{ user.password }}<button>edit</button></td>
+                <td class="table_row">{{ user.password }}<button class="reset_edit_button">edit</button></td>
                 <td class="table_row">{{ user.password_hashed }}</td>
-                <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button @click="reset_user_description(user.user_id)">reset</button></div></div></td>
+                <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button class="reset_edit_button" @click="reset_user_description(user.user_id)">reset</button></div></div></td>
                 <td class="table_row">
                 <select :value="user.role_id" @change="changeUserRole(user.user_id, parseInt($event.target.value))">
                     <option
@@ -49,7 +69,7 @@
                 </td>        
                 <td class="table_row" v-if="user.is_active === 1">True</td>
                 <td class="table_row" v-else>False</td>
-                <td class="table_row"><button @click="suspend_or_unsuspend_user(user.user_id, user.is_active)">Suspend/Unsuspend</button></td>
+                <td class="table_row"><button class="reset_edit_button" @click="suspend_or_unsuspend_user(user.user_id, user.is_active)">Suspend/Unsuspend</button></td>
                 <td class="table_row">{{ user.suspended_at }}</td>
                 <td class="table_row">{{ user.suspension_reason }}</td>
                 <td class="table_row">{{ user.signup_time }}</td>
@@ -57,14 +77,18 @@
         </tbody>
         </table>
     </div>
+    </div>
+
 
     <br>
 
-    <div class="search-container">
-        <h2>2. Search for users by their username or email (case-insensitive)</h2>
+    <div class="search-container" v-if="activeIndex === 1">
+        <h2>Search for users by their username or email (case-insensitive)</h2>
         <input type="text" v-model="search_keyword" placeholder="Search users by input their username or email here"/>
         <button @click="search_users" class="submission_button">Search</button>
-        <table class="users" v-if ="error == false">
+        <br>
+        <div class="search_table_container">
+                    <table class="users" v-if ="error == false">
             <thead class="table_background">
                 <tr>
                     <th class="header">Avatar</th>
@@ -85,14 +109,14 @@
             </thead>
             <tbody>
                 <tr v-for="user in searched_users" :key="user.user_id" class="table_rows">
-                    <td class="table_row"><img src="https://thegoodguys.sirv.com/Content/2021FY/Brands/Apple/13--220921.png" alt="test"></td>
+                    <td class="table_row"><img :src="user.avatar ? 'http://localhost:3000/uploads/avatars/' + user.avatar : 'http://localhost:3000/uploads/guest.png'" alt="test"></td>
                     <td class="table_row">{{ user.user_id }}</td>
-                    <td class="table_row">{{ user.username }}<button @click="reset_user_username(user.user_id)">reset</button></td>
+                    <td class="table_row">{{ user.username }}<button class="reset_edit_button" @click="reset_user_username(user.user_id)">reset</button></td>
                     <td class="table_row">{{ user.email }}</td>
                     <td class="table_row">{{ user.anime_preference }}</td>
-                    <td class="table_row">{{ user.password }}<button>edit</button></td>
+                    <td class="table_row">{{ user.password }}<button class="reset_edit_button">edit</button></td>
                     <td class="table_row">{{ user.password_hashed }}</td>
-                    <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button @click="reset_user_description(user.user_id)">reset</button></div></div></td>
+                    <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button class="reset_edit_button" @click="reset_user_description(user.user_id)">reset</button></div></div></td>
                     <td class="table_row">
                     <select :value="user.role_id" @change="changeUserRole(user.user_id, parseInt($event.target.value))">
                         <option
@@ -116,10 +140,11 @@
                 </tr>
             </tbody>
         </table>
+        </div>
     </div>
 
-    <div class="add_user_container">
-        <h2>3. Add a new user</h2>
+    <div class="add_user_container" v-if="activeIndex === 2">
+        <h2>Add a new user</h2>
         <p>New user's default role will be set as user</p>
         <p>New user's default password will be set as - test123</p>
         <p>New username will be automatically generated</p>
@@ -133,19 +158,29 @@
         <h3>Operation Record</h3>
         <p>{{ add_user_response}}</p>
     </div>
-
   </div>
+
+  <Footer />
+
+    </div>
 </template>
 
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import HomeNav from './HomeNav.vue'
+import Footer from './footer.vue'
 
 const users = ref([])
 const error = ref(false)
 const permissionsGranted = ref(false)
 const searched_users = ref([])
 const add_user_response = ref('Empty record')
+const currentUser = ref({}) // Default to guest, will be updated after authentication check
+
+const navItems = ['List All Users', 'Search for Users', 'Add a New User'];
+const activeIndex = ref(0); // Default to first menu item
+
 // const search_button_triggered = ref(false)
 
 const roles = [{ role_id: 1, role_name: 'User' },
@@ -212,6 +247,7 @@ async function admin_authentication_check() {
         }
         else {
             console.log('Admin authentication successful')
+            currentUser.value = data.user // Store the authenticated user data
             return true
         }
     } catch (error) {

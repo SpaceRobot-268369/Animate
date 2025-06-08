@@ -5,7 +5,7 @@
       <label class="filter-label">Search</label>
       <div class="filter-input search-input">
         <span class="icon">
-          <svg width="22" height="22" viewBox="0 0 22 22">
+          <svg width="15" height="15" viewBox="0 0 22 22">
             <path fill="#bab1a4" d="M14.45 13.05l3.77 3.77a1 1 0 1 1-1.42 1.42l-3.77-3.77A6.96 6.96 0 0 1 8 15a7 7 0 1 1 7-7c0 1.66-.57 3.19-1.55 4.38zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
           </svg>
         </span>
@@ -31,6 +31,7 @@
             <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
           </svg>
         </span>
+        <span class="clear-icon" v-if="selectedGenres.length" @click.stop="selectedGenres = []">✕</span>
         <div class="filter-dropdown" v-if="dropdown === 'genre'">
           <div v-for="g in genres" :key="g" class="dropdown-item"
             :class="{ active: selectedGenres.includes(g) }"
@@ -51,6 +52,7 @@
             <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
           </svg>
         </span>
+        <span class="clear-icon" v-if="selectedYear" @click.stop="selectedYear = ''">✕</span>
         <div class="filter-dropdown" v-if="dropdown === 'year'">
           <div v-for="y in years" :key="y" class="dropdown-item"
             :class="{ active: selectedYear === y }"
@@ -71,6 +73,7 @@
             <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
           </svg>
         </span>
+        <span class="clear-icon" v-if="selectedSeason" @click.stop="selectedSeason = ''">✕</span>
         <div class="filter-dropdown" v-if="dropdown === 'season'">
           <div v-for="s in seasons" :key="s" class="dropdown-item"
             :class="{ active: selectedSeason === s }"
@@ -91,6 +94,7 @@
             <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
           </svg>
         </span>
+        <span class="clear-icon" v-if="selectedFormat" @click.stop="selectedFormat = ''">✕</span>
         <div class="filter-dropdown" v-if="dropdown === 'format'">
           <div v-for="f in formats" :key="f" class="dropdown-item"
             :class="{ active: selectedFormat === f }"

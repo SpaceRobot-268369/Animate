@@ -54,6 +54,7 @@
 
           <ul class="dropdown-menu" v-show="showDropdown">
             <li><a href="#" @click.prevent="handleLogout">Logout</a></li>
+            <li v-if="isAdmin"><a href="/admin">Admin Panel</a></li>
             <li><a href="/my">My Account</a></li>
             <li><a href="#">Settings</a></li>
           </ul>
@@ -79,12 +80,10 @@ const showDropdown = ref(false);
 import { onMounted, ref , onBeforeUnmount } from 'vue'
 const search_input = ref('') // for testing
 const avatarSrc = ref('');
-
-
-
 const showExplore = ref(false)
 const exploreMenu = ref(null)
 const exploreToggle = ref(null)
+const isAdmin = ref(false)
 
 
 
@@ -164,14 +163,32 @@ onMounted(async () => {
       avatarSrc.value = data.avatar.startsWith('http')
         ? data.avatar
         : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+    } else {
+      avatarSrc.value = 'http://localhost:3000/uploads/guest.png'; // 默认头像
     }
   } catch (err) {
     console.error('Error fetching profile:', err);
     isGuest.value = true;
     username.value = 'guest';
   }
-});
 
+  try {
+    const res = await fetch('http://localhost:3000/admin/auth', {
+      method: 'GET',
+      credentials: 'include'
+    });
+    if (res.ok) {
+      const response = await res.json();
+      if (response.status){
+        isAdmin.value = true;
+      }
+    } else {
+      console.error('Failed to check admin status');
+    }
+  } catch (err) {
+    console.error('Error checking admin status:', err);
+  }
+});
 
 
 </script>
