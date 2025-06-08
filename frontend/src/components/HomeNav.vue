@@ -50,7 +50,7 @@
 
       <li v-if="username !== 'guest'" class="nav-item">
         <div class="profile-wrapper" @click="showDropdown = !showDropdown">
-          <img id="user_profile_img" :src="avatarSrc" alt="Profile image" />
+          <img id="user_profile_img" :src="avatarSrc" alt="Profile image" referrerpolicy="no-referrer"/>
 
           <ul class="dropdown-menu" v-show="showDropdown">
             <li><a href="#" @click.prevent="handleLogout">Logout</a></li>
