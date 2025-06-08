@@ -3,6 +3,7 @@
     <button @click="goHome" class="back-button">← Back to Home</button>
     <h2 class="my-title">My Profile</h2>
     <button @click="goEdit" class="back-button">← Edit </button>
+    <button @click="downloadData" class="download-button">⬇️ Download My Data</button>
     <div class="profile-card">
       <img :src="user.avatar" alt="Avatar" class="avatar" />
       <div class="info">
@@ -97,9 +98,46 @@ export default {
         console.error('Error removing favorite:', e);
         alert(`Unable to remove favorite: ${e.message}`);
       }
+    },
+    async downloadData() {
+      try {
+        const res = await fetch('/api/my/export', {
+          method: 'GET',
+          credentials: 'include'
+        });
+        if (!res.ok) throw new Error('Failed to export data');
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const disposition = res.headers.get('Content-Disposition') || '';
+        const match = disposition.match(/filename="(.+)"/);
+        a.download = match ? match[1] : 'my_data.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+      } catch (err) {
+        console.error('Download failed:', err);
+        alert('Failed to download data. Please try again.');
+      }
     }
   }
 };
 </script>
 
 <style src="./MY.css"></style>
+<style>
+.download-button {
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.download-button:hover {
+  background: #218838;
+}
+</style>

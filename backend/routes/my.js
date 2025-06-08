@@ -69,4 +69,48 @@ router.delete('/favorites/:anime_id', async (req, res) => {
   }
 });
 
+
+
+router.get('/export', async (req, res) => {
+  const userId = req.session?.user?.user_id;
+  if (!userId) return res.status(401).json({ message: 'Unauthorized' });
+
+  try {
+    // 1. 查用户信息
+    const [[user]] = await req.db.query(
+      'SELECT user_id, username, email, avatar, anime_preference, description, role_id, is_active, signup_time FROM users WHERE user_id = ?',
+      [userId]
+    );
+
+    // 2. 查用户评论
+    const [comments] = await req.db.query(
+      'SELECT id AS comment_id, anime_id, content, is_suspended, created_at FROM comments WHERE user_id = ?',
+      [userId]
+    );
+
+    // 3. 查用户收藏（示例：favorites 表）
+    const [favorites] = await req.db.query(
+      'SELECT anime_id, created_at AS favorited_at FROM favorites WHERE user_id = ?',
+      [userId]
+    );
+
+    // 4. 组织数据
+    const exportData = {
+      user,
+      comments,
+      favorites
+    };
+
+    const filename = `userdata_${user.username}_${Date.now()}.json`;
+
+    // 5. 发送下载头
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.send(JSON.stringify(exportData, null, 2));
+  } catch (err) {
+    console.error('Export user data error:', err);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;
