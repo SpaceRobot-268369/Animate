@@ -1,117 +1,155 @@
 <template>
-  <div class="filter-bar">
-    <!-- Search -->
-    <div class="filter-col">
-      <label class="filter-label">Search</label>
-      <div class="filter-input search-input">
-        <span class="icon">
-          <svg width="15" height="15" viewBox="0 0 22 22">
-            <path fill="#bab1a4" d="M14.45 13.05l3.77 3.77a1 1 0 1 1-1.42 1.42l-3.77-3.77A6.96 6.96 0 0 1 8 15a7 7 0 1 1 7-7c0 1.66-.57 3.19-1.55 4.38zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
-          </svg>
-        </span>
-        <input type="text" v-model="search" placeholder="Search anime..." />
-        <span class="clear-icon" v-if="search" @click="search = ''">✕</span>
+  <div class="searching_filters">
+    <div class="filter-bar">
+      <!-- Search -->
+      <div class="filter-col">
+        <label class="filter-label">Search</label>
+        <div class="filter-input search-input">
+          <span class="icon">
+            <svg width="15" height="15" viewBox="0 0 22 22">
+              <path fill="#bab1a4" d="M14.45 13.05l3.77 3.77a1 1 0 1 1-1.42 1.42l-3.77-3.77A6.96 6.96 0 0 1 8 15a7 7 0 1 1 7-7c0 1.66-.57 3.19-1.55 4.38zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+            </svg>
+          </span>
+          <input type="text" v-model="sharedData.search" placeholder="Search anime..." />
+          <span class="clear-icon" v-if="sharedData.search" @click="sharedData.search = ''">✕</span>
+        </div>
       </div>
-    </div>
 
-    <!-- Genres Dropdown -->
-    <div class="filter-col">
-      <label class="filter-label">Genres</label>
-      <div class="filter-input" @click="toggleDropdown('genre')">
-        <span class="filter-value">
-          <template v-if="selectedGenres.length">
-            {{ selectedGenres.join(', ') }}
-          </template>
-          <template v-else>
-            Any
-          </template>
-        </span>
-        <span class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24">
-            <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
-          </svg>
-        </span>
-        <span class="clear-icon" v-if="selectedGenres.length" @click.stop="selectedGenres = []">✕</span>
-        <div class="filter-dropdown" v-if="dropdown === 'genre'">
-          <div v-for="g in genres" :key="g" class="dropdown-item"
-            :class="{ active: selectedGenres.includes(g) }"
-            @click.stop="toggleGenre(g)">
-            {{ g }}
+      <!-- Genres Dropdown -->
+      <div class="filter-col">
+        <label class="filter-label">Genres</label>
+        <div class="filter-input" @click="toggleDropdown('genre')">
+          <span class="filter-value">
+            <template v-if="sharedData.selectedGenres.length">
+              {{ sharedData.selectedGenres.join(', ') }}
+            </template>
+            <template v-else>
+              Any
+            </template>
+          </span>
+          <span class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+          <span class="clear-icon" v-if="sharedData.selectedGenres.length" @click.stop="sharedData.selectedGenres = []">✕</span>
+          <div class="filter-dropdown" v-if="dropdown === 'genre'">
+            <div v-for="g in genres" :key="g" class="dropdown-item"
+              :class="{ active: sharedData.selectedGenres.includes(g) }"
+              @click.stop="toggleGenre(g)">
+              {{ g }}
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Year Dropdown -->
-    <div class="filter-col">
-      <label class="filter-label">Year</label>
-      <div class="filter-input" @click="toggleDropdown('year')">
-        <span class="filter-value">{{ selectedYear || 'Any' }}</span>
-        <span class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24">
-            <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
-          </svg>
-        </span>
-        <span class="clear-icon" v-if="selectedYear" @click.stop="selectedYear = ''">✕</span>
-        <div class="filter-dropdown" v-if="dropdown === 'year'">
-          <div v-for="y in years" :key="y" class="dropdown-item"
-            :class="{ active: selectedYear === y }"
-            @click.stop="selectYear(y)">
-            {{ y }}
+      <!-- Year Dropdown -->
+      <div class="filter-col">
+        <label class="filter-label">Year</label>
+        <div class="filter-input" @click="toggleDropdown('year')">
+          <span class="filter-value">{{ sharedData.selectedYear || 'Any' }}</span>
+          <span class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+          <span class="clear-icon" v-if="sharedData.selectedYear" @click.stop="sharedData.selectedYear = ''">✕</span>
+          <div class="filter-dropdown" v-if="dropdown === 'year'">
+            <div v-for="y in years" :key="y" class="dropdown-item"
+              :class="{ active: sharedData.selectedYear === y }"
+              @click.stop="selectYear(y)">
+              {{ y }}
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Season Dropdown -->
-    <div class="filter-col">
-      <label class="filter-label">Season</label>
-      <div class="filter-input" @click="toggleDropdown('season')">
-        <span class="filter-value">{{ selectedSeason || 'Any' }}</span>
-        <span class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24">
-            <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
-          </svg>
-        </span>
-        <span class="clear-icon" v-if="selectedSeason" @click.stop="selectedSeason = ''">✕</span>
-        <div class="filter-dropdown" v-if="dropdown === 'season'">
-          <div v-for="s in seasons" :key="s" class="dropdown-item"
-            :class="{ active: selectedSeason === s }"
-            @click.stop="selectSeason(s)">
-            {{ s }}
+      <!-- Season Dropdown -->
+      <div class="filter-col">
+        <label class="filter-label">Season</label>
+        <div class="filter-input" @click="toggleDropdown('season')">
+          <span class="filter-value">{{ sharedData.selectedSeason || 'Any' }}</span>
+          <span class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+          <span class="clear-icon" v-if="sharedData.selectedSeason" @click.stop="sharedData.selectedSeason = ''">✕</span>
+          <div class="filter-dropdown" v-if="dropdown === 'season'">
+            <div v-for="s in seasons" :key="s" class="dropdown-item"
+              :class="{ active: sharedData.selectedSeason === s }"
+              @click.stop="selectSeason(s)">
+              {{ s }}
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Format Dropdown -->
-    <div class="filter-col">
-      <label class="filter-label">Format</label>
-      <div class="filter-input" @click="toggleDropdown('format')">
-        <span class="filter-value">{{ selectedFormat || 'Any' }}</span>
-        <span class="icon">
-          <svg width="18" height="18" viewBox="0 0 24 24">
-            <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
-          </svg>
-        </span>
-        <span class="clear-icon" v-if="selectedFormat" @click.stop="selectedFormat = ''">✕</span>
-        <div class="filter-dropdown" v-if="dropdown === 'format'">
-          <div v-for="f in formats" :key="f" class="dropdown-item"
-            :class="{ active: selectedFormat === f }"
-            @click.stop="selectFormat(f)">
-            {{ f }}
+      <!-- Format Dropdown -->
+      <div class="filter-col">
+        <label class="filter-label">Format</label>
+        <div class="filter-input" @click="toggleDropdown('format')">
+          <span class="filter-value">{{ sharedData.selectedFormat || 'Any' }}</span>
+          <span class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#bab1a4" d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+          <span class="clear-icon" v-if="sharedData.selectedFormat" @click.stop="sharedData.selectedFormat = ''">✕</span>
+          <div class="filter-dropdown" v-if="dropdown === 'format'">
+            <div v-for="f in formats" :key="f" class="dropdown-item"
+              :class="{ active: sharedData.selectedFormat === f }"
+              @click.stop="selectFormat(f)">
+              {{ f }}
+            </div>
           </div>
         </div>
       </div>
+
+      <button @click="searchAnime" :disabled="!hasFilters">Search</button>
     </div>
 
+    <!-- Search results: Only show after search triggered and filters not cleared -->
+    <div v-if="showResults" class="search-results-container">
+      <h1>Search Results</h1>
+      <div v-if="loading">Loading...</div>
+      <div v-else-if="error">{{ error }}</div>
+      <div v-else-if="results.length">
+        <ul>
+          <li v-for="anime in results" :key="anime.id">
+            <img :src="anime.coverImage.large" alt="cover" width="100" />
+            <div>
+              <strong>{{ anime.title.romaji }}</strong> ({{ anime.season }} {{ anime.seasonYear }})
+              <p>Genres: {{ anime.genres.join(', ') }}</p>
+              <p>Format: {{ anime.format }}</p>
+              <p>Status: {{ anime.status }}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div v-else>No results found.</div>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, watch } from 'vue'
+import axios from 'axios'
 
-const search = ref('')
+// Props and emits
+const props = defineProps(['sharedData'])
+const emit = defineEmits(['update:sharedData'])
+
+// Computed wrapper to allow v-model and mutation
+const sharedData = computed({
+  get: () => props.sharedData,
+  set: (val) => emit('update:sharedData', val)
+})
+
+// Dropdown state
+const dropdown = ref(null)
+
+// Data
 const genres = [
   'Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror',
   'Mahou Shoujo', 'Mecha', 'Music', 'Mystery', 'Psychological', 'Romance'
@@ -120,38 +158,85 @@ const years = Array.from({ length: 2026 - 1950 + 1 }, (_, i) => `${2026 - i}`)
 const seasons = ['Winter', 'Spring', 'Summer', 'Fall']
 const formats = ['TV Show', 'Movie', 'TV Short', 'Special', 'OVA', 'ONA', 'Music']
 
-const selectedGenres = ref([]) // 🆕 Multiple genre selection
-const selectedYear = ref('')
-const selectedSeason = ref('')
-const selectedFormat = ref('')
-const dropdown = ref(null)
+const results = ref([])
+const loading = ref(false)
+const error = ref('')
+const hasSearched = ref(false)
 
+// Computed property to check if any filter is active
+const hasFilters = computed(() => {
+  return (
+    sharedData.value.search ||
+    sharedData.value.selectedGenres.length > 0 ||
+    sharedData.value.selectedYear ||
+    sharedData.value.selectedSeason ||
+    sharedData.value.selectedFormat
+  )
+})
+
+// Show results only if search has been performed and filters not cleared
+const showResults = computed(() => {
+  return hasSearched.value && hasFilters.value
+})
+
+async function searchAnime() {
+  loading.value = true
+  error.value = ''
+  results.value = []
+
+  try {
+    const response = await axios.post('http://localhost:3000/api/search', {
+      keyword: props.sharedData.search,
+      genres: props.sharedData.selectedGenres,
+      year: props.sharedData.selectedYear,
+      season: props.sharedData.selectedSeason,
+      format: props.sharedData.selectedFormat
+    })
+    results.value = response.data
+    hasSearched.value = true
+  } catch (err) {
+    console.error(err)
+    error.value = 'Failed to fetch search results.'
+  } finally {
+    loading.value = false
+  }
+}
+
+// Methods
 function toggleDropdown(type) {
   dropdown.value = dropdown.value === type ? null : type
 }
-function toggleGenre(g) {
-  if (selectedGenres.value.includes(g)) {
-    selectedGenres.value = selectedGenres.value.filter(genre => genre !== g)
+function toggleGenre(genre) {
+  const index = sharedData.value.selectedGenres.indexOf(genre)
+  if (index > -1) {
+    sharedData.value.selectedGenres.splice(index, 1) // remove
   } else {
-    selectedGenres.value.push(g)
+    sharedData.value.selectedGenres.push(genre) // add
   }
 }
-function selectYear(y) {
-  selectedYear.value = y
+function selectYear(year) {
+  sharedData.value.selectedYear = year
   dropdown.value = null
 }
-function selectSeason(s) {
-  selectedSeason.value = s
+function selectSeason(season) {
+  sharedData.value.selectedSeason = season
   dropdown.value = null
 }
-function selectFormat(f) {
-  selectedFormat.value = f
+function selectFormat(format) {
+  sharedData.value.selectedFormat = format
   dropdown.value = null
 }
+
+// Watch for filter changes: if all filters are cleared, hide results
+watch(
+  hasFilters,
+  (newVal) => {
+    if (!newVal) {
+      hasSearched.value = false
+    }
+  }
+)
 </script>
-
-
-
 
 <style scoped>
 @import './searching_bar.css';

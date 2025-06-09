@@ -9,7 +9,9 @@
 
 
     </header>
-    <searching_bar />
+    <searching_bar v-model:sharedData="sharedData" />
+    <!-- <searching_results :sharedData="sharedData" /> -->
+    
 
     <main class="home-main">
 
@@ -118,8 +120,9 @@
 
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, reactive } from 'vue';
 import searching_bar from './searching_bar.vue';
+// import searching_results from './searching_results.vue';
 
 const isGuest = ref(false)// if guest
 const avatar = ref('');       
@@ -130,6 +133,14 @@ const season_popular = ref([])
 const upcoming_anime = ref([])
 const all_time_popular_anime = ref([])
 const top_100_anime = ref([])
+
+const sharedData = reactive({
+  search: '',
+  selectedGenres: [],
+  selectedYear: '',
+  selectedSeason: '',
+  selectedFormat: ''
+})
 
 function monthName(month) {
   const months = [
@@ -226,7 +237,7 @@ async function fetchTop100() {
       .then(res => res.json())
       .then(data => {
         top_100_anime.value = data
-        console.log(top_100_anime.value)
+        // console.log(top_100_anime.value)
       })
       .catch(err => {
         console.error('Failed to load tending data from backend server', err)
