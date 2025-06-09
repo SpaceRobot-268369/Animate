@@ -122,7 +122,7 @@
 <script setup>
 import { ref, onMounted, reactive } from 'vue';
 import searching_bar from './searching_bar.vue';
-import searching_results from './searching_results.vue';
+// import searching_results from './searching_results.vue';
 
 const isGuest = ref(false)// if guest
 const avatar = ref('');       
