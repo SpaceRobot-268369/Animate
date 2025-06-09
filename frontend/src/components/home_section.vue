@@ -10,7 +10,7 @@
 
     </header>
     <searching_bar v-model:sharedData="sharedData" />
-    <searching_results :sharedData="sharedData" />
+    <!-- <searching_results :sharedData="sharedData" /> -->
     
 
     <main class="home-main">
