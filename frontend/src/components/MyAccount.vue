@@ -22,6 +22,9 @@
       <div class="form-group">
         <label>New Password:</label>
         <input v-model="form.password" type="password" />
+        <p v-if="form.password && !validPassword" style="color:red; font-size:0.9em;">
+          Password must include at least one uppercase letter, one lowercase letter, one digit, and be at least 5 characters long.
+        </p>
       </div>
 
       <div class="form-group">
@@ -55,7 +58,13 @@
       </div>
 
       <!-- Save button only when not in MFA flow -->
-      <button type="submit" v-if="!pendingAction">Save</button>
+      <button 
+        type="submit" 
+        v-if="!pendingAction" 
+        :disabled="form.password && (!validPassword || form.password !== form.confirmPassword)"
+      >
+        Save
+      </button>
     </form>
   </div>
 </template>
@@ -96,6 +105,12 @@ export default {
     this.loadMfaStatus();
   });
   },
+  computed: {
+    validPassword() {
+      const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$/;
+      return regex.test(this.form.password);
+    }
+  },
   methods: {
     handleAvatarChange(e) {
       const file = e.target.files[0];
@@ -105,6 +120,12 @@ export default {
       }
     },
     async updateProfile() {
+      // Password complexity check (if password is being changed)
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$/;
+      if (this.form.password && !passwordRegex.test(this.form.password)) {
+        alert('❌ Password must include at least one uppercase letter, one lowercase letter, one digit, and be at least 5 characters long.');
+        return;
+      }
       if (this.form.password && this.form.password !== this.form.confirmPassword) {
         alert('Passwords do not match');
         return;

@@ -7,6 +7,9 @@
         <input v-model="form.username" type="text" name="username" placeholder="Username" required />
         <input v-model="form.email" type="email" name="email" placeholder="Email" required />
         <input v-model="form.password" type="password" name="password" placeholder="Password" required />
+        <p v-if="form.password && !validPassword" style="color:red; font-size:0.9em;">
+          Password must include at least one uppercase letter, one lowercase letter, one digit, and be at least 5 characters long.
+        </p>
         <input v-model="form.confirmPassword" type="password" name="confirmPassword" placeholder="Re-enter the Password" required />
         <p>select ur avatar</p>
         <input ref="avatar" type="file" name="avatar" accept="image/*"/>
@@ -28,7 +31,12 @@
           />
         </div>
 
-        <button type="submit">Register</button>
+        <button 
+          type="submit" 
+          :disabled="!validPassword || form.password !== form.confirmPassword"
+        >
+          Register
+        </button>
         <a href="/login" class="back-link">← Back to Login</a>
       </form>
     </div>
@@ -62,6 +70,12 @@ export default {
   mounted() {
     this.refreshCaptcha();
   },
+  computed: {
+    validPassword() {
+      const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$/;
+      return regex.test(this.form.password);
+    }
+  },
   methods: {
     generateCaptcha() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
@@ -89,6 +103,13 @@ export default {
       if (this.form.captchaInput.trim() !== this.captchaText) {
         alert('❌ CAPTCHA incorrect! Try again.');
         this.refreshCaptcha();
+        return;
+      }
+
+      // Password complexity check
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$/;
+      if (!passwordRegex.test(this.form.password)) {
+        alert('❌ Password must include at least one uppercase letter, one lowercase letter, one digit, and be at least 5 characters long.');
         return;
       }
 
