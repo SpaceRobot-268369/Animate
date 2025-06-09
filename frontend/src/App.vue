@@ -24,7 +24,9 @@ import anime_page from './components/anime_page.vue'
 //import { useDark } from "@vueuse/core";
 ///const isDark = useDark(); not allow
 
+
 import my_profile from './components/MY.vue'
+import MfaChallenge from './components/MfaChallenge.vue'
 
 
 
@@ -53,6 +55,7 @@ const routes = {
   '/login': login,
   '/signup': signup,
   '/my-account': myaccount,
+  '/mfa-challenge': MfaChallenge,
   '/my': my_profile,
   '/admin': admin_panel,
   '/forbidden': forbidden_access,

@@ -152,8 +152,7 @@ router.post('/auth/login', async (req, res) => {
     }
 
     const [results] = await req.db.query(
-      'SELECT user_id, is_active, suspension_reason, role_id, username, password_hashed, avatar FROM users WHERE email = ?', [email]);
-
+      'SELECT user_id, is_active, suspension_reason, role_id, username, password_hashed, avatar, mfa_enabled, mfa_secret FROM users WHERE email = ?', [email]);
 
     if (results.length === 1) {
       const user = results[0];
@@ -179,6 +178,17 @@ router.post('/auth/login', async (req, res) => {
       const isMatch = await bcrypt.compare(password, user.password_hashed);
       if (!isMatch) {
         return res.status(401).json({ error: 'Invalid email or password.' });
+      }
+      // If MFA is enabled, initiate MFA step
+      if (user.mfa_enabled) {
+        req.session.mfaTemp = {
+          user_id: user.user_id,
+          username: user.username,
+          avatar: user.avatar,
+          admin: admin_status,
+          role_id: user.role_id
+        };
+        return res.json({ mfaRequired: true });
       }
       req.session.user = {
         user_id: user.user_id,

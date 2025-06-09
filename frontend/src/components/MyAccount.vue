@@ -35,17 +35,27 @@
         <button type="button" v-else @click="startMfaDisable">Disable 2FA</button>
       </div>
 
-      <div class="mfa-modal" v-if="showMfaModal">
-        <h3 v-if="pendingAction==='setup'">Scan this QR code</h3>
-        <img v-if="qrUrl" :src="qrUrl" alt="MFA QR Code" class="mfa-qr"/>
-        <input v-model="mfaToken" placeholder="Enter code from app" class="mfa-input"/>
-        <button type="button" @click="confirmMfaAction">
-          {{ pendingAction==='setup' ? 'Verify & Enable' : 'Disable 2FA' }}
-        </button>
-        <button type="button" @click="resetMfaModal">Cancel</button>
+      <!-- MFA Modal Overlay -->
+      <div v-if="pendingAction" class="mfa-modal">
+        <div class="mfa-content">
+          <div v-if="pendingAction === 'setup'" class="mfa-setup-section">
+            <h3>Scan this QR code</h3>
+            <img v-if="qrUrl" :src="qrUrl" alt="MFA QR Code" class="mfa-qr"/>
+            <input v-model="mfaToken" placeholder="Enter code from app" class="mfa-input"/>
+            <button type="button" @click="confirmMfaAction">Verify & Enable</button>
+            <button type="button" @click="resetMfaModal">Cancel</button>
+          </div>
+          <div v-if="pendingAction === 'disable'" class="mfa-disable-section">
+            <p>Please enter your current code to disable MFA:</p>
+            <input v-model="mfaToken" placeholder="123456" class="mfa-input"/>
+            <button type="button" @click="confirmMfaAction">Disable 2FA</button>
+            <button type="button" @click="resetMfaModal">Cancel</button>
+          </div>
+        </div>
       </div>
 
-      <button type="submit">Save</button>
+      <!-- Save button only when not in MFA flow -->
+      <button type="submit" v-if="!pendingAction">Save</button>
     </form>
   </div>
 </template>
@@ -129,20 +139,22 @@ export default {
       this.mfaEnabled = enabled;
     },
     async startMfaSetup() {
-      this.pendingAction = 'setup';
-      this.showMfaModal = true;
-      const res = await fetch('http://localhost:3000/api/mfa/setup', { credentials: 'include' });
-      const data = await res.json();
-      this.qrUrl = data.qrUrl;
-    },
+  this.pendingAction = 'setup';
+  const res = await fetch('http://localhost:3000/api/mfa/setup', {
+    method: 'POST',
+    credentials: 'include'
+  });
+  const data = await res.json();
+  this.qrUrl = data.qrUrl;
+  },
     startMfaDisable() {
       this.pendingAction = 'disable';
       this.showMfaModal = true;
     },
     async confirmMfaAction() {
-      const url = this.pendingAction === 'setup' ?
-        'http://localhost:3000/api/mfa/verify' :
-        'http://localhost:3000/api/mfa/disable';
+      const url = this.pendingAction === 'setup'
+        ? 'http://localhost:3000/api/mfa/enable'
+        : 'http://localhost:3000/api/mfa/disable';
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -193,16 +205,27 @@ export default {
   border-radius: 6px;
   cursor: pointer;
 }
-</style>
-
 .mfa-section {
   margin-bottom: 20px;
 }
 .mfa-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.mfa-content {
+  background: #fff;
   padding: 20px;
   border-radius: 6px;
-  margin-bottom: 20px;
+  width: 90%;
+  max-width: 400px;
 }
 .mfa-qr {
   display: block;
@@ -215,3 +238,4 @@ export default {
   padding: 6px;
   width: 100%;
 }
+</style>

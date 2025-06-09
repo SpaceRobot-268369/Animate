@@ -13,7 +13,8 @@ var apiRouter = require('./routes/api');
 var commentsRouter = require('./routes/comments');
 const {db, dbConfig} = require('./routes/db');
 var adminRouter = require('./routes/admin');
-var chattingRouter = require('./routes/chatting')
+var chattingRouter = require('./routes/chatting');
+var mfaRouter = require('./routes/mfa');
 
 var app = express();
 
@@ -103,12 +104,14 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/api/mfa', mfaRouter);
 app.use('/api/my', profileRouter);
 app.use('/api/comments', commentsRouter);
 app.use('/api', apiRouter);
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use('/admin', adminRouter);
 app.use('/chatting', chattingRouter);
+
 
 
 app.use(express.static(path.join(__dirname, 'public')));
