@@ -5,16 +5,18 @@
 
     <div class="avatar-section">
       <img :src="previewUrl || avatarUrl" alt="Avatar" class="avatar-img" />
+      <br/>
       <input type="file" @change="handleAvatarChange" />
       <button type="button" @click="saveField('avatar')" :disabled="loading.avatar">
         {{ loading.avatar ? 'Uploading...' : 'Save Avatar' }}
       </button>
     </div>
-
-    <form>
+    <br/>
+    <form class="userform">
       <div class="form-group">
         <label>Username:</label>
         <input v-model="form.username" type="text" required />
+        <br/>
         <button type="button" @click="saveField('username')" :disabled="loading.username">
           {{ loading.username ? 'Saving...' : 'Save Username' }}
         </button>
@@ -221,6 +223,8 @@ export default {
   min-height: 100vh
 }
 
+
+
 .avatar-img {
   width: 100px;
   border-radius: 50%;
@@ -257,7 +261,7 @@ form {
   color:white;
 }
 
-.dark .avasel{
+.dark .avatar-section{
 
   color:white;
 
@@ -270,8 +274,8 @@ form {
   color:white;
 
 
-
 }
+
 
 
 </style>
