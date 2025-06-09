@@ -10,7 +10,7 @@
 
 <style>
 .background {
-    background-color:#252c47;
+    background-color:f2f2e7;
 }
 
 </style>
