@@ -29,6 +29,22 @@
         <input v-model="form.confirmPassword" type="password" />
       </div>
 
+      <div class="form-group mfa-section">
+        <label>Two-Factor Authentication:</label>
+        <button type="button" v-if="!mfaEnabled" @click="startMfaSetup">Enable 2FA</button>
+        <button type="button" v-else @click="startMfaDisable">Disable 2FA</button>
+      </div>
+
+      <div class="mfa-modal" v-if="showMfaModal">
+        <h3 v-if="pendingAction==='setup'">Scan this QR code</h3>
+        <img v-if="qrUrl" :src="qrUrl" alt="MFA QR Code" class="mfa-qr"/>
+        <input v-model="mfaToken" placeholder="Enter code from app" class="mfa-input"/>
+        <button type="button" @click="confirmMfaAction">
+          {{ pendingAction==='setup' ? 'Verify & Enable' : 'Disable 2FA' }}
+        </button>
+        <button type="button" @click="resetMfaModal">Cancel</button>
+      </div>
+
       <button type="submit">Save</button>
     </form>
   </div>
@@ -46,6 +62,11 @@ export default {
         password: '',
         confirmPassword: '',
       },
+      mfaEnabled: false,
+      qrUrl: '',
+      showMfaModal: false,
+      mfaToken: '',
+      pendingAction: null,
     };
   },
   mounted() {
@@ -62,6 +83,7 @@ export default {
     } else {
      this.avatarUrl = '/guest.png';
    }
+    this.loadMfaStatus();
   });
   },
   methods: {
@@ -101,6 +123,47 @@ export default {
     goHome() {
       window.location.href = '/home';
     },
+    async loadMfaStatus() {
+      const res = await fetch('http://localhost:3000/api/mfa/status', { credentials: 'include' });
+      const { enabled } = await res.json();
+      this.mfaEnabled = enabled;
+    },
+    async startMfaSetup() {
+      this.pendingAction = 'setup';
+      this.showMfaModal = true;
+      const res = await fetch('http://localhost:3000/api/mfa/setup', { credentials: 'include' });
+      const data = await res.json();
+      this.qrUrl = data.qrUrl;
+    },
+    startMfaDisable() {
+      this.pendingAction = 'disable';
+      this.showMfaModal = true;
+    },
+    async confirmMfaAction() {
+      const url = this.pendingAction === 'setup' ?
+        'http://localhost:3000/api/mfa/verify' :
+        'http://localhost:3000/api/mfa/disable';
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ token: this.mfaToken })
+      });
+      const data = await res.json();
+      if (data.success) {
+        this.mfaEnabled = (this.pendingAction === 'setup');
+        this.resetMfaModal();
+        alert(`MFA ${ this.mfaEnabled ? 'enabled' : 'disabled' }!`);
+      } else {
+        alert('Invalid code, please try again.');
+      }
+    },
+    resetMfaModal() {
+      this.showMfaModal = false;
+      this.qrUrl = '';
+      this.mfaToken = '';
+      this.pendingAction = null;
+    },
   },
 };
 </script>
@@ -131,3 +194,24 @@ export default {
   cursor: pointer;
 }
 </style>
+
+.mfa-section {
+  margin-bottom: 20px;
+}
+.mfa-modal {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+.mfa-qr {
+  display: block;
+  max-width: 200px;
+  margin: 10px 0;
+}
+.mfa-input {
+  display: block;
+  margin-bottom: 10px;
+  padding: 6px;
+  width: 100%;
+}
