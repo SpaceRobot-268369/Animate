@@ -5,7 +5,7 @@ var logger = require('morgan');
 const passport = require('passport');
 var cors = require('cors');
 var session = require('express-session');
-require('./auth/passport');
+require('./routes/passport');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 const profileRouter = require('./routes/my');

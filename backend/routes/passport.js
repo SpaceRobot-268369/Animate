@@ -1,6 +1,6 @@
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
-const { db } = require('../routes/db');
+const { db } = require('./db');
 
 const GOOGLE_CLIENT_ID = '1027593523015-kog4157jukecm65h28ddeee3viof6idv.apps.googleusercontent.com';
 const GOOGLE_CLIENT_SECRET = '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';
@@ -23,7 +23,7 @@ passport.use(new GoogleStrategy({
 
     // if user already exit
     if (rows.length > 0) {
-      // ✅ 使用者已存在，更新名稱與頭像（可選同步）
+     
       await db.query(`
         UPDATE users
         SET username = ?, avatar = ?
@@ -31,7 +31,7 @@ passport.use(new GoogleStrategy({
       `, [username, avatar, email]);
 
       const [updatedRows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
-      return done(null, updatedRows[0]); // 回傳更新後的資料
+      return done(null, updatedRows[0]);
     }
 
     
