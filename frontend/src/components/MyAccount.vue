@@ -71,7 +71,11 @@
       </div>
     </form>
   </div>
+  <Footer />
 </template>
+<script setup>
+import Footer from './footer.vue'
+</script>
 
 <script>
 export default {
@@ -213,7 +217,8 @@ export default {
 .account-container {
   max-width: 600px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 40px 20px;
+  min-height: 100vh
 }
 
 .avatar-img {
@@ -233,38 +238,40 @@ export default {
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  text-decoration: underline;
 }
-.mfa-section {
-  margin-bottom: 20px;
+form {
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
-.mfa-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+
+.dark .userform{
+
+
+  background-color: #2a2a2a;
 }
-.mfa-content {
-  background: #fff;
-  padding: 20px;
-  border-radius: 6px;
-  width: 90%;
-  max-width: 400px;
+
+.dark .account-container h2{
+  color:white;
 }
-.mfa-qr {
-  display: block;
-  max-width: 200px;
-  margin: 10px 0;
+
+.dark .avasel{
+
+  color:white;
+
+
+
+
 }
-.mfa-input {
-  display: block;
-  margin-bottom: 10px;
-  padding: 6px;
-  width: 100%;
+
+.dark .userform .form-group label{
+  color:white;
+
+
+
 }
+
+
 </style>
