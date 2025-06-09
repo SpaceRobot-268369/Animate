@@ -14,7 +14,7 @@
 
     <!-- 评论列表 -->
     <div 
-      v-for="comment in comments" 
+      v-for="comment in comments.filter(c => !c.reply_id)" 
       :key="comment.id" 
       class="comment-item"
     >
@@ -24,13 +24,38 @@
           {{ comment.isSuspended ? '[Suspended]' : comment.content }}
         </span>
       </p>
-      <button 
-        v-if="isAdmin && !comment.isSuspended" 
-        class="suspend-btn" 
-        @click="suspendComment(comment.id)"
+      <div class="comment-actions">
+        <button v-if="isAdmin && !comment.isSuspended" class="suspend-btn" @click="suspendComment(comment.id)">
+          Suspend
+        </button>
+        <button v-if="!comment.isSuspended" class="reply-btn" @click="startReply(comment.id)">
+          Reply
+        </button>
+      </div>
+      
+      <!-- Reply input box -->
+      <div v-if="replyingTo === comment.id" class="reply-box">
+        <textarea v-model="replyContent" placeholder="Write a reply..." rows="2"></textarea>
+        <button @click="submitReply(comment.id)">Post Reply</button>
+        <button @click="cancelReply()">Cancel</button>
+      </div>
+
+      <!-- Render replies -->
+      <div 
+        v-for="reply in comments.filter(c => c.reply_id === comment.id)" 
+        :key="reply.id" 
+        class="reply-item"
       >
-        Suspend
-      </button>
+        <p class="commentpara">
+          <strong>{{ reply.username }}:</strong>
+          <span :class="{ suspended: reply.isSuspended }">
+            {{ reply.isSuspended ? '[Suspended]' : reply.content }}
+          </span>
+        </p>
+        <button v-if="isAdmin && !reply.isSuspended" class="suspend-btn" @click="suspendComment(reply.id)">
+          Suspend
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -55,11 +80,26 @@ if (!animeIdValue) {
 }
 
 // 管理员标识（真环境可从 store 或 session 中获取）
-const isAdmin = true;
+const isAdmin = ref(false);
+
+// Fetch current user session status to determine admin rights
+async function fetchAuthStatus() {
+  try {
+    const res = await fetch('http://localhost:3000/api/auth/status', {
+      credentials: 'include'
+    });
+    const data = await res.json();
+    isAdmin.value = data.user?.admin || false;
+  } catch (err) {
+    console.error('Failed to fetch auth status:', err);
+  }
+}
 
 // 评论数据与新评论内容
 const comments = ref([]);
 const newContent = ref('');
+const replyingTo = ref(null);
+const replyContent = ref('');
 
 // 拉取评论
 async function fetchComments() {
@@ -119,8 +159,39 @@ async function suspendComment(id) {
   }
 }
 
-// 组件挂载后拉取评论
-onMounted(fetchComments);
+function startReply(id) {
+  replyingTo.value = id;
+  replyContent.value = '';
+}
+function cancelReply() {
+  replyingTo.value = null;
+  replyContent.value = '';
+}
+async function submitReply(parentId) {
+  const text = replyContent.value.trim();
+  if (!text) return;
+  const payload = { anime_id: animeIdValue, content: text, reply_id: parentId };
+  try {
+    const res = await fetch('http://localhost:3000/api/comments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) return;
+    const newComment = await res.json();
+    comments.value.unshift(newComment);
+    cancelReply();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// 组件挂载后拉取评论和管理员状态
+onMounted(() => {
+  fetchAuthStatus();
+  fetchComments();
+});
 </script>
 
 <style scoped>
@@ -207,5 +278,48 @@ textarea {
 
 .suspend-btn:hover {
   background-color: #c0392b;
+}
+
+.reply-item {
+  margin-left: 2rem;
+  border-left: 2px solid #444;
+  padding-left: 1rem;
+}
+.reply-box {
+  margin-left: 1rem;
+  margin-bottom: 0.5rem;
+}
+.comment-actions {
+  margin-bottom: 0.5rem;
+}
+.reply-btn {
+  margin-left: 0.5rem;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.reply-btn:hover {
+  background-color: #388e3c;
+}
+.reply-box textarea {
+  width: 90%;
+  background: #232343;
+  border: 1px solid #444;
+  color: #eee;
+  border-radius: 5px;
+  padding: 0.5rem;
+}
+.reply-box button {
+  margin-right: 0.5rem;
+  background: #00bcd4;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
 }
 </style>

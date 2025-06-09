@@ -9,7 +9,7 @@ router.get('/:anime_id', async (req, res) => {
   }
   try {
     const [results] = await req.db.query(
-      'SELECT c.id, c.content, c.created_at AS createdAt, u.username, c.is_suspended AS isSuspended FROM comments c JOIN users u ON c.user_id = u.user_id WHERE c.anime_id = ? ORDER BY c.created_at DESC',
+      'SELECT c.id, c.content, c.reply_id, c.created_at AS createdAt, u.username, c.is_suspended AS isSuspended FROM comments c JOIN users u ON c.user_id = u.user_id WHERE c.anime_id = ? ORDER BY c.created_at DESC',
       [anime_id]
     );
     res.json(results);
@@ -25,19 +25,20 @@ router.post('/', async (req, res) => {
   const userId = req.session?.user?.user_id;
   if (!userId) return res.status(401).json({ message: 'Unauthorized' });
 
-  const { anime_id, content } = req.body;
+  const { anime_id, content, reply_id } = req.body;
+  const parentId = reply_id || null;
   if (!anime_id || !content) {
     return res.status(400).json({ message: 'anime_id and content are required' });
   }
 
   try {
     const [result] = await req.db.query(
-      'INSERT INTO comments (anime_id, user_id, content) VALUES (?, ?, ?)',
-      [anime_id, userId, content]
+      'INSERT INTO comments (anime_id, user_id, content, reply_id) VALUES (?, ?, ?, ?)',
+      [anime_id, userId, content, parentId]
     );
     const insertId = result.insertId;
     const [rows] = await req.db.query(
-      'SELECT c.id, c.content, c.created_at AS createdAt, u.username, c.is_suspended AS isSuspended FROM comments c JOIN users u ON c.user_id = u.user_id WHERE c.id = ?',
+      'SELECT c.id, c.content, c.reply_id, c.created_at AS createdAt, u.username, c.is_suspended AS isSuspended FROM comments c JOIN users u ON c.user_id = u.user_id WHERE c.id = ?',
       [insertId]
     );
     res.status(201).json(rows[0]);
@@ -48,6 +49,10 @@ router.post('/', async (req, res) => {
 });
 
 router.post('/suspend/:id', async (req, res) => {
+  const user = req.session.user;
+  if (!user || !user.admin) {
+    return res.status(403).json({ message: 'Forbidden: admin only' });
+  }
   const commentId = parseInt(req.params.id, 10);
   if (isNaN(commentId)) {
     return res.status(400).json({ message: 'Invalid comment id' });
