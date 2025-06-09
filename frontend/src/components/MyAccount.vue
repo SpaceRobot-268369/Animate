@@ -6,30 +6,43 @@
     <div class="avatar-section">
       <img :src="previewUrl || avatarUrl" alt="Avatar" class="avatar-img" />
       <input type="file" @change="handleAvatarChange" />
+      <button type="button" @click="saveField('avatar')" :disabled="loading.avatar">
+        {{ loading.avatar ? 'Uploading...' : 'Save Avatar' }}
+      </button>
     </div>
 
-    <form @submit.prevent="updateProfile">
+    <form>
       <div class="form-group">
         <label>Username:</label>
         <input v-model="form.username" type="text" required />
+        <button type="button" @click="saveField('username')" :disabled="loading.username">
+          {{ loading.username ? 'Saving...' : 'Save Username' }}
+        </button>
       </div>
 
       <div class="form-group">
         <label>Description:</label>
-        <textarea v-model="form.description" rows="3" />
+        <textarea v-model="form.description" rows="3"></textarea>
+        <button type="button" @click="saveField('description')" :disabled="loading.description">
+          {{ loading.description ? 'Saving...' : 'Save Description' }}
+        </button>
       </div>
 
       <div class="form-group">
         <label>New Password:</label>
         <input v-model="form.password" type="password" />
         <p v-if="form.password && !validPassword" style="color:red; font-size:0.9em;">
-          Password must include at least one uppercase letter, one lowercase letter, one digit, and be at least 5 characters long.
+          Password must include uppercase, lowercase, digit, and be at least 5 chars.
         </p>
-      </div>
-
-      <div class="form-group">
-        <label>Confirm Password:</label>
-        <input v-model="form.confirmPassword" type="password" />
+        <input v-model="form.confirmPassword" type="password" placeholder="Confirm Password" />
+        <button
+          v-if="form.password"
+          type="button"
+          @click="saveField('password')"
+          :disabled="loading.password || !validPassword || form.password !== form.confirmPassword"
+        >
+          {{ loading.password ? 'Saving...' : 'Save Password' }}
+        </button>
       </div>
 
       <div class="form-group mfa-section">
@@ -56,15 +69,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Save button only when not in MFA flow -->
-      <button 
-        type="submit" 
-        v-if="!pendingAction" 
-        :disabled="form.password && (!validPassword || form.password !== form.confirmPassword)"
-      >
-        Save
-      </button>
     </form>
   </div>
 </template>
@@ -80,6 +84,12 @@ export default {
         description: '',
         password: '',
         confirmPassword: '',
+      },
+      loading: {
+        username: false,
+        description: false,
+        password: false,
+        avatar: false
       },
       mfaEnabled: false,
       qrUrl: '',
@@ -119,24 +129,17 @@ export default {
         this.form.avatar = file;
       }
     },
-    async updateProfile() {
-      // Password complexity check (if password is being changed)
-      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$/;
-      if (this.form.password && !passwordRegex.test(this.form.password)) {
-        alert('❌ Password must include at least one uppercase letter, one lowercase letter, one digit, and be at least 5 characters long.');
-        return;
-      }
-      if (this.form.password && this.form.password !== this.form.confirmPassword) {
-        alert('Passwords do not match');
-        return;
-      }
-
+    async saveField(field) {
       const formData = new FormData();
-      formData.append('username', this.form.username);
-      formData.append('description', this.form.description);
-      if (this.form.password) formData.append('password', this.form.password);
-      if (this.form.avatar) formData.append('avatar', this.form.avatar);
+      if (field === 'avatar' && this.form.avatar) {
+        formData.append('avatar', this.form.avatar);
+      } else if (field === 'password') {
+        formData.append('password', this.form.password);
+      } else {
+        formData.append(field, this.form[field]);
+      }
 
+      this.loading[field] = true;
       try {
         const res = await fetch('http://localhost:3000/api/profile', {
           method: 'POST',
@@ -144,11 +147,16 @@ export default {
           credentials: 'include'
         });
         const data = await res.json();
-        alert(data.message || 'Profile updated!');
-        window.location.href = '/home';
+        alert(data.message || `${field} saved!`);
+        if (field === 'password') {
+          this.form.password = '';
+          this.form.confirmPassword = '';
+        }
       } catch (err) {
         console.error(err);
-        alert('Failed to update profile.');
+        alert('Failed to save ' + field);
+      } finally {
+        this.loading[field] = false;
       }
     },
     goHome() {
