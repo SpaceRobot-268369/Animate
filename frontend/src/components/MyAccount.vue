@@ -5,10 +5,11 @@
 
     <div class="avatar-section">
       <img :src="previewUrl || avatarUrl" alt="Avatar" class="avatar-img" />
-      <input type="file" @change="handleAvatarChange" />
+      <br />
+      <input class ="avasel" type="file" @change="handleAvatarChange" />
     </div>
-
-    <form @submit.prevent="updateProfile">
+    <hr />
+    <form @submit.prevent="updateProfile" class="userform">
       <div class="form-group">
         <label>Username:</label>
         <input v-model="form.username" type="text" required />
@@ -32,7 +33,11 @@
       <button type="submit">Save</button>
     </form>
   </div>
+  <Footer />
 </template>
+<script setup>
+import Footer from './footer.vue'
+</script>
 
 <script>
 export default {
@@ -109,7 +114,8 @@ export default {
 .account-container {
   max-width: 600px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 40px 20px;
+  min-height: 100vh
 }
 
 .avatar-img {
@@ -129,5 +135,40 @@ export default {
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  text-decoration: underline;
 }
+form {
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dark .userform{
+
+
+  background-color: #2a2a2a;
+}
+
+.dark .account-container h2{
+  color:white;
+}
+
+.dark .avasel{
+
+  color:white;
+
+
+
+
+}
+
+.dark .userform .form-group label{
+  color:white;
+
+
+
+}
+
+
 </style>
