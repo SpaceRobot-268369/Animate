@@ -67,7 +67,7 @@
         <div class="section-title">Characters</div>
         <div class="character-list">
 
-            <div class="character-row" v-for="char in metadata.characters.value" :key="char.name">
+            <div class="character-row" v-for="(char, index) in metadata.characters.value" :key="char.name"  v-if="metadata.characters.value && (showAll || index < 3)">
             <img class="character-img" :src="char.image" :alt="char.name" />
             <div class="character-info">
                 <div class="character-name">{{ char.name }}</div>
@@ -79,6 +79,9 @@
                 <div class="va-lang">{{ char.vaLanguage }}</div>
             </div>
             </div>
+            <button v-if="metadata.characters.value.length > 3" @click="showAll = !showAll" class="toggle-button">
+  {{ showAll ? 'Show Less' : 'Show All Characters' }}
+</button>
         </div>
         
         </div>
@@ -115,9 +118,14 @@
 import comment_section from './comment_section.vue'
 
 
-import {ref, onMounted, inject, reactive} from 'vue'
+import {ref, onMounted, inject, reactive,computed} from 'vue'
 const currentPath = inject('currentPath')  // this returns object
 const response_data = ref({})
+const characters = ref([]); 
+const showAll = ref(false);
+
+
+
 // modify metadata here, the page will be automatically re-rendered.
 const metadata = ref({
   airing: { label: 'Airing', value: '?', class: 'blue' },
