@@ -17,7 +17,7 @@
                     <span v-if="key !=='characters' && key !=='staffs' && key !=='streaming' && key !=='tags' && key !=='relations'" class="meta-label">{{ item.label }}:</span>
                     <span v-if="key !=='characters' && key !=='staffs' && key !=='streaming' && key !=='tags' && key !=='relations'" class="meta-label">{{ item.value }}</span>
                 </div>
-
+            
             </div>
 
             
@@ -67,7 +67,7 @@
         <div class="section-title">Characters</div>
         <div class="character-list">
 
-            <div class="character-row" v-for="char in metadata.characters.value" :key="char.name" >
+            <div class="character-row" v-for="char in displayedCharacters" :key="char.name"  >
             <img class="character-img" :src="char.image" :alt="char.name" />
             <div class="character-info">
                 <div class="character-name">{{ char.name }}</div>
@@ -78,8 +78,15 @@
                 <div class="va-name">{{ char.vaName }}</div>
                 <div class="va-lang">{{ char.vaLanguage }}</div>
             </div>
+
             </div>
-           
+             <button
+    v-if="hasExtraCharacters"
+    @click="showAll = !showAll"
+    class="toggle-button"
+  >
+    {{ showAll ? 'Show Less' : 'Show All Characters' }}
+  </button>
 
         </div>
         
@@ -98,7 +105,6 @@
                 </div>
             </div>
             </div>
-        
           </div>
 
         <div class="block comment-block">
@@ -121,6 +127,17 @@ import {ref, onMounted, inject, reactive,computed} from 'vue'
 const currentPath = inject('currentPath')  // this returns object
 const response_data = ref({})
 const characters = ref([]); 
+const showAll = ref(false)
+const displayedCharacters = computed(() => {
+  return showAll.value || !hasExtraCharacters.value
+    ? allCharacters.value
+    : allCharacters.value.slice(0, 3);
+});
+
+const allCharacters = computed(() => metadata.value.characters.value);
+
+
+const hasExtraCharacters = computed(() => allCharacters.value.length > 3);
 
 
 
