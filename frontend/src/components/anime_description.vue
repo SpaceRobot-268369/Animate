@@ -64,33 +64,31 @@
         
         <!-- Characters -->
         <div class="block characters-block">
-        <div class="section-title">Characters</div>
-        <div class="character-list">
+        <div class="char-section-title" @click="showCharacters = !showCharacters">
+           <span>{{ showCharacters ? '▼' : '▶' }}</span>
+  Characters
+</div>
 
-            <div class="character-row" v-for="char in displayedCharacters" :key="char.name"  >
-            <img class="character-img" :src="char.image" :alt="char.name" />
-            <div class="character-info">
-                <div class="character-name">{{ char.name }}</div>
-                <div class="character-role">{{ char.role }}</div>
-            </div>
-            <div class="va-info">
-                <img class="va-img" :src="char.vaImage" :alt="char.vaName" />
-                <div class="va-name">{{ char.vaName }}</div>
-                <div class="va-lang">{{ char.vaLanguage }}</div>
-            </div>
-
-            </div>
-             <button
-    v-if="hasExtraCharacters"
-    @click="showAll = !showAll"
-    class="toggle-button"
+<div class="character-list" v-show="showCharacters">
+  <div
+    class="character-row"
+    v-for="char in metadata.characters.value"
+    :key="char.name"
   >
-    {{ showAll ? 'Show Less' : 'Show All Characters' }}
-  </button>
-
-        </div>
+    <img class="character-img" :src="char.image" :alt="char.name" />
+    <div class="character-info">
+      <div class="character-name">{{ char.name }}</div>
+      <div class="character-role">{{ char.role }}</div>
+    </div>
+    <div class="va-info">
+      <img class="va-img" :src="char.vaImage" :alt="char.vaName" />
+      <div class="va-name">{{ char.vaName }}</div>
+      <div class="va-lang">{{ char.vaLanguage }}</div>
+    </div>
+  </div>
+</div>
+</div>
         
-        </div>
 
 
         <!-- Staff -->
@@ -128,6 +126,7 @@ const currentPath = inject('currentPath')  // this returns object
 const response_data = ref({})
 const characters = ref([]); 
 const showAll = ref(false)
+const showCharacters = ref(false)
 const displayedCharacters = computed(() => {
   return showAll.value || !hasExtraCharacters.value
     ? allCharacters.value

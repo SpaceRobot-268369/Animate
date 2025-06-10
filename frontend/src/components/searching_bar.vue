@@ -106,7 +106,7 @@
         </div>
       </div>
 
-      <button @click="searchAnime" :disabled="!hasFilters">Search</button>
+      <button class="submit-search" @click="searchAnime" :disabled="!hasFilters">Search</button>
     </div>
 
     <!-- Search results: Only show after search triggered and filters not cleared -->

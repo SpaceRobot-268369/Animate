@@ -12,7 +12,18 @@
   background-color: #1c1d24;
 
 }
+.char-section-title{
 
+  font-size: 1.15rem;
+  color: #4ef7e6;
+  font-weight: 700;
+  margin-bottom: 12px;
+  cursor: pointer;
+
+
+
+
+}
 /* SIDEBAR */
 .anime-intro-sidebar {
   min-width: 270px;
