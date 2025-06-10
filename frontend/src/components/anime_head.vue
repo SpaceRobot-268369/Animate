@@ -4,7 +4,7 @@
         <div class="media-header-inner">
         <!-- Cover Image -->
         <div class="media-cover">
-            <img :src="show.cover_img" alt="cover" />
+            <img :src="show.cover_img" alt="cover" loading="lazy"/>
         </div>
         <!-- Main Content -->
         <div class="media-main">
