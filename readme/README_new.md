@@ -17,16 +17,19 @@
 
 
 ##  Features and Functionality
-• Google Login (3rd Party Authentication)
-• Admin & User Role System
-• Comment System under each anime
-• Real-time Chat Room
-• Light / Dark Mode Toggle
-• Milestone Tracker (View Progress)
-• Anime Search with API Integration (AniList)
-• Add to Favourites (Stored in DB)
-• Lazy-loaded Anime Cover Images
-• Responsive and Optimized UI
+
+<ul>
+  <li>Google Login (3rd Party Authentication)</li>
+  <li> Admin & User Role System</li>
+  <li>Third item</li>
+  <li>Comment System under each anime</li>
+  <li> Real-time Chat Room</li>
+  <li> Light / Dark Mode Toggle</li>
+  <li>Milestone Tracker (View Progress)</li>
+  <li>Anime Search with API Integration (AniList)</li>
+  <li>Add to Favourites (Stored in DB)</li>
+  <li>Responsive and Optimized UI</li>
+</ul>
 
 
 
