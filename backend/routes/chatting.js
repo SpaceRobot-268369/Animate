@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { socketMap } = require('../bin/www');
 
+
 router.get('/get_socket_id', (req, res) => {
   // Let's find all socket IDs
   const allSocketIds = Array.from(socketMap.keys());

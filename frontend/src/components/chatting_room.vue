@@ -69,8 +69,10 @@ onMounted(async () => {
 
     // First: Get your own socket id when connected
     socket.on('your_id', (id) => {
+      setTimeout(() => {
         self_id.value = id;
-        console.log('My socket id is:', id);
+        console.log('✅ My socket id is:', id);
+      }, 1000); // Wait 1 second
     });
 
     // Listen for incoming chat messages
