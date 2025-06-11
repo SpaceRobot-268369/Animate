@@ -21,6 +21,7 @@
     <p v-if="currentUser.role_id === 7">Your role is Admin - Owner.</p>
     <p v-if="currentUser.role_id === 3">Your role is Admin - Manager.</p>
     <p v-if="currentUser.role_id === 2">Your role is Admin - Moderator.</p>
+    
     <div class="section1_container" v-if="activeIndex === 0">
     <h2 v-if ="error"> Cannot fetch users data, due to the database error</h2>
     <h2 v-else>List all users</h2>
@@ -158,8 +159,37 @@
         <h3>Operation Record</h3>
         <p>{{ add_user_response}}</p>
     </div>
-  </div>
 
+
+    <!-- User Operation Records Table -->
+    <div class="operation-records-container" v-if="activeIndex === 3">
+    <h2>User Operation Records</h2>
+    <table class="users">
+        <thead class="table_background">
+        <tr>
+            <th class="header">Record ID</th>
+            <th class="header">User ID</th>
+            <th class="header">Username</th>
+            <th class="header">Operation</th>
+            <th class="header">Status</th>
+            <th class="header">Created At</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="record in operationRecords" :key="record.id">
+            <td class="table_row">{{ record.id }}</td>
+            <td class="table_row">{{ record.user_id }}</td>
+            <td class="table_row">{{ record.username }}</td>
+            <td class="table_row">{{ record.operation_name }}</td>
+            <td class="table_row">{{ record.status === 1 ? 'Success' : 'Fail' }}</td>
+            <td class="table_row">{{ new Date(record.created_at).toLocaleString() }}</td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+
+
+  </div>
   <Footer />
 
     </div>
@@ -178,8 +208,9 @@ const searched_users = ref([])
 const add_user_response = ref('Empty record')
 const currentUser = ref({}) // Default to guest, will be updated after authentication check
 
-const navItems = ['List All Users', 'Search for Users', 'Add a New User'];
+const navItems = ['List All Users', 'Search for Users', 'Add a New User', 'View User Operation Records'];
 const activeIndex = ref(0); // Default to first menu item
+const operationRecords = ref([])
 
 // const search_button_triggered = ref(false)
 
@@ -198,7 +229,24 @@ onMounted(async () => {
     permissionsGranted.value = await admin_authentication_check()
     users.value = await fetch_users()
     console.log('Users fetched:', users.value)
+    operationRecords.value = await fetch_operation_logs()
 })
+
+
+async function fetch_operation_logs() {
+  try {
+    const response = await fetch('http://localhost:3000/admin/user-operations', {
+      method: 'GET',
+      credentials: 'include'
+    })
+    if (!response.ok) throw new Error('Failed to fetch operation records')
+    const data = await response.json()
+    return data.data
+  } catch (error) {
+    console.error('Failed to load operation logs:', error)
+    return []
+  }
+}
 
 
 
@@ -432,6 +480,9 @@ console.log(new_user_email)
         console.error('Error reset user description:', error)
     }
 }
+
+
+
 
 
 
