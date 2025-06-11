@@ -24,16 +24,16 @@
         <a href="/chatting_room">Chatting Room</a>
       </li>
 
-      <li class="nav-item dropdown">
+      <!-- <li class="nav-item dropdown">
         <span class="dropdown-toggle" @click="toggleExplore" ref="exploreToggle">
           Explore<span class="dropdown-icon">▼</span>
         </span>
         <ul class="dropdown-menu" v-show="showExplore" ref="exploreMenu">
           <li><a href="#">Characters</a></li>
           <li><a href="#">Roles</a></li>
-          <li><a href="#">Chance Meeting</a></li> <!-- this is a random display of characters or roles page -->
+          <li><a href="#">Chance Meeting</a></li> this is a random display of characters or roles page 
         </ul>
-      </li>
+      </li> -->
 
 
 
