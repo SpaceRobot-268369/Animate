@@ -4,11 +4,8 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var cors = require('cors');
 var session = require('express-session');
-
-const passport = require('passport'); // ✅ real passport middleware
-require('./routes/passport-config');  // ✅ your custom passport config
-
-
+const passport = require('passport');
+require('./routes/passport-config');
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 const profileRouter = require('./routes/my');
