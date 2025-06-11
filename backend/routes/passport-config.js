@@ -4,10 +4,11 @@ const { db } = require('./db');
 const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
+require('dotenv').config(); 
 
-const GOOGLE_CLIENT_ID = '1027593523015-kog4157jukecm65h28ddeee3viof6idv.apps.googleusercontent.com';
-const GOOGLE_CLIENT_SECRET = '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';
-const CALLBACK_URL = 'http://localhost:3000/auth/google/callback';
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
+const CALLBACK_URL = process.env.GOOGLE_CALLBACK_URL;
 
 passport.use(new GoogleStrategy({
   clientID: GOOGLE_CLIENT_ID,
@@ -21,7 +22,7 @@ passport.use(new GoogleStrategy({
   try {
     const [rows] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
 
-    // ✅ 用户已存在：只更新 username，不动 avatar
+    
     if (rows.length > 0) {
       await db.query(`
         UPDATE users
@@ -33,7 +34,7 @@ passport.use(new GoogleStrategy({
       return done(null, updatedRows[0]);
     }
 
-    // ✅ 插入新用户（不含 avatar）
+    
     await db.query(`
       INSERT INTO users (
         username, email, role_id
