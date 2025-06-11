@@ -48,7 +48,7 @@
     Cause of issue/limitation:
     <ul>
        <li>Polling or re-fetch mechanism is not implemented </li>
-       <li>Public API usually cannot define refresh/update rate<li>
+       <li>Public API usually cannot define refresh/update rate</li>
     </ul>
 </ol>
 
