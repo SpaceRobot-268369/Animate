@@ -434,62 +434,99 @@ router.post('/profile', upload.single('avatar'), async (req, res) => {
 
 
 
-
+// 🔧 - trending
 // fetch data for trending anime
 router.get('/trending', async (req, res) => {
-  const url = 'https://graphql.anilist.co';
-  const trendingQuery = `
-  query ($perPage: Int) {
-    Page(perPage: $perPage) {
-      media(type: ANIME, sort: TRENDING_DESC) {
-        id
-        title {
-          romaji
-          english
-          native
-        }
-        coverImage {
-          large
-        }
-        popularity
-        siteUrl
-      }
-    }
-  }
-`;
-  const variables = {
-    perPage: 5 // You can change this if needed
-  };
+  const apiUrl = '/api/anime/trending'; // Used as cache key
+  const now = new Date();
+  const CACHE_EXPIRATION_MINUTES = 5;
 
   try {
-    const response = await axios.post(url, {
-      query: trendingQuery,
-      variables
-    }, {
+    // ✅ Try cache
+    const [rows] = await db.query(
+      `SELECT response_data, created_at FROM api_cache_simple WHERE url = ? LIMIT 1`,
+      [apiUrl]
+    );
+
+    if (rows.length > 0) {
+      const cache = rows[0];
+      const createdAt = new Date(cache.created_at);
+      const diffMinutes = (now - createdAt) / (1000 * 60);
+
+      if (cache.response_data && diffMinutes < CACHE_EXPIRATION_MINUTES) {
+        console.log('✅ Trending served from cache');
+        return res.status(200).json(JSON.parse(cache.response_data));
+      }
+    }
+
+    // ✅ Fetch from AniList API
+    const url = 'https://graphql.anilist.co';
+    const trendingQuery = `
+      query ($perPage: Int) {
+        Page(perPage: $perPage) {
+          media(type: ANIME, sort: TRENDING_DESC) {
+            id
+            title {
+              romaji
+              english
+              native
+            }
+            coverImage {
+              large
+            }
+            popularity
+            siteUrl
+          }
+        }
+      }
+    `;
+    const variables = { perPage: 5 };
+
+    const response = await fetch(url, {
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-      }
+      },
+      body: JSON.stringify({ query: trendingQuery, variables }),
     });
 
-    const trendingAnime = response.data.data.Page.media;
+    const data = await response.json();
 
-    res.json(trendingAnime); // Return JSON to client
+    if (data.errors) {
+      console.error('❌ AniList API error:', data.errors);
+      return res.status(500).json({ error: 'AniList API Error', details: data.errors });
+    }
+
+    // ✅ Cache the response
+    await db.query(
+      `INSERT INTO api_cache_simple (url, response_data, created_at)
+       VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE response_data = VALUES(response_data), created_at = VALUES(created_at)`,
+      [apiUrl, JSON.stringify(data.data.Page.media), now]
+    );
+
+    console.log('📡 Trending fetched from API and cached');
+    res.status(200).json(data.data.Page.media);
+
   } catch (error) {
-    console.error('Error fetching trending anime:', error.message);
+    console.error('❌ Error fetching trending anime:', error.message);
     res.status(500).json({ error: 'Failed to fetch trending anime' });
   }
 });
 
 
 
+
+
+// 🔧 - popular this season
 // fetch data for popular this season, 
 // get current season
 function getCurrentSeasonAndYear() {
   const now = new Date();
   const month = now.getMonth() + 1;
   const year = now.getFullYear();
-  
+
   let season = '';
   if ([12, 1, 2].includes(month)) {
     season = 'WINTER';
@@ -500,11 +537,10 @@ function getCurrentSeasonAndYear() {
   } else {
     season = 'FALL';
   }
-  
+
   return { season, year };
 }
 
-// GraphQL Query for Popular This Season
 const popularSeasonQuery = `
   query ($page: Int, $perPage: Int, $season: MediaSeason, $seasonYear: Int) {
     Page(page: $page, perPage: $perPage) {
@@ -531,49 +567,85 @@ const popularSeasonQuery = `
 `;
 
 router.get('/season_popular', async (req, res) => {
-  const url = 'https://graphql.anilist.co';
   const { season, year } = getCurrentSeasonAndYear();
-  
-  const variables = {
-    page: 1,
-    perPage: 5, // Fetch first 5
-    season,
-    seasonYear: year
-  };
+  const apiUrl = `/api/anime/season_popular/${season}-${year}`;
+  const now = new Date();
+  const CACHE_EXPIRATION_MINUTES = 5;
 
   try {
-    const response = await axios.post(url, {
-      query: popularSeasonQuery,
-      variables
-    }, {
+    const [rows] = await db.query(
+      `SELECT response_data, created_at FROM api_cache_simple WHERE url = ? LIMIT 1`,
+      [apiUrl]
+    );
+
+    if (rows.length > 0) {
+      const cache = rows[0];
+      const createdAt = new Date(cache.created_at);
+      const diffMinutes = (now - createdAt) / (1000 * 60);
+
+      if (cache.response_data && diffMinutes < CACHE_EXPIRATION_MINUTES) {
+        console.log('✅ Popular this season served from cache');
+        return res.status(200).json(JSON.parse(cache.response_data));
+      }
+    }
+
+    // No cache or expired, fetch fresh data
+    const variables = {
+      page: 1,
+      perPage: 5,
+      season,
+      seasonYear: year
+    };
+
+    const response = await fetch('https://graphql.anilist.co', {
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-      }
+      },
+      body: JSON.stringify({ query: popularSeasonQuery, variables }),
     });
 
-    const popularAnime = response.data.data.Page.media;
+    const data = await response.json();
 
-    res.json(popularAnime);
+    if (data.errors) {
+      console.error('❌ AniList API error:', data.errors);
+      return res.status(500).json({ error: 'AniList API Error', details: data.errors });
+    }
+
+    const popularAnime = data.data.Page.media;
+
+    await db.query(
+      `INSERT INTO api_cache_simple (url, response_data, created_at)
+       VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE response_data = VALUES(response_data), created_at = VALUES(created_at)`,
+      [apiUrl, JSON.stringify(popularAnime), now]
+    );
+
+    console.log('📡 Fetched season popular from API and cached');
+    res.status(200).json(popularAnime);
+
   } catch (error) {
-    console.error('Error fetching popular season anime:', error.message);
+    console.error('❌ Error fetching popular season anime:', error.message);
     res.status(500).json({ error: 'Failed to fetch popular season anime' });
   }
 });
 
 
 
-// fetch data for upcoming next season
+
+// 🔧 - upcoming season
 function getNextSeasonAndYear() {
   const now = new Date();
-  let month = now.getMonth() + 1; // 1-12
+  let month = now.getMonth() + 1;
   let year = now.getFullYear();
   let nextSeason = '';
+
   if (month >= 12) {
     nextSeason = 'WINTER';
-    year += 1; // If December, next season is Winter of next year
+    year += 1;
   } else if (month >= 9) {
-    nextSeason = 'WINTER'; // Next after Fall
+    nextSeason = 'WINTER';
     year += 1;
   } else if (month >= 6) {
     nextSeason = 'FALL';
@@ -582,8 +654,10 @@ function getNextSeasonAndYear() {
   } else {
     nextSeason = 'SPRING';
   }
+
   return { season: nextSeason, year };
 }
+
 const upcomingSeasonQuery = `
   query ($page: Int, $perPage: Int, $season: MediaSeason, $seasonYear: Int) {
     Page(page: $page, perPage: $perPage) {
@@ -610,39 +684,75 @@ const upcomingSeasonQuery = `
   }
 `;
 
-// New route for Upcoming Next Season
 router.get('/upcoming-season', async (req, res) => {
-  const url = 'https://graphql.anilist.co';
   const { season, year } = getNextSeasonAndYear();
-  
-  const variables = {
-    page: 1,
-    perPage: 5, // First 5 upcoming
-    season,
-    seasonYear: year
-  };
+  const apiUrl = `/api/anime/upcoming/${season}-${year}`;
+  const now = new Date();
+  const CACHE_EXPIRATION_MINUTES = 5;
 
   try {
-    const response = await axios.post(url, {
-      query: upcomingSeasonQuery,
-      variables
-    }, {
+    const [rows] = await db.query(
+      `SELECT response_data, created_at FROM api_cache_simple WHERE url = ? LIMIT 1`,
+      [apiUrl]
+    );
+
+    if (rows.length > 0) {
+      const cache = rows[0];
+      const createdAt = new Date(cache.created_at);
+      const diffMinutes = (now - createdAt) / (1000 * 60);
+
+      if (cache.response_data && diffMinutes < CACHE_EXPIRATION_MINUTES) {
+        console.log('✅ Upcoming season served from cache');
+        return res.status(200).json(JSON.parse(cache.response_data));
+      }
+    }
+
+    // Fetch from API
+    const variables = {
+      page: 1,
+      perPage: 5,
+      season,
+      seasonYear: year
+    };
+
+    const response = await fetch('https://graphql.anilist.co', {
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-      }
+      },
+      body: JSON.stringify({ query: upcomingSeasonQuery, variables }),
     });
 
-    const upcomingAnime = response.data.data.Page.media;
+    const data = await response.json();
 
-    res.json(upcomingAnime);
+    if (data.errors) {
+      console.error('❌ AniList API error:', data.errors);
+      return res.status(500).json({ error: 'AniList API Error', details: data.errors });
+    }
+
+    const upcomingAnime = data.data.Page.media;
+
+    await db.query(
+      `INSERT INTO api_cache_simple (url, response_data, created_at)
+       VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE response_data = VALUES(response_data), created_at = VALUES(created_at)`,
+      [apiUrl, JSON.stringify(upcomingAnime), now]
+    );
+
+    console.log('📡 Upcoming season fetched from API and cached');
+    res.status(200).json(upcomingAnime);
+
   } catch (error) {
-    console.error('Error fetching upcoming season anime:', error.message);
+    console.error('❌ Error fetching upcoming season anime:', error.message);
     res.status(500).json({ error: 'Failed to fetch upcoming season anime' });
   }
 });
 
 
+
+
+// 🔧 - all time popular
 // fetch data for all time popular
 const allTimePopularQuery = `
   query ($page: Int, $perPage: Int) {
@@ -668,29 +778,64 @@ const allTimePopularQuery = `
 `;
 
 router.get('/popular-alltime', async (req, res) => {
-  const url = 'https://graphql.anilist.co';
-
-  const variables = {
-    page: 1,
-    perPage: 5 // Fetch top 5 most popular anime
-  };
+  const apiUrl = `/api/anime/popular_alltime`;
+  const now = new Date();
+  const CACHE_EXPIRATION_MINUTES = 5;
 
   try {
-    const response = await axios.post(url, {
-      query: allTimePopularQuery,
-      variables
-    }, {
+    // Try cache first
+    const [rows] = await db.query(
+      `SELECT response_data, created_at FROM api_cache_simple WHERE url = ? LIMIT 1`,
+      [apiUrl]
+    );
+
+    if (rows.length > 0) {
+      const cache = rows[0];
+      const createdAt = new Date(cache.created_at);
+      const diffMinutes = (now - createdAt) / (1000 * 60);
+
+      if (cache.response_data && diffMinutes < CACHE_EXPIRATION_MINUTES) {
+        console.log('✅ All-time popular served from cache');
+        return res.status(200).json(JSON.parse(cache.response_data));
+      }
+    }
+
+    // Fetch from API
+    const variables = {
+      page: 1,
+      perPage: 5
+    };
+
+    const response = await fetch('https://graphql.anilist.co', {
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-      }
+      },
+      body: JSON.stringify({ query: allTimePopularQuery, variables }),
     });
 
-    const popularAnime = response.data.data.Page.media;
+    const data = await response.json();
 
-    res.json(popularAnime);
+    if (data.errors) {
+      console.error('❌ AniList API error:', data.errors);
+      return res.status(500).json({ error: 'AniList API Error', details: data.errors });
+    }
+
+    const popularAnime = data.data.Page.media;
+
+    await db.query(
+      `INSERT INTO api_cache_simple (url, response_data, created_at)
+       VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE response_data = VALUES(response_data), created_at = VALUES(created_at)`,
+      [apiUrl, JSON.stringify(popularAnime), now]
+    );
+
+    console.log('📡 Fetched all-time popular from API and cached');
+    res.status(200).json(popularAnime);
+
   } catch (error) {
-    console.error('Error fetching all-time popular anime:', error.message);
+    console.error('❌ Error fetching all-time popular anime:', error.message);
     res.status(500).json({ error: 'Failed to fetch all-time popular anime' });
   }
 });
@@ -733,29 +878,64 @@ const top100Query = `
 `;
 
 router.get('/top-100', async (req, res) => {
-  const url = 'https://graphql.anilist.co';
-
-  const variables = {
-    page: 1,
-    perPage: 10
-  };
+  const apiUrl = `/api/anime/top_100`;
+  const now = new Date();
+  const CACHE_EXPIRATION_MINUTES = 5;
 
   try {
-    const response = await axios.post(url, {
-      query: top100Query,
-      variables
-    }, {
+    // 🔍 Try cache first
+    const [rows] = await db.query(
+      `SELECT response_data, created_at FROM api_cache_simple WHERE url = ? LIMIT 1`,
+      [apiUrl]
+    );
+
+    if (rows.length > 0) {
+      const cache = rows[0];
+      const createdAt = new Date(cache.created_at);
+      const diffMinutes = (now - createdAt) / (1000 * 60);
+
+      if (cache.response_data && diffMinutes < CACHE_EXPIRATION_MINUTES) {
+        console.log('✅ Top 100 served from cache');
+        return res.status(200).json(JSON.parse(cache.response_data));
+      }
+    }
+
+    // 🛰️ Fetch from API
+    const variables = {
+      page: 1,
+      perPage: 10
+    };
+
+    const response = await fetch('https://graphql.anilist.co', {
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-      }
+      },
+      body: JSON.stringify({ query: top100Query, variables }),
     });
 
-    const topAnime = response.data.data.Page.media;
+    const data = await response.json();
 
-    res.json(topAnime);
+    if (data.errors) {
+      console.error('❌ AniList API error:', data.errors);
+      return res.status(500).json({ error: 'AniList API Error', details: data.errors });
+    }
+
+    const topAnime = data.data.Page.media;
+
+    await db.query(
+      `INSERT INTO api_cache_simple (url, response_data, created_at)
+       VALUES (?, ?, ?)
+       ON DUPLICATE KEY UPDATE response_data = VALUES(response_data), created_at = VALUES(created_at)`,
+      [apiUrl, JSON.stringify(topAnime), now]
+    );
+
+    console.log('📡 Fetched top 100 from API and cached');
+    res.status(200).json(topAnime);
+
   } catch (error) {
-    console.error('Error fetching top 100 anime:', error.message);
+    console.error('❌ Error fetching top 100 anime:', error.message);
     res.status(500).json({ error: 'Failed to fetch top 100 anime' });
   }
 });
