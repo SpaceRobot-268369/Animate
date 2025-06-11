@@ -364,7 +364,7 @@ onMounted(() => {
     .catch(err => console.error('Failed to fetch favorites count', err));
 
   // Fetch current user's comments count for challenge
-  fetch('http://localhost:3000/api/comments', { credentials: 'include' })
+  fetch('http://localhost:3000/api/my/export', { credentials: 'include' })
     .then(res => res.json())
     .then(data => {
       // The /api/my endpoint returns { favorites: [...], comments: [...] }
