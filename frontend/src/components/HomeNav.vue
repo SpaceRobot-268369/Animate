@@ -25,7 +25,9 @@
       </li>
 
       <li class="nav-item dropdown">
-        <span class="dropdown-toggle" @click="toggleExplore" ref="exploreToggle">Explore ▼</span>
+        <span class="dropdown-toggle" @click="toggleExplore" ref="exploreToggle">
+          Explore<span class="dropdown-icon">▼</span>
+        </span>
         <ul class="dropdown-menu" v-show="showExplore" ref="exploreMenu">
           <li><a href="#">Characters</a></li>
           <li><a href="#">Roles</a></li>
@@ -62,7 +64,15 @@
       </li>
 
       <li v-if="username ==='guest'" class="nav-item dropdown">
-        <a href="/login"><button type="button" class="loginbtn">Login</button></a>
+        <a href="/login" class="login-link"><!-- <button type="button" class="loginbtn">Login</button>-->
+               <img
+                width="32"
+                height="32"
+                src="https://img.icons8.com/windows/32/login-rounded-right.png"
+                  alt="login-rounded-right"
+                />
+    <span class="login-text">Login</span>
+        </a>
       </li>
     </ul>
   </nav>

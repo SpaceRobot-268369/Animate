@@ -9,7 +9,7 @@
   margin: 0 auto 38px auto;
   max-width: 1240px;
   box-shadow: 0 3px 24px 0 rgba(0, 0, 0, 0.08); /* softer shadow */
-  z-index: 100;
+  z-index: 1;
   position: relative;
 }
 
@@ -85,7 +85,7 @@
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
   border: 1px solid #ddd;
   border-radius: 14px;
-  z-index: 99;
+  z-index: 1000;
   padding: 18px 0;
   display: flex;
   flex-direction: column;
@@ -234,7 +234,7 @@
   margin: 40px auto;
   max-width: 1240px;
   box-shadow: 0 3px 24px 0 rgba(0, 0, 0, 0.08);
-  z-index: 100;
+  z-index: 1;
   position: relative;
 }
 
@@ -319,4 +319,19 @@
 /* Dark mode scrollbar */
 .dark .search-results-container::-webkit-scrollbar-thumb {
   background: #666;
+}
+
+.submit-search {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer; /* 讓滑鼠游標變成手指 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.submit-search:hover {
+  transform: scale(1.05); /* 滑鼠移上時稍微放大，提升視覺反饋 */
 }

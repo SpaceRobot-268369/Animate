@@ -72,6 +72,9 @@
   color: black;
   margin-bottom: 0.2em;
   margin-top: 0;
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .dark .media-title{
@@ -81,6 +84,10 @@
   color: wheat;
   margin-bottom: 0.2em;
   margin-top: 0;
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+
 
 
 
@@ -94,6 +101,9 @@
   color: darkolivegreen;
   font-style: italic;
   margin: 0 0 1em 0;
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .dark .media-subtitle{
@@ -103,6 +113,9 @@
   color: whitesmoke;
   font-style: italic;
   margin: 0 0 1em 0;
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 
 
 
@@ -114,6 +127,9 @@
   color: black;
   margin-bottom: 1.1em;
   max-width: 850px;
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 .dark .media-description{
 
@@ -122,6 +138,9 @@
   color: white;
   margin-bottom: 1.1em;
   max-width: 850px;
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 
 
 
