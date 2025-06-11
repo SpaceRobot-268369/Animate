@@ -63,4 +63,14 @@ onMounted(async () => {
   width: 100%;
   border-radius: 8px;
 }
+.anime-card{
+
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+
+
+
+
+}
 </style>
