@@ -66,7 +66,7 @@
       <div class="trending-section">
         <div class="section-header">
           <h2>Trending Now</h2>
-          <a class="view-all" href="#">View All</a>
+          <!-- <a class="view-all" href="#">View All</a>-->
         </div>
         <div class="anime-list">
           <div v-for="anime in trending_anime" :key="anime.id" class="anime-card">
@@ -83,7 +83,7 @@
       <div class="popular-section">
         <div class="section-header">
           <h2>Popular This Season</h2>
-          <a class="view-all" href="#">View All</a>
+          <!--<a class="view-all" href="#">View All</a>-->
         </div>
         <div class="anime-list">
           <div v-for="anime in season_popular" :key="anime.id" class="anime-card">
@@ -100,7 +100,7 @@
       <div class="upcoming-section">
         <div class="section-header">
           <h2>Upcoming Next Season</h2>
-          <a class="view-all" href="#">View All</a>
+          <!-- <a class="view-all" href="#">View All</a>-->
         </div>
         <div class="anime-list">
           <div v-for="anime in upcoming_anime" :key="anime.id" class="anime-card">
@@ -117,7 +117,7 @@
       <div class="alltime-popular-section">
         <div class="section-header">
           <h2>All-Time Popular</h2>
-          <a class="view-all" href="#">View All</a>
+          <!-- <a class="view-all" href="#">View All</a>-->
         </div>
         <div class="anime-list">
           <div v-for="anime in all_time_popular_anime" :key="anime.id" class="anime-card">
@@ -130,11 +130,11 @@
       </div>
 
 
-      <!-- top 100 -->
+      <!-- top 10 -->
       <div class="top-100-anime-list">
         <div class="section-header">
-          <h2>Top 100</h2>
-          <a class="view-all" href="#">View All</a>
+          <h2>Top 10</h2>
+           <!-- <a class="view-all" href="#">View All</a>-->
         </div>
         <div v-for="(anime, index) in top_100_anime" :key="anime.id" class="top-100-anime-item">
           <a :href="`/anime/id/${anime.id}`" :id="anime.id" class="top-100-anime-link">

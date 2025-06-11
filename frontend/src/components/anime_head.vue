@@ -14,7 +14,7 @@
             <!-- <p class="media-description">{{ show.description }}</p> -->
             <!-- <p class="media-source">{{ show.source }}</p> -->
             <div class="media-header-actions">
-            <button class="btn blue">Add to List <span class="arrow">&#9660;</span></button>
+            <!-- <button class="btn blue">Add to List <span class="arrow">&#9660;</span></button>-->
             <button class="btn heart" @click="addToFavorites">
               <span class="icon-heart">&#10084;</span>
             </button>

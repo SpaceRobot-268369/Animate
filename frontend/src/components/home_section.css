@@ -144,6 +144,9 @@
   height: 48px;                    /* Approx for 2 lines */
   padding: 0 8px;
   line-height: 1.2;
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 /* Dark Mode Anime Card */
@@ -154,6 +157,9 @@
 
 .dark .anime-title {
   color: #eee;
+  font-family: "Shippori Antique", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 /* Top 100 Specific */

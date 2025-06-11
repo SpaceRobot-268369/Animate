@@ -1,13 +1,12 @@
 <template>
   <div class="login-container">
-    <div class="login-left">
       <div class="login-card">
         <img src="/logo.webp" alt="AniMate Logo" class="login-logo" />
         <h2>Log in to AniMate</h2>
         <form @submit.prevent="handleSubmit" class="form-group">
           <template v-if="!mfaRequired">
-            <input v-model="email" type="email" placeholder="test123@gmail.com" />
-            <input v-model="password" type="password" placeholder="test456" />
+            <input v-model="email" type="email" placeholder="Please enter your e-mail address" />
+            <input v-model="password" type="password" placeholder="please enter your password" />
             <div class="btn-group">
               <button id="user-login-button" type="submit" class="login">Log In</button>
               <a href="/signup"><button id="user-signtton" type="button" class="signup">Sign Up</button></a>
@@ -22,9 +21,6 @@
           </template>
         </form>
         <div class ="alt_loging" >
-         
-        
-
          <p class="orstring">＿＿＿＿＿＿＿＿＿＿＿ Or ＿＿＿＿＿＿＿＿＿＿＿＿</p>
          <button class="alt_login" @click="redirect_to_google_auth" >
                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
@@ -39,10 +35,8 @@
 
       </div>
     </div>
-    <div class="login-right">
-      <NekoCard />
-    </div>
-  </div>
+
+
 </template>
 
 

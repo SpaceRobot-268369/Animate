@@ -143,7 +143,7 @@ async function submitComment() {
   }
 }
 
-// 暂停评论
+
 async function suspendComment(id) {
   const target = comments.value.find(c => c.id === id);
   if (target) {
@@ -204,7 +204,7 @@ onMounted(() => {
 }
 .dark .comment-section{
   padding: 1rem;
-  background-color:#1a1a1a;
+  background-color:#2a2a2a;
   border-radius: 8px;
   max-width: 800px;
   margin: 0 auto;
