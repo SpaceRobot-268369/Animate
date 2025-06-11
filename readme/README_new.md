@@ -44,8 +44,8 @@
         <li>Mainly because of we don't notice that in the early stage of devolopment, we should be able to implement/fix this feature</li>
     </ul>
     <li>Incomplete real-time API updates</li>
-    Some features like the “Trending Now” section are still based on static or cached API responses. These are not updated dynamically unless the page is manually refreshed.
-    <br />
+    Some features like the “Trending Now” section are still based on static or cached API responses. These are not updated dynamically unless the page is manually refreshed.<br>
+    
     Cause of issue/limitation:
     <ul>
        <li>Polling or re-fetch mechanism is not implemented </li>
