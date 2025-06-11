@@ -9,6 +9,52 @@
 
 
     </header>
+    <section class="challenge-banner" v-if="!isGuest">
+      <div class="challenge-info">
+        <h3>Favorites Challenge</h3>
+        <p>Collect 10 anime to earn the Collector badge</p>
+      </div>
+      <div class="challenge-progress">
+        <div class="progress-bar">
+          <div
+            class="fill"
+            :style="{
+              width: progressPercentage + '%',
+              background: progressColor,
+              backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0px, rgba(255,255,255,0.15) 10px, transparent 10px, transparent 20px)'
+            }"
+          ></div>
+        </div>
+        <div class="progress-number" :style="{ color: progressColor }">
+          {{ progressPercentage }}% &nbsp; {{ favoriteCount }} / 10
+        </div>
+      </div>
+      <button v-if="favoriteCount >= 10" @click="claimBadge">🎉 Claim Badge</button>
+    </section>
+    <section class="challenge-banner comments-challenge" v-if="!isGuest">
+      <div class="challenge-info">
+        <h3>Comments Challenge</h3>
+        <p>Write 10 comments to earn the Commentator badge</p>
+      </div>
+      <div class="challenge-progress">
+        <div class="progress-bar">
+          <div
+            class="fill"
+            :style="{
+              width: commentProgressPercentage + '%',
+              background: commentProgressColor,
+              backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0px, rgba(255,255,255,0.15) 10px, transparent 10px, transparent 20px)'
+            }"
+          ></div>
+        </div>
+        <div class="progress-number" :style="{ color: commentProgressColor }">
+          {{ commentProgressPercentage }}% &nbsp; {{ commentCount }} / 10
+        </div>
+      </div>
+      <button v-if="commentCount >= 10" @click="alert('Awesome! You’ve reached 10 comments!')">
+        🎉 Claim Commentator Badge
+      </button>
+    </section>
     <leaderboard />
     <searching_bar v-model:sharedData="sharedData" />
     <!-- <searching_results :sharedData="sharedData" /> -->
@@ -121,9 +167,27 @@
 
 
 <script setup>
-import { ref, onMounted, reactive } from 'vue';
+import { ref, onMounted, reactive, computed } from 'vue';
 import searching_bar from './searching_bar.vue';
 import leaderboard from './leaderboard.vue';
+
+const favoriteCount = ref(0);
+const progressPercentage = computed(() => Math.round((favoriteCount.value / 10) * 100));
+const progressColor = computed(() => {
+  // Map percentage to hue (0–100 → 0°–120° on HSL)
+  const hue = Math.min(progressPercentage.value * 1.2, 120);
+  return `hsl(${hue}, 70%, 50%)`;
+});
+// Comments challenge state
+const commentCount = ref(0);
+const commentProgressPercentage = computed(() => Math.round((commentCount.value / 10) * 100));
+const commentProgressColor = computed(() => {
+  const hue = Math.min(commentProgressPercentage.value * 1.2, 120);
+  return `hsl(${hue}, 70%, 50%)`;
+});
+function claimBadge() {
+  alert('Congratulations! You’ve earned the Collector badge!');
+}
 
 
 // import searching_results from './searching_results.vue';
@@ -290,6 +354,23 @@ onMounted(() => {
     .catch(err => {
       console.error('❌ Failed to fetch login status:', err);
     });
+
+  // Fetch favorites count for challenge
+  fetch('http://localhost:3000/api/my', { credentials: 'include' })
+    .then(res => res.json())
+    .then(data => {
+      favoriteCount.value = (data.favorites || []).length;
+    })
+    .catch(err => console.error('Failed to fetch favorites count', err));
+
+  // Fetch current user's comments count for challenge
+  fetch('http://localhost:3000/api/my/export', { credentials: 'include' })
+    .then(res => res.json())
+    .then(data => {
+      // The /api/my endpoint returns { favorites: [...], comments: [...] }
+      commentCount.value = Array.isArray(data.comments) ? data.comments.length : 0;
+    })
+    .catch(err => console.error('Failed to fetch my comments count', err));
 });
 
 async function get_session(){
@@ -314,6 +395,4 @@ async function get_session(){
 
 </script>
 
-<style scoped>
-@import './home_section.css';
-</style>
+<style src="./home_section.css"></style>
