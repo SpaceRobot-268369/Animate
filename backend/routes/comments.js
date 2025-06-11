@@ -32,18 +32,45 @@ router.post('/', async (req, res) => {
   }
 
   try {
+    // 1. Insert the comment
     const [result] = await req.db.query(
       'INSERT INTO comments (anime_id, user_id, content, reply_id) VALUES (?, ?, ?, ?)',
       [anime_id, userId, content, parentId]
     );
     const insertId = result.insertId;
+
+    // 2. Fetch the comment to return
     const [rows] = await req.db.query(
-      'SELECT c.id, c.content, c.reply_id, c.created_at AS createdAt, u.username, c.is_suspended AS isSuspended FROM comments c JOIN users u ON c.user_id = u.user_id WHERE c.id = ?',
+      `SELECT c.id, c.content, c.reply_id, c.created_at AS createdAt, 
+              u.username, c.is_suspended AS isSuspended
+         FROM comments c 
+         JOIN users u ON c.user_id = u.user_id 
+        WHERE c.id = ?`,
       [insertId]
     );
+
+    // ✅ 3. Record user operation
+    await req.db.query(
+      'INSERT INTO user_operation_records (user_id, operation_type, status) VALUES (?, ?, ?)',
+      [userId, 3, 1] // 3 = COMMENT_ADD, status = 1 (success)
+    );
+
     res.status(201).json(rows[0]);
   } catch (err) {
     console.error('Add comment error:', err);
+
+    // ❌ Also record a failed operation
+    if (userId) {
+      try {
+        await req.db.query(
+          'INSERT INTO user_operation_records (user_id, operation_type, status) VALUES (?, ?, ?)',
+          [userId, 3, 0] // 3 = COMMENT_ADD, status = 0 (failure)
+        );
+      } catch (logErr) {
+        console.error('Failed to log operation:', logErr);
+      }
+    }
+
     res.status(500).json({ message: 'Server error' });
   }
 });

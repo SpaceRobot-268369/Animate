@@ -139,11 +139,7 @@ router.get('/status', (req, res) => {
 
 
 // note from Lucas, one merging conflict appears at this route, post - /auth/login
-
 router.post('/auth/login', async (req, res) => {
-  // console.log(req.body)
-
-  // empty request check
   try {
     const { email, password } = req.body;
 
@@ -152,34 +148,40 @@ router.post('/auth/login', async (req, res) => {
     }
 
     const [results] = await req.db.query(
-      'SELECT user_id, is_active, suspension_reason, role_id, username, password_hashed, avatar, mfa_enabled, mfa_secret FROM users WHERE email = ?', [email]);
+      'SELECT user_id, is_active, suspension_reason, role_id, username, password_hashed, avatar, mfa_enabled, mfa_secret FROM users WHERE email = ?', 
+      [email]
+    );
 
     if (results.length === 1) {
       const user = results[0];
 
       // suspend status check
-      if (user.is_active === 0){
-        var suspension_reason = user.suspension_reason
-        if (!suspension_reason) {
-          suspension_reason = "suspended by admin"
-        }
-        res.status(403).json({error: `your account has been suspend, due to ${suspension_reason}`})
-        return
+      if (user.is_active === 0) {
+        const reason = user.suspension_reason || "suspended by admin";
+        
+        // Log failed login due to suspension
+        await req.db.query(
+          'INSERT INTO user_operation_records (user_id, operation_type, status) VALUES (?, ?, ?)',
+          [user.user_id, 1, 0]
+        );
+
+        return res.status(403).json({ error: `your account has been suspend, due to ${reason}` });
       }
 
-      // admin status check, set admin/user status later on in session
-      var role_id = user.role_id;
-      var admin_status = false
-      if (role_id === 3 || role_id === 2 || role_id === 7) {
-        admin_status = true; // if role_id is 2/3/7, set admin to true
-      }
-
-      // user email and password check
       const isMatch = await bcrypt.compare(password, user.password_hashed);
       if (!isMatch) {
+        // Log failed login attempt
+        await req.db.query(
+          'INSERT INTO user_operation_records (user_id, operation_type, status) VALUES (?, ?, ?)',
+          [user.user_id, 1, 0]
+        );
         return res.status(401).json({ error: 'Invalid email or password.' });
       }
-      // If MFA is enabled, initiate MFA step
+
+      const role_id = user.role_id;
+      const admin_status = [2, 3, 7].includes(role_id);
+
+      // If MFA is enabled, store temp session and return early
       if (user.mfa_enabled) {
         req.session.mfaTemp = {
           user_id: user.user_id,
@@ -188,26 +190,41 @@ router.post('/auth/login', async (req, res) => {
           admin: admin_status,
           role_id: user.role_id
         };
+
+        // Log success login step 1 (before MFA validation)
+        await req.db.query(
+          'INSERT INTO user_operation_records (user_id, operation_type, status) VALUES (?, ?, ?)',
+          [user.user_id, 1, 1]
+        );
+
         return res.json({ mfaRequired: true });
       }
+
       req.session.user = {
         user_id: user.user_id,
         username: user.username,
         avatar: user.avatar,
         admin: admin_status,
-        role_id: user.role_id,
+        role_id: user.role_id
       };
-      res.json({ success: true, user: req.session.user });
 
+      // ✅ Log successful login
+      await req.db.query(
+        'INSERT INTO user_operation_records (user_id, operation_type, status) VALUES (?, ?, ?)',
+        [user.user_id, 1, 1]
+      );
+
+      return res.json({ success: true, user: req.session.user });
     } else {
-      res.status(401).json({ error: 'Invalid email or password.' });
+      // Cannot determine user_id if email is not found — skip logging
+      return res.status(401).json({ error: 'Invalid email or password.' });
     }
   } catch (err) {
     console.error('Login DB check error:', err);
-    res.status(500).json({ error: 'Internal server error.' });
+    return res.status(500).json({ error: 'Internal server error.' });
+  } finally {
+    console.log('================= end ===================');
   }
-
-  console.log("================= end ===================")
 });
 
 
