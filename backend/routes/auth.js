@@ -9,7 +9,7 @@ router.get('/google', passport.authenticate('google', { scope: ['profile', 'emai
 router.get('/google/callback',
   passport.authenticate('google', { failureRedirect: '/login-failed' }),
   async (req, res) => {
-    // 查找或创建用户
+    
     let userId;
     const [rows] = await db.query(
       'SELECT user_id, mfa_enabled FROM users WHERE email = ?',
