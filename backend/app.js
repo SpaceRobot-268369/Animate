@@ -15,6 +15,7 @@ const {db, dbConfig} = require('./routes/db');
 var adminRouter = require('./routes/admin');
 var chattingRouter = require('./routes/chatting');
 var mfaRouter = require('./routes/mfa');
+const leaderboardRouter = require('./routes/leaderboard');
 
 var app = express();
 
@@ -111,6 +112,7 @@ app.use('/api', apiRouter);
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 app.use('/admin', adminRouter);
 app.use('/chatting', chattingRouter);
+app.use('/leaderboard', leaderboardRouter);
 
 
 

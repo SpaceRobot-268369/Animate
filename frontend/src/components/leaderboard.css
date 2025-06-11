@@ -1,0 +1,91 @@
+.leaderboard-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: "Shippori Antique", sans-serif;
+}
+
+.leaderboard-title {
+  font-size: 1.75rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+  color: #222;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Dark mode */
+.dark .leaderboard-title,
+.dark .section-title {
+  color: #eee;
+}
+
+.leaderboard-section {
+  margin-bottom: 2.5rem;
+}
+
+.leaderboard-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin-bottom: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.leaderboard-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #ddd;
+}
+
+.username {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+}
+
+.score {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Dark mode styling */
+.dark .leaderboard-item {
+  background-color: #2a2a2a;
+  border-color: #444;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.dark .username {
+  color: #eee;
+}
+
+.dark .score {
+  color: #bbb;
+}
