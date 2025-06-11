@@ -20,6 +20,10 @@ import admin_panel from './components/admin_panel.vue'
 import forbidden_access from './components/forbidden_access.vue'
 import chatting_room from './components/chatting_room.vue'
 import anime_page from './components/anime_page.vue'
+import about from './components/about.vue'
+import contact from './components/contact.vue'
+import privacy from './components/privacy.vue'
+import term from './components/term.vue'
 
 //import { useDark } from "@vueuse/core";
 ///const isDark = useDark(); not allow
@@ -60,7 +64,11 @@ const routes = {
   '/admin': admin_panel,
   '/forbidden': forbidden_access,
   '/chatting_room': chatting_room,
-  '/anime': anime_page
+  '/anime': anime_page,
+  '/about':about,
+  '/contact':contact,
+  '/privacy':privacy,
+  '/term':term
 }
 const dynamicRoutes = [
   { pattern: /^\/anime\/id\/\d+$/, component: anime_page },
