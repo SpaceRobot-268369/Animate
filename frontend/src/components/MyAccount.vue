@@ -74,9 +74,12 @@
     </form>
   </div>
   <Footer />
+
 </template>
 <script setup>
 import Footer from './footer.vue'
+const baseURL = import.meta.env.VITE_API_BASE_URL;
+
 </script>
 
 <script>
@@ -106,7 +109,7 @@ export default {
   },
   mounted() {
     // 初始化加载用户信息
-    fetch('http://localhost:3000/api/profile', { credentials: 'include' })
+    fetch(`${baseURL}/api/profile`, { credentials: 'include' })
   .then(res => res.json())
   .then(data => {
     this.form.username = data.username;
@@ -114,7 +117,7 @@ export default {
     if (data.avatar) {
       this.avatarUrl = data.avatar.startsWith('http')
         ? data.avatar
-        : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+        : `${baseURL}/uploads/avatars/${data.avatar}`;
     } else {
      this.avatarUrl = '/guest.png';
    }
@@ -147,7 +150,7 @@ export default {
 
       this.loading[field] = true;
       try {
-        const res = await fetch('http://localhost:3000/api/profile', {
+        const res = await fetch(`${baseURL}/api/profile`, {
           method: 'POST',
           body: formData,
           credentials: 'include'
@@ -169,13 +172,13 @@ export default {
       window.location.href = '/home';
     },
     async loadMfaStatus() {
-      const res = await fetch('http://localhost:3000/api/mfa/status', { credentials: 'include' });
+      const res = await fetch(`${baseURL}/api/mfa/status`, { credentials: 'include' });
       const { enabled } = await res.json();
       this.mfaEnabled = enabled;
     },
     async startMfaSetup() {
   this.pendingAction = 'setup';
-  const res = await fetch('http://localhost:3000/api/mfa/setup', {
+  const res = await fetch(`${baseURL}/api/mfa/setup`, {
     method: 'POST',
     credentials: 'include'
   });
@@ -188,8 +191,8 @@ export default {
     },
     async confirmMfaAction() {
       const url = this.pendingAction === 'setup'
-        ? 'http://localhost:3000/api/mfa/enable'
-        : 'http://localhost:3000/api/mfa/disable';
+        ? `${baseURL}/api/mfa/enable`
+        : `${baseURL}/api/mfa/disable`;
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

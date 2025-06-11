@@ -170,6 +170,7 @@
 import { ref, onMounted, reactive, computed } from 'vue';
 import searching_bar from './searching_bar.vue';
 import leaderboard from './leaderboard.vue';
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 const favoriteCount = ref(0);
 const progressPercentage = computed(() => Math.round((favoriteCount.value / 10) * 100));
@@ -226,7 +227,7 @@ function extractNameFromEmail(email) {
 
 async function fetchTrendingAnime() {
   try {
-    fetch('http://localhost:3000/api/trending', {
+    fetch(`${baseURL}/api/trending`, {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -244,7 +245,7 @@ async function fetchTrendingAnime() {
 
 async function fetchPopularThisSeason() {
   try {
-    fetch('http://localhost:3000/api/season_popular', {
+    fetch(`${baseURL}/api/season_popular`, {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -262,7 +263,7 @@ async function fetchPopularThisSeason() {
 
 async function fetchUpcomingSeason() {
   try {
-    fetch('http://localhost:3000/api/upcoming-season', {
+    fetch(`${baseURL}/api/upcoming-season`, {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -280,7 +281,7 @@ async function fetchUpcomingSeason() {
 
 async function fetchAllTimePopular() {
   try {
-    fetch('http://localhost:3000/api/popular-alltime', {
+    fetch(`${baseURL}/api/popular-alltime`, {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -298,7 +299,7 @@ async function fetchAllTimePopular() {
 
 async function fetchTop100() {
   try {
-    fetch('http://localhost:3000/api/top-100', {
+    fetch(`${baseURL}/api/top-100`, {
       method: 'GET',
       credentials: 'include' // important to send session cookie
     })
@@ -329,7 +330,7 @@ onMounted(() => {
   fetchAllTimePopular()
   fetchTop100()
 
-  fetch('http://localhost:3000/api/auth/status', {
+  fetch(`${baseURL}/api/auth/status`, {
     method: 'GET',
     credentials: 'include' // important to send session cookie
   })
@@ -356,7 +357,7 @@ onMounted(() => {
     });
 
   // Fetch favorites count for challenge
-  fetch('http://localhost:3000/api/my', { credentials: 'include' })
+  fetch(`${baseURL}/api/my`, { credentials: 'include' })
     .then(res => res.json())
     .then(data => {
       favoriteCount.value = (data.favorites || []).length;
@@ -364,7 +365,7 @@ onMounted(() => {
     .catch(err => console.error('Failed to fetch favorites count', err));
 
   // Fetch current user's comments count for challenge
-  fetch('http://localhost:3000/api/my/export', { credentials: 'include' })
+  fetch(`${baseURL}/api/my/export`, { credentials: 'include' })
     .then(res => res.json())
     .then(data => {
       // The /api/my endpoint returns { favorites: [...], comments: [...] }
@@ -374,7 +375,7 @@ onMounted(() => {
 });
 
 async function get_session(){
-  fetch('http://localhost:3000/api/session', {
+  fetch(`${baseURL}/api/session`, {
     method: 'GET',
     credentials: 'include'
   })

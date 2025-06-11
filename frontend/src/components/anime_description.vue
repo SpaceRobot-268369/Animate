@@ -134,23 +134,21 @@
     </div>
 </template>
 
-
-
-
 <script setup>
-// import { meta } from 'eslint-plugin-vue';
-import comment_section from './comment_section.vue'
+import comment_section from './comment_section.vue';
+import { ref, onMounted, inject, reactive, computed } from 'vue';
 
+const baseURL = import.meta.env.VITE_API_BASE_URL;
+const currentPath = inject('currentPath'); // this returns object
 
-import {ref, onMounted, inject, reactive, computed} from 'vue'
-const currentPath = inject('currentPath')  // this returns object
-const response_data = ref({})
+const response_data = ref({});
 const characters = ref([]);
-const showRelations = ref(true);  // new
-const showStaff = ref(true); 
-const showAll = ref(false)
-const showCharacters = ref(true)
+const showRelations = ref(true);
+const showStaff = ref(true);
+const showAll = ref(false);
+const showCharacters = ref(true);
 const showStreaming = ref(true);
+
 const displayedCharacters = computed(() => {
   return showAll.value || !hasExtraCharacters.value
     ? allCharacters.value
@@ -158,14 +156,8 @@ const displayedCharacters = computed(() => {
 });
 
 const allCharacters = computed(() => metadata.value.characters.value);
-
-
 const hasExtraCharacters = computed(() => allCharacters.value.length > 3);
 
-
-
-
-// modify metadata here, the page will be automatically re-rendered.
 const metadata = ref({
   airing: { label: 'Airing', value: '?', class: 'blue' },
   format: { label: 'Format', value: '?' },
@@ -186,28 +178,25 @@ const metadata = ref({
   relations: { label: 'Relations', value: [] },
   characters: { label: 'Characters', value: [] },
   staffs: { label: 'Staffs', value: [] }
-})
+});
 
 function get_id_from_currentPath(currentPath) {
   const match = currentPath.match(/^\/anime\/id\/(\d+)$/);
-  if (match) {
-    return match[1]; // This will be '1234' as a string
-  }
-  return null; // Not matched
+  return match ? match[1] : null;
 }
 
 async function get_anime_data(anime_id) {
-    try {
-        const res = await fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
-            method: 'GET',
-            credentials: 'include'
-        });
-        const data = await res.json();
-        response_data.value = data
-    } catch (error) {
-        console.error('Failed to fetch anime data:', error);
-    }
-};
+  try {
+    const res = await fetch(`${baseURL}/api/anime/id/${anime_id}`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+    const data = await res.json();
+    response_data.value = data;
+  } catch (error) {
+    console.error('Failed to fetch anime data:', error);
+  }
+}
 
 function fillMetadataFromResponse(response_data) {
   const media = response_data.value.data.Media;
@@ -287,14 +276,14 @@ function fillMetadataFromResponse(response_data) {
   };
 }
 
-// helper function: format seconds to 'Xd Xh'
+// Helper function: format seconds to 'Xd Xh'
 function formatTime(seconds) {
   const days = Math.floor(seconds / (60 * 60 * 24));
   const hours = Math.floor((seconds % (60 * 60 * 24)) / (60 * 60));
   return `${days}d ${hours}h`;
 }
 
-// helper function: format date
+// Helper function: format { year, month, day } to string
 function formatDate(date) {
   const monthNames = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -303,27 +292,17 @@ function formatDate(date) {
   return `${monthNames[date.month - 1]} ${date.day}, ${date.year}`;
 }
 
-// helper function: capitalize first letter
+// Capitalize first letter
 function capitalize(str) {
   if (!str) return '';
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 }
 
-
-
-
 onMounted(async () => {
-    const anime_id = get_id_from_currentPath(currentPath.value);
-    await get_anime_data(anime_id);
-    fillMetadataFromResponse(response_data);
-    // get_relations_info();
-    // console.log(relations.value)
-})
-
-
-
-
-
+  const anime_id = get_id_from_currentPath(currentPath.value);
+  await get_anime_data(anime_id);
+  fillMetadataFromResponse(response_data);
+});
 </script>
 
 

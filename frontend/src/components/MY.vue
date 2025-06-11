@@ -41,6 +41,7 @@ import Footer from './footer.vue'
 
 <script>
 import axios from 'axios';
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 export default {
   name: 'MY',
@@ -72,7 +73,7 @@ export default {
         if (data.avatar) {
           avatarUrl = data.avatar.startsWith('http')
           ? data.avatar
-          : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+          : `${baseURL}/uploads/avatars/${data.avatar}`;
           }
           data.avatar = avatarUrl;
         // Map favorites to display format

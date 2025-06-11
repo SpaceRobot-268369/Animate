@@ -35,19 +35,42 @@
 </template>
 
 
-
 <script setup>
-import {ref, inject, onMounted, computed} from 'vue'
+import { ref, inject, onMounted, computed } from 'vue';
 
-// fill data into the 'show' object to render the page
+const baseURL = import.meta.env.VITE_API_BASE_URL;
+const currentPath = inject('currentPath');
+
 const show = ref({
   cover_img: '',
-  title: 'Title', 
+  title: 'Title',
   subtitle: 'Subtitle',
   description: 'Description',
-  // source: ''
-})
+});
 
+function get_id_from_currentPath(currentPath) {
+  const match = currentPath.match(/^\/anime\/id\/(\d+)$/);
+  if (match) {
+    return match[1]; // e.g., '1234'
+  }
+  return null;
+}
+
+async function get_anime_data(anime_id) {
+  try {
+    const res = await fetch(`${baseURL}/api/anime/id/${anime_id}`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+    const data = await res.json();
+    show.value.title = data.data.Media.title.english;
+    show.value.cover_img = data.data.Media.coverImage.large;
+    show.value.subtitle = data.data.Media.title.native;
+    show.value.description = data.data.Media.description;
+  } catch (error) {
+    console.error('Failed to fetch anime data:', error);
+  }
+}
 
 async function addToFavorites() {
   const anime_id = get_id_from_currentPath(currentPath.value);
@@ -61,7 +84,7 @@ async function addToFavorites() {
   };
 
   try {
-    const res = await fetch('http://localhost:3000/api/my/favorites', {
+    const res = await fetch(`${baseURL}/api/my/favorites`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -80,47 +103,14 @@ async function addToFavorites() {
   }
 }
 
-const currentPath = inject('currentPath')
-
-function get_id_from_currentPath(currentPath) {
-  const match = currentPath.match(/^\/anime\/id\/(\d+)$/);
-  if (match) {
-    return match[1]; // This will be '1234' as a string
-  }
-  return null; // Not matched
-}
-
-async function get_anime_data(anime_id) {
-    try {
-      const res = await fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
-          method: 'GET',
-          credentials: 'include'
-        });
-      const data = await res.json();
-      show.value.title = data.data.Media.title.english;
-      show.value.cover_img = data.data.Media.coverImage.large
-      show.value.title = data.data.Media.title.english
-      show.value.subtitle = data.data.Media.title.native
-      show.value.description = data.data.Media.description
-  } catch (error) {
-    console.error('Failed to fetch trending anime:', error);
-  }
-};
-
-
-// fetch media info by route, which are waited to be done
-onMounted(async() => {
-  console.log(currentPath.value)
-  const anime_id = get_id_from_currentPath(currentPath.value)
+onMounted(async () => {
+  const anime_id = get_id_from_currentPath(currentPath.value);
   if (anime_id) {
-    get_anime_data(anime_id)
+    await get_anime_data(anime_id);
   } else {
-    console.error("the id is not valid")
+    console.error("The anime ID is not valid.");
   }
-})
-
-
-
+});
 </script>
 
 

@@ -94,6 +94,7 @@ const showExplore = ref(false)
 const exploreMenu = ref(null)
 const exploreToggle = ref(null)
 const isAdmin = ref(false)
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 
 
@@ -133,7 +134,7 @@ function handleSearch() {
 
 const handleLogout = async () => {
   try {
-    const res = await fetch('http://localhost:3000/api/auth/logout', {
+    const res = await fetch(`${baseURL}/api/auth/logout`, {
       method: 'GET',
       credentials: 'include', // important to include session cookie
     });
@@ -155,7 +156,7 @@ const username = ref('guest') // for testing
 
 onMounted(async () => {
   try {
-    const res = await fetch('http://localhost:3000/api/my', {
+    const res = await fetch(`${baseURL}/api/my`, {
       method: 'GET',
       credentials: 'include'
     });
@@ -172,9 +173,9 @@ onMounted(async () => {
     if (data.avatar) {
       avatarSrc.value = data.avatar.startsWith('http')
         ? data.avatar
-        : `http://localhost:3000/uploads/avatars/${data.avatar}`;
+        : `${baseURL}/uploads/avatars/${data.avatar}`;
     } else {
-      avatarSrc.value = 'http://localhost:3000/uploads/guest.png'; // 默认头像
+      avatarSrc.value = `${baseURL}/uploads/guest.png`; // 默认头像
     }
   } catch (err) {
     console.error('Error fetching profile:', err);
@@ -183,7 +184,7 @@ onMounted(async () => {
   }
 
   try {
-    const res = await fetch('http://localhost:3000/admin/auth', {
+    const res = await fetch(`${baseURL}/admin/auth`, {
       method: 'GET',
       credentials: 'include'
     });

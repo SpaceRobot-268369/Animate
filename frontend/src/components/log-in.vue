@@ -49,6 +49,7 @@ const password = ref('')
 
 const mfaRequired = ref(false);
 const mfaToken = ref('');
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 onMounted(() => {
   document.title = 'AniMate - Login'
@@ -59,7 +60,7 @@ onMounted(() => {
 async function handleSubmit() {
   try {
     console.log('Trying login with:', email.value, password.value);
-    const loginRes = await fetch('http://localhost:3000/api/auth/login', {
+    const loginRes = await fetch(`${baseURL}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -74,7 +75,7 @@ async function handleSubmit() {
       return; // wait for MFA token
     }
     // No MFA required or login success
-    const statusRes = await fetch('http://localhost:3000/api/auth/status', {
+    const statusRes = await fetch(`${baseURL}/api/auth/status`, {
       method: 'GET',
       credentials: 'include'
     });
@@ -92,7 +93,7 @@ async function handleSubmit() {
 
 async function verifyMfa() {
   try {
-    const res = await fetch('http://localhost:3000/api/mfa/verify', {
+    const res = await fetch(`${baseURL}/api/mfa/verify`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -116,7 +117,7 @@ async function verifyMfa() {
 
 
 async function redirect_to_google_auth() {
-  window.location.href='http://localhost:3000/auth/google'
+  window.location.href=`${baseURL}/auth/google`
 }
 
 

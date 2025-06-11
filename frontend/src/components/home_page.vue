@@ -21,6 +21,7 @@ import Footer from './footer.vue'
 
 import { onMounted } from 'vue'
 
+
 onMounted(async () => {
     document.title = 'AniMate - Home'
 })

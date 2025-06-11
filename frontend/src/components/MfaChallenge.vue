@@ -10,10 +10,11 @@
 <script setup>
 import { ref } from 'vue'
 const token = ref('')
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 async function submitCode() {
   try {
-    const res = await fetch('http://localhost:3000/api/mfa/verify', {
+    const res = await fetch(`${baseURL}/api/mfa/verify`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
