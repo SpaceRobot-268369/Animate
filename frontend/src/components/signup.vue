@@ -45,6 +45,7 @@
 
 <script setup>
 import { onMounted } from 'vue';
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 onMounted(() => {
   document.title = 'AniMate - signup'
@@ -139,7 +140,7 @@ export default {
 
 
       try {
-        const response = await fetch('http://localhost:3000/api/auth/signup', {
+        const response = await fetch(`${baseURL}/api/auth/signup`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -151,7 +152,7 @@ export default {
         if (response.ok) {
           alert('✅ Registered successfully!');
 
-          await fetch('http://localhost:3000/api/auth/login', {
+          await fetch(`${baseURL}/api/auth/login`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
@@ -163,7 +164,7 @@ export default {
             })
           });
 
-            fetch('http://localhost:3000/api/auth/status', {
+            fetch(`${baseURL}/api/auth/status`, {
                 method: 'GET',
                 credentials: 'include' // important to send session cookie
             })

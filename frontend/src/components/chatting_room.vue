@@ -51,11 +51,12 @@ import { ref, onMounted, nextTick } from 'vue'
 import { io } from 'socket.io-client'
 import HomeNav from "./HomeNav.vue"
 import Footer from "./footer.vue"
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 // Generate a random username for demonstration
 var username = ref('')
 
-const socket = io('http://localhost:3000') // Change to your backend port if needed
+const socket = io(`${baseURL}`) // Change to your backend port if needed
 
 const messages = ref([])
 const message = ref('')
@@ -118,7 +119,7 @@ function sendMsg() {
 
 async function get_user_name(){
     try {
-        const res = await fetch('http://localhost:3000/chatting/get_username', {
+        const res = await fetch(`${baseURL}/chatting/get_username`, {
             method: 'GET',
             credentials: 'include'
         });

@@ -145,6 +145,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import axios from 'axios'
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 // Props and emits
 const props = defineProps(['sharedData'])
@@ -195,7 +196,7 @@ async function searchAnime() {
   results.value = []
 
   try {
-    const response = await axios.post('http://localhost:3000/api/search', {
+    const response = await axios.post(`${baseURL}/api/search`, {
       keyword: props.sharedData.search,
       genres: props.sharedData.selectedGenres,
       year: props.sharedData.selectedYear,

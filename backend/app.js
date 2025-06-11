@@ -7,7 +7,7 @@ var session = require('express-session');
 
 const passport = require('passport'); // ✅ real passport middleware
 require('./routes/passport-config');  // ✅ your custom passport config
-
+require('dotenv').config();
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -35,7 +35,7 @@ app.set('views', path.join(__dirname, './views'));
 
 
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: process.env.CORS_ORIGIN,
   credentials: true
 }));
 app.use(cookieParser());
@@ -72,7 +72,7 @@ app.use('/', async (req, res, next) => {
 
 // session setup
 app.use(session({
-  secret: 'asdhfniuwena123y',
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   cookie: {

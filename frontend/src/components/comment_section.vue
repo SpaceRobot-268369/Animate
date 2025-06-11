@@ -62,6 +62,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 // 接收父组件传入的 animeId
 const props = defineProps({
@@ -85,7 +86,7 @@ const isAdmin = ref(false);
 // Fetch current user session status to determine admin rights
 async function fetchAuthStatus() {
   try {
-    const res = await fetch('http://localhost:3000/api/auth/status', {
+    const res = await fetch(`${baseURL}/api/auth/status`, {
       credentials: 'include'
     });
     const data = await res.json();
@@ -105,7 +106,7 @@ const replyContent = ref('');
 async function fetchComments() {
   try {
     const res = await fetch(
-      `http://localhost:3000/api/comments/${animeIdValue}`,
+      `${baseURL}/api/comments/${animeIdValue}`,
       { credentials: 'include' }
     );
     comments.value = await res.json();
@@ -124,7 +125,7 @@ async function submitComment() {
   const payload = { anime_id: animeIdValue, content: trimmed };
   console.log('Submitting comment payload:', payload);
   try {
-    const res = await fetch('http://localhost:3000/api/comments', {
+    const res = await fetch(`${baseURL}/api/comments`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -149,7 +150,7 @@ async function suspendComment(id) {
   if (target) {
     target.isSuspended = true;
     try {
-      await fetch(`http://localhost:3000/api/comments/suspend/${id}`, {
+      await fetch(`${baseURL}/api/comments/suspend/${id}`, {
         method: 'POST',
         credentials: 'include'
       });
@@ -172,7 +173,7 @@ async function submitReply(parentId) {
   if (!text) return;
   const payload = { anime_id: animeIdValue, content: text, reply_id: parentId };
   try {
-    const res = await fetch('http://localhost:3000/api/comments', {
+    const res = await fetch(`${baseURL}/api/comments`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',

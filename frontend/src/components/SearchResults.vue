@@ -17,6 +17,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+// const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 const results = ref([])
 const loading = ref(true)

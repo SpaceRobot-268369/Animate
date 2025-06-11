@@ -21,6 +21,7 @@ import anime_head from './anime_head.vue'
 import anime_description from './anime_description.vue'
 import Footer from './footer.vue'
 import HomeNav from './HomeNav.vue'
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 // const currentPath = inject('currentPath')  // this returns object
 const show = ref({
@@ -40,7 +41,7 @@ function get_id_from_currentPath(currentPath) {
 
 async function get_anime_data(anime_id) {
     try {
-        const res = await fetch(`http://localhost:3000/api/anime/id/${anime_id}`, {
+        const res = await fetch(`${baseURL}/api/anime/id/${anime_id}`, {
             method: 'GET',
             credentials: 'include'
         });

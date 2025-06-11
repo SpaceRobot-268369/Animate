@@ -28,6 +28,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 const topCommenters = ref([])
 const topFavoriters = ref([])
@@ -39,7 +40,7 @@ onMounted(async () => {
 
 async function fetchTop(endpoint) {
   try {
-    const res = await fetch(`http://localhost:3000${endpoint}`)
+    const res = await fetch(`${baseURL}${endpoint}`)
     if (!res.ok) throw new Error('Failed to fetch leaderboard')
     return await res.json()
   } catch (err) {
@@ -50,8 +51,8 @@ async function fetchTop(endpoint) {
 
 function getAvatarUrl(fileName) {
   return fileName
-    ? `http://localhost:3000/uploads/avatars/${fileName}`
-    : 'http://localhost:3000/uploads/guest.png'
+    ? `${baseURL}/uploads/avatars/${fileName}`
+    : `${baseURL}/uploads/guest.png`
 }
 </script>
 
