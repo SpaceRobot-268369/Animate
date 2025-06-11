@@ -33,8 +33,8 @@
                 <th class="header">User ID</th>
                 <th class="header">Username</th>
                 <th class="header">Email</th>
-                <th class="header">Anime Preference</th>
-                <th class="header">Password</th>
+                <!-- <th class="header">Anime Preference</th> -->
+                <!-- <th class="header">Password</th> -->
                 <th class="header">Hashed Password</th>
                 <th class="header">Description</th>
                 <th class="header">Role Name</th>
@@ -51,8 +51,8 @@
                 <td class="table_row">{{ user.user_id }}</td>
                 <td class="table_row">{{ user.username }}<button class="reset_edit_button" @click="reset_user_username(user.user_id)">reset</button></td>
                 <td class="table_row">{{ user.email }}</td>
-                <td class="table_row">{{ user.anime_preference }}</td>
-                <td class="table_row">{{ user.password }}<button class="reset_edit_button">edit</button></td>
+                <!-- <td class="table_row">{{ user.anime_preference }}</td> -->
+                <!-- <td class="table_row">{{ user.password }}<button class="reset_edit_button">edit</button></td> -->
                 <td class="table_row">{{ user.password_hashed }}</td>
                 <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button class="reset_edit_button" @click="reset_user_description(user.user_id)">reset</button></div></div></td>
                 <td class="table_row">
@@ -96,8 +96,8 @@
                     <th class="header">User ID</th>
                     <th class="header">Username</th>
                     <th class="header">Email</th>
-                    <th class="header">Anime Preference</th>
-                    <th class="header">Password</th>
+                    <!-- <th class="header">Anime Preference</th> -->
+                    <!-- <th class="header">Password</th> -->
                     <th class="header">Hashed Password</th>
                     <th class="header">Description</th>
                     <th class="header">Role Name</th>
@@ -114,8 +114,8 @@
                     <td class="table_row">{{ user.user_id }}</td>
                     <td class="table_row">{{ user.username }}<button class="reset_edit_button" @click="reset_user_username(user.user_id)">reset</button></td>
                     <td class="table_row">{{ user.email }}</td>
-                    <td class="table_row">{{ user.anime_preference }}</td>
-                    <td class="table_row">{{ user.password }}<button class="reset_edit_button">edit</button></td>
+                    <!-- <td class="table_row">{{ user.anime_preference }}</td> -->
+                    <!-- <td class="table_row">{{ user.password }}<button class="reset_edit_button">edit</button></td> -->
                     <td class="table_row">{{ user.password_hashed }}</td>
                     <td class="table_row"><div class="container"><div class="box">{{ user.description }}</div><div class="box"><button class="reset_edit_button" @click="reset_user_description(user.user_id)">reset</button></div></div></td>
                     <td class="table_row">
