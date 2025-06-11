@@ -85,7 +85,7 @@ router.get('/export', async (req, res) => {
   try {
     // 1. 查用户信息
     const [[user]] = await req.db.query(
-      'SELECT user_id, username, email, avatar, anime_preference, description, role_id, is_active, signup_time FROM users WHERE user_id = ?',
+      'SELECT user_id, username, email, avatar, description, role_id, is_active, signup_time FROM users WHERE user_id = ?',
       [userId]
     );
 
