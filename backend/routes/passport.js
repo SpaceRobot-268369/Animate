@@ -1,6 +1,6 @@
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
-const { db } = require('../routes/db');
+const { db } = require('./db');
 
 const GOOGLE_CLIENT_ID = '1027593523015-kog4157jukecm65h28ddeee3viof6idv.apps.googleusercontent.com';
 const GOOGLE_CLIENT_SECRET = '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';

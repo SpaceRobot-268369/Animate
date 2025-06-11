@@ -67,18 +67,18 @@ onMounted(async () => {
 
     username.value = await get_user_name(); // Assume this is set elsewhere (string like "Alice")
 
-    // 🧡 First: Get your own socket id when connected
+    // First: Get your own socket id when connected
     socket.on('your_id', (id) => {
         self_id.value = id;
         console.log('My socket id is:', id);
     });
 
-    // 💬 Listen for incoming chat messages
+    // Listen for incoming chat messages
     socket.on('chat message', (data) => {
         const { id, message } = data;
         message["id"] = id;
 
-        // 🧡 Mark whether it's sent by me
+        // Mark whether it's sent by me
         let isSelf = (id === self_id.value);
         if (isSelf) {
             message["self"] = true; // Add self flag to message
@@ -91,7 +91,7 @@ onMounted(async () => {
         console.log('Received message:', message, 'from id:', id);
         console.log('All messages:', messages.value);
 
-        // 🧡 Auto-scroll
+        // Auto-scroll
         nextTick(() => {
             if (msgBox.value) msgBox.value.scrollTop = msgBox.value.scrollHeight;
         });

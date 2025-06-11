@@ -1,7 +1,7 @@
 <template>
     <footer class="site-footer">
     <button @click="toggleTheme">
-      {{ isDarkMode?.value ? '🌙' : '☀️' }}
+      {{ isDarkMode? '🌙' : '☀️' }}
     </button>
     <!--<p>in the light mode, this button will display ☀️, otherwise 🌙. the web should be able to auto-detect the system setting</p>-->
     <div class="footer-links">
@@ -28,7 +28,7 @@ import { inject ,onMounted} from 'vue';
 const isDarkMode = inject('isDarkMode'); 
 const toggleTheme = inject('toggleTheme');
 
-
+//testing
 onMounted(() => {
   console.log('isDarkMode.value:', isDarkMode?.value)
 })

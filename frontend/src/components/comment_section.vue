@@ -2,17 +2,17 @@
   <div class="comment-section">
     <h2 class="section-title">Comments</h2>
 
-    <!-- 新评论输入 -->
+    
     <div class="new-comment">
-      <textarea
+      <textarea 
         v-model="newContent"
         placeholder="How about this show!"
         rows="3"
       ></textarea>
-      <button @click="submitComment">POST</button>
+      <button @click="submitComment" class="postbtn">POST</button>
     </div>
 
-    <!-- 评论列表 -->
+    
     <div 
       v-for="comment in comments.filter(c => !c.reply_id)" 
       :key="comment.id" 
@@ -187,7 +187,7 @@ async function submitReply(parentId) {
   }
 }
 
-// 组件挂载后拉取评论和管理员状态
+
 onMounted(() => {
   fetchAuthStatus();
   fetchComments();
@@ -197,19 +197,40 @@ onMounted(() => {
 <style scoped>
 .comment-section {
   padding: 1rem;
-  background-color: #1e1e2f;
+  background-color:#fafaef;
   border-radius: 8px;
   max-width: 800px;
   margin: 0 auto;
 }
+.dark .comment-section{
+  padding: 1rem;
+  background-color:#1a1a1a;
+  border-radius: 8px;
+  max-width: 800px;
+  margin: 0 auto;
 
+
+
+
+}
 .section-title {
   font-size: 1.4rem;
   font-weight: bold;
-  color: #00ffff;
+  color:black;
   margin-bottom: 1rem;
   border-bottom: 1px solid #444;
   padding-bottom: 0.5rem;
+}
+
+.dark .section-title{
+  font-size: 1.4rem;
+  font-weight: bold;
+  color:#4ef7e6;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.5rem;
+
+
 }
 
 .new-comment {
@@ -217,18 +238,35 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  
 }
 
 textarea {
   width: 95%;
   resize: vertical;
   min-height: 60px;
-  background: #232343;
+  background: white;
   border: 1px solid #444;
   color: #eee;
   border-radius: 5px;
   padding: 0.7rem;
   font-size: 1rem;
+}
+
+.dark textarea{
+
+  width: 95%;
+  resize: vertical;
+  min-height: 60px;
+  background: #1f2937;
+  border: 1px solid #444;
+  color: #eee;
+  border-radius: 5px;
+  padding: 0.7rem;
+  font-size: 1rem;
+
+
+
 }
 
 .new-comment button {
@@ -322,4 +360,5 @@ textarea {
   padding: 0.3rem 0.8rem;
   cursor: pointer;
 }
+
 </style>
