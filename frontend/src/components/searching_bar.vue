@@ -122,6 +122,8 @@
       <div v-else-if="results.length">
         <ul>
           <li v-for="anime in results" :key="anime.id">
+
+            <a :href="`/anime/id/${anime.id}`" :id="anime.id">
             <img :src="anime.coverImage.large" alt="cover" width="100" />
             <div>
               <strong>{{ anime.title.romaji }}</strong> ({{ anime.season }} {{ anime.seasonYear }})
@@ -129,6 +131,9 @@
               <p>Format: {{ anime.format }}</p>
               <p>Status: {{ anime.status }}</p>
             </div>
+            </a>
+
+
           </li>
         </ul>
       </div>
