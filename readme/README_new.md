@@ -31,6 +31,19 @@
   <li>Responsive and Optimized UI</li>
 </ul>
 
+## Known Issue and Limitations 
+<ol>
+   <li>Limited mobile experiences</li>
+     -- Mobile users/clients may not receive an optimal UI/UX experience due to the lack of responsive design techniques such as:
+        --CSS media queries for small screen breakpoints
+        --Viewport-based font scaling or spacing adjustments
+     -- Cause of issue/limitation:
+        -- Mainly because of our project management was little bit out of control , we should be able to implement/fix that.
+
+</ol>
+
+
+
 
 
 
