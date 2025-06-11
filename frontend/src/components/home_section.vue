@@ -9,6 +9,7 @@
 
 
     </header>
+    <leaderboard />
     <searching_bar v-model:sharedData="sharedData" />
     <!-- <searching_results :sharedData="sharedData" /> -->
     
@@ -122,6 +123,9 @@
 <script setup>
 import { ref, onMounted, reactive } from 'vue';
 import searching_bar from './searching_bar.vue';
+import leaderboard from './leaderboard.vue';
+
+
 // import searching_results from './searching_results.vue';
 
 const isGuest = ref(false)// if guest
