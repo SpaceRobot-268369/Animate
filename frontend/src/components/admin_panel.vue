@@ -168,6 +168,7 @@
         <thead class="table_background">
         <tr>
             <th class="header">Record ID</th>
+            <th class="header">Avatar</th>
             <th class="header">User ID</th>
             <th class="header">Username</th>
             <th class="header">Operation</th>
@@ -178,6 +179,7 @@
         <tbody>
         <tr v-for="record in operationRecords" :key="record.id">
             <td class="table_row">{{ record.id }}</td>
+            <td class="table_row"><img :src="record.avatar ? 'http://localhost:3000/uploads/avatars/' + record.avatar : 'http://localhost:3000/uploads/guest.png'" alt="test"></td>
             <td class="table_row">{{ record.user_id }}</td>
             <td class="table_row">{{ record.username }}</td>
             <td class="table_row">{{ record.operation_name }}</td>

@@ -65,6 +65,7 @@ router.get('/user-operations', async (req, res) => {
       `SELECT r.id,
               r.user_id,
               u.username,
+              u.avatar,
               d.name AS operation_name,
               r.status,
               r.created_at

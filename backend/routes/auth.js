@@ -21,19 +21,26 @@ router.get('/google/callback',
     const userId = rows[0].user_id;
     const mfaEnabled = !!rows[0].mfa_enabled;
 
-    // MFA 启用则跳转
     if (mfaEnabled) {
       req.session.mfaTemp = {
         user_id: userId,
         email: req.user.email,
         username: req.user.username,
-        avatar: req.user.avatar
+        avatar: req.user.avatar,
       };
       return res.redirect('http://localhost:5173/mfa-challenge');
     }
 
-    // ✅ 将 passport 中的完整用户对象也写入到 session.user
-    req.session.user = req.user;
+    // ✅ 克隆 passport.user 的所有字段
+    const fullUser = { ...req.user };
+
+    // ✅ 如果角色为 admin，添加字段
+    if ([2, 3, 7].includes(fullUser.role_id)) {
+      fullUser.admin = true;
+    }
+
+    // ✅ 保存完整 user 到 session
+    req.session.user = fullUser;
 
     // ✅ 正常跳转
     res.redirect('http://localhost:5173/home');
