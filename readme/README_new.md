@@ -21,7 +21,6 @@
 <ul>
   <li>Google Login (3rd Party Authentication)</li>
   <li> Admin & User Role System</li>
-  <li>Third item</li>
   <li>Comment System under each anime</li>
   <li> Real-time Chat Room</li>
   <li> Light / Dark Mode Toggle</li>
@@ -42,7 +41,14 @@
  </ul>
     Cause of issue/limitation:
     <ul>
-        <li>Mainly because of our project management was little bit out of control , we should be able to implement/fix that.</li>
+        <li>Mainly because of we don't notice that in the early stage of devolopment, we should be able to implement/fix this feature</li>
+    </ul>
+    <li>Incomplete real-time API updates</li>
+    Some features like the “Trending Now” section are still based on static or cached API responses. These are not updated dynamically unless the page is manually refreshed.
+    Cause of issue/limitation:
+    <ul>
+       <li>Polling or re-fetch mechanism is not implemented </li>
+       <li>Public API usually cannot define refresh/update rate<li>
     </ul>
 </ol>
 
