@@ -18,7 +18,10 @@ router.get('/', async (req, res) => {
     }
     // 获取用户收藏动漫
     const [favorites] = await req.db.query(
-      'SELECT anime_id, anime_title, anime_image_url FROM favorites WHERE user_id = ?',
+      `SELECT f.anime_id, a.anime_title, a.anime_image_url
+       FROM favorites f
+       JOIN anime_metadata a ON f.anime_id = a.anime_id
+       WHERE f.user_id = ?`,
       [userId]
     );
     rows[0].favorites = favorites;
@@ -43,8 +46,12 @@ router.post('/favorites', async (req, res) => {
 
   try {
     await req.db.query(
-      'INSERT IGNORE INTO favorites (user_id, anime_id, anime_title, anime_image_url) VALUES (?, ?, ?, ?)',
-      [userId, anime_id, anime_title, anime_image_url]
+      'INSERT IGNORE INTO anime_metadata (anime_id, anime_title, anime_image_url) VALUES (?, ?, ?)',
+      [anime_id, anime_title, anime_image_url]
+    );
+    await req.db.query(
+      'INSERT IGNORE INTO favorites (user_id, anime_id) VALUES (?, ?)',
+      [userId, anime_id]
     );
     res.json({ message: 'Favorite added successfully' });
   } catch (err) {
@@ -90,7 +97,10 @@ router.get('/export', async (req, res) => {
 
     // 3. 查用户收藏（示例：favorites 表）
     const [favorites] = await req.db.query(
-      'SELECT anime_id, created_at AS favorited_at FROM favorites WHERE user_id = ?',
+      `SELECT f.anime_id, a.anime_title, a.anime_image_url, f.created_at AS favorited_at
+       FROM favorites f
+       JOIN anime_metadata a ON f.anime_id = a.anime_id
+       WHERE f.user_id = ?`,
       [userId]
     );
 
@@ -128,8 +138,12 @@ router.post('/favorites', async (req, res) => {
   try {
     // 插入收藏
     await req.db.query(
-      'INSERT IGNORE INTO favorites (user_id, anime_id, anime_title, anime_image_url) VALUES (?, ?, ?, ?)',
-      [userId, anime_id, anime_title, anime_image_url]
+      'INSERT IGNORE INTO anime_metadata (anime_id, anime_title, anime_image_url) VALUES (?, ?, ?)',
+      [anime_id, anime_title, anime_image_url]
+    );
+    await req.db.query(
+      'INSERT IGNORE INTO favorites (user_id, anime_id) VALUES (?, ?)',
+      [userId, anime_id]
     );
 
     // 统计当前收藏总数
