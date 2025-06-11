@@ -4,7 +4,7 @@
   <HomeNav />
     <div class="chat-root">
       <div class="chat-header">
-        <h2>Chat Room</h2>
+        <!-- <h2>Chat Room</h2>-->
         <h3 v-if="username == 'guest'">Welcome Guest - {{ self_id }} !</h3>
         <h3 v-else>Welcome {{ username }} !</h3>
       </div>

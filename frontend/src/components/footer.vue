@@ -1,7 +1,10 @@
 <template>
     <footer class="site-footer">
-    <button @click="toggleTheme">
-      {{ isDarkMode? '🌙' : '☀️' }}
+    <button @click="toggleTheme" class="theme-toggle-btn">
+      <span class="material-symbols-outlined">
+        {{ isDarkMode ? 'dark_mode' : 'light_mode' }}
+        </span>
+      <!--{{ isDarkMode? '🌙' : '☀️' }}-->
     </button>
     <!--<p>in the light mode, this button will display ☀️, otherwise 🌙. the web should be able to auto-detect the system setting</p>-->
     <div class="footer-links">

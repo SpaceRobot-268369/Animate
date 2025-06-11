@@ -14,6 +14,19 @@ html, body {
 
 .dark .chat-header{
   background-color: black;
+  color:white;
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 15px;
+
+
+}
+.dark .chat-header h3{
+  margin-bottom: 50px;
+
+
+
 
 
 }
@@ -38,14 +51,18 @@ html, body {
 }
 
 .chat-header {
-  background: #4f8cff;
-  color: #fff;
+  background: #f9fafb;
+  color: black;
   padding: 20px 0;
   text-align: center;
   font-weight: bold;
   letter-spacing: 1.5px;
-  font-size: 22px;
+  font-size: 15px;
   flex-shrink: 0;
+  height:2%;
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .chat-messages {
@@ -62,6 +79,7 @@ html, body {
   flex-direction: column;
   max-width: 70%;
   word-break: break-word;
+  background-color: #f9fafb;
 }
 
 .chat-message.self {
@@ -97,7 +115,7 @@ html, body {
   display: flex;
   padding: 18px;
   background: #f5f8fa;
-  border-top: 1px solid #e4e8ef;
+  
   flex-shrink: 0;
 }
 
@@ -109,12 +127,40 @@ html, body {
   font-size: 15px;
   outline: none;
   margin-right: 10px;
+  background-color:white ;
+  
 }
+.dark .chat-input{
+  flex: 1;
+  border: 1px solid #b3c4e0;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 15px;
+  outline: none;
+  margin-right: 10px;
+  background-color:#7a7a7a ;
 
+}
 .chat-input:focus {
   border: 1.5px solid #4f8cff;
 }
+input::placeholder {
+  color: #aaa;
+  font-size: 14px;
+  font-style: italic;
+}
 
+.dark input::placeholder{
+
+  color: #1a1a1a;
+  font-size: 14px;
+  font-style: italic;
+
+
+
+
+
+}
 .chat-send {
   background: #4f8cff;
   color: #fff;
@@ -127,3 +173,4 @@ html, body {
 .chat-send:hover {
   background: #326ad7;
 }
+
