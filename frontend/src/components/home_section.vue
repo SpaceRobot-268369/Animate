@@ -3,7 +3,7 @@
     <header class="home-header">
       <h1 class="welmsg">Welcome to AniMate!</h1>
 
-      <p>session_content: {{ session_content }}</p>
+      <!-- <p>session_content: {{ session_content }}</p>-->
       <p v-if="isGuest" class="is-guest">You are browsing as a guest</p>
       <p v-else>Hello, {{ username }} 👋</p>
 
