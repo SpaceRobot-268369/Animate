@@ -4,106 +4,127 @@
         <div class="anime-intro-sidebar">
             <!-- Meta Info -->
             <div class="anime-meta">
-                <div class="meta-badge"><span>Unfinished!! ⭐ #453 Highest Rated All Time</span></div>
-                <div class="meta-badge"><span>Unfinished!! ⭐ #12 Highest Rated 2025</span></div>
+                <!-- <div class="meta-badge"><span>Unfinished!! ⭐ #453 Highest Rated All Time</span></div>
+                <div class="meta-badge"><span>Unfinished!! ⭐ #12 Highest Rated 2025</span></div> -->
 
-                <p>Metadata</p>
+                <h2 class="meta-title">Metadata</h2>
                 <!-- <div v-for="item in metadata" :key="item.label" class="meta-section">
                     <div v-if="item.label !=='Tags' && item.label !=='Streaming'" class="meta-label">{{ item.label }}</div>
                     <div v-if="item.label !=='Tags' && item.label !=='Streaming'" class="meta-value">{{ item.value }}</div>
                 </div> -->
 
                 <div v-for="(item, key) in metadata" :key="key" class="meta-section">
-                    <span v-if="key !=='characters' && key !=='staffs' && key !=='streaming' && key !=='tags' && key !=='relations'" class="meta-label">{{ item.label }}:</span>
-                    <span v-if="key !=='characters' && key !=='staffs' && key !=='streaming' && key !=='tags' && key !=='relations'" class="meta-label">{{ item.value }}</span>
+                    <span v-if="key !=='characters' && key !=='staffs' && key !=='streaming' && key !=='tags' && key !=='relations' && key !=='hashtag'" class="meta-label">{{ item.label }}:</span>
+                    <span v-if="key !=='characters' && key !=='staffs' && key !=='streaming' && key !=='tags' && key !=='relations' && key !=='hashtag'" class="meta-value">{{ item.value }}</span>
                 </div>
             
             </div>
 
             
             <!-- Tags -->
-            <!-- <br> -->
-            <span>Tags</span>
+            <br>
+            <h2 class="meta-title">Tags</h2>
             <div class="anime-tags">
                 <span v-for="tag in metadata.tags.value" :key="tag" class="tag">{{ tag }}</span>
             </div>
 
             <!-- External Links -->
             <br>
-            <p>Streaming</p>
-            <div class="anime-links">
+            <!-- <h2>Streaming</h2>
+            <div class="anime-links"> -->
                 <!-- <a class="watch-link" 
                     v-for="streaming_platform in metadata[metadata.length - 1].value" 
                     :key="streaming_platform" 
                     :href="streaming_platform.address">{{ streaming_platform.platform }}
                 </a> -->
-            </div>
+            <!-- </div> -->
+            
         </div>
 
         <!-- RIGHT MAIN CONTENT -->
         <div class="anime-intro-main">
         <!-- Relations -->
         <div class="block relations-block">
-            <div class="relations-title">Relations</div>
-            <div class="relations-items">
-                <div class="relation-item" v-for="relation in metadata.relations.value" :key="relation.id">
-                    <a :href="`/anime/id/${relation.id}`">
-                        <img class="relation-img" :src="relation.coverImage" alt="cover" />
-                    </a>
-                    <div>
-                        <a :href="`/anime/id/${relation.id}`">
-                            <div class="relation-title">{{ relation.title }}</div>
-                        </a>
-                        <div class="relation-type">{{ relation.relationType }}</div>
-                        <div class="relation-format">{{ relation.format }}</div>
-                        <div class="relation-format">{{ relation.status }}</div>
-                    </div>
-                </div>
+          <div class="char-section-title" @click="showRelations = !showRelations">
+            <span>{{ showRelations ? '▼' : '▶' }}</span> Relations
+          </div>
+          <div class="relations-items" v-show="showRelations">
+            <div class="relation-item" v-for="relation in metadata.relations.value" :key="relation.id">
+              <a :href="`/anime/id/${relation.id}`">
+                <img class="relation-img" :src="relation.coverImage" alt="cover" />
+              </a>
+              <div>
+                <a :href="`/anime/id/${relation.id}`">
+                  <div class="relation-title">{{ relation.title }}</div>
+                </a>
+                <div class="relation-type">{{ relation.relationType }}</div>
+                <div class="relation-format">{{ relation.format }}</div>
+                <div class="relation-format">{{ relation.status }}</div>
+              </div>
             </div>
+          </div>
         </div>
         
         <!-- Characters -->
         <div class="block characters-block">
         <div class="char-section-title" @click="showCharacters = !showCharacters">
-           <span>{{ showCharacters ? '▼' : '▶' }}</span>
-  Characters
-</div>
+           <span>{{ showCharacters ? '▼' : '▶' }}</span>Characters
+        </div>
 
-<div class="character-list" v-show="showCharacters">
-  <div
-    class="character-row"
-    v-for="char in metadata.characters.value"
-    :key="char.name"
-  >
-    <img class="character-img" :src="char.image" :alt="char.name" />
-    <div class="character-info">
-      <div class="character-name">{{ char.name }}</div>
-      <div class="character-role">{{ char.role }}</div>
-    </div>
-    <div class="va-info">
-      <img class="va-img" :src="char.vaImage" :alt="char.vaName" />
-      <div class="va-name">{{ char.vaName }}</div>
-      <div class="va-lang">{{ char.vaLanguage }}</div>
-    </div>
-  </div>
-</div>
-</div>
+        <div class="character-list" v-show="showCharacters">
+          <div
+            class="character-row"
+            v-for="char in metadata.characters.value"
+            :key="char.name"
+          >
+            <img class="character-img" :src="char.image" :alt="char.name" />
+            <div class="character-info">
+              <div class="character-name">{{ char.name }}</div>
+              <div class="character-role">{{ char.role }}</div>
+            </div>
+            <div class="va-info">
+              <img class="va-img" :src="char.vaImage" :alt="char.vaName" />
+              <div class="va-name">{{ char.vaName }}</div>
+              <div class="va-lang">{{ char.vaLanguage }}</div>
+            </div>
+          </div>
+        </div>
+        </div>
         
-
 
         <!-- Staff -->
         <div class="block staff-block">
-            <div class="section-title">Staff</div>
-            <div class="staff-list">
+          <div class="char-section-title" @click="showStaff = !showStaff">
+            <span>{{ showStaff ? '▼' : '▶' }}</span> Staff
+          </div>
+          <div class="staff-list" v-show="showStaff">
             <div class="staff-row" v-for="staff in metadata.staffs.value" :key="staff.name">
-                <img v-if="staff.img" class="staff-img" :src="staff.img" :alt="staff.name" />
-                <div class="staff-info">
+              <img v-if="staff.img" class="staff-img" :src="staff.img" :alt="staff.name" />
+              <div class="staff-info">
                 <div class="staff-name">{{ staff.name }}</div>
                 <div class="staff-role">{{ staff.role }}</div>
-                </div>
-            </div>
+              </div>
             </div>
           </div>
+        </div>
+
+
+        <div class="block streaming-block" v-if="metadata.streaming.value.length">
+          <div class="char-section-title" @click="showStreaming = !showStreaming">
+            <span>{{ showStreaming ? '▼' : '▶' }}</span> Streaming Episodes
+          </div>
+          <div class="streaming-list" v-show="showStreaming">
+            <div class="streaming-row" v-for="(ep, idx) in response_data.data.Media.streamingEpisodes" :key="idx">
+              <img class="streaming-thumb" :src="ep.thumbnail" :alt="ep.title" />
+              <div class="streaming-info">
+                <div class="streaming-title">{{ ep.title }}</div>
+                <a class="streaming-link" :href="ep.url" target="_blank">Watch on {{ ep.site }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
 
         <div class="block comment-block">
         <!-- ...more blocks like Status Distribution, Recommendations, etc. -->
@@ -121,12 +142,15 @@
 import comment_section from './comment_section.vue'
 
 
-import {ref, onMounted, inject, reactive,computed} from 'vue'
+import {ref, onMounted, inject, reactive, computed} from 'vue'
 const currentPath = inject('currentPath')  // this returns object
 const response_data = ref({})
-const characters = ref([]); 
+const characters = ref([]);
+const showRelations = ref(true);  // new
+const showStaff = ref(true); 
 const showAll = ref(false)
-const showCharacters = ref(false)
+const showCharacters = ref(true)
+const showStreaming = ref(true);
 const displayedCharacters = computed(() => {
   return showAll.value || !hasExtraCharacters.value
     ? allCharacters.value

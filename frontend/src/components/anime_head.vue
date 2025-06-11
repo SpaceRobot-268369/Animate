@@ -23,12 +23,12 @@
         </div>
         <!-- Tabs -->
         <div class="media-header-tabs">
-        <div class="media-header-tab active"><a>Overview</a></div>
-        <div class="media-header-tab"><a>Watch</a></div>
-        <div class="media-header-tab"><a>Characters</a></div>
-        <div class="media-header-tab"><a>Staff</a></div>
-        <div class="media-header-tab"><a>Stats</a></div>
-        <div class="media-header-tab"><a>Social</a></div>
+          <!-- <div class="media-header-tab active"><a>Overview</a></div>
+          <div class="media-header-tab"><a>Watch</a></div>
+          <div class="media-header-tab"><a>Characters</a></div>
+          <div class="media-header-tab"><a>Staff</a></div>
+          <div class="media-header-tab"><a>Stats</a></div>
+          <div class="media-header-tab"><a>Social</a></div> -->
         </div>
     </div>
     </div>
