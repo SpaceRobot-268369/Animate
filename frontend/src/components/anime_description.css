@@ -28,7 +28,7 @@
 .anime-intro-sidebar {
   min-width: 270px;
   max-width: 310px;
-  background: dimgray;
+  background: #c9c9c9;
   border-radius: 10px;
   padding: 28px 20px 24px 22px;
   display: flex;
@@ -58,7 +58,7 @@
   gap: 8px;
 }
 .meta-badge {
-  background: #23262d;
+  background: #fafaef;
   color: #ffc94b;
   font-weight: 600;
   font-size: 1.07rem;
@@ -69,12 +69,58 @@
   align-items: center;
   gap: 6px;
 }
+
+.dark .meta-badge{
+
+  background:#1a1a1a;
+  color: #ffc94b;
+  font-weight: 600;
+  font-size: 1.07rem;
+  border-radius: 7px;
+  padding: 7px 16px 7px 12px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+
+
+
+
+}
+.meta-badge span{
+
+  color:black;
+
+}
+
+.dark .meta-badge span{
+ color: white;
+
+
+
+
+
+}
 .meta-section {
   display: flex;
   justify-content: space-between;
   font-size: 1rem;
-  color: #bcc8e2;
+  color: black;
   padding: 2px 0;
+}
+
+.dark .meta-section{
+
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  color: white;
+  padding: 2px 0;
+
+
+
+
 }
 .meta-label {
   font-weight: 500;
@@ -123,7 +169,7 @@
   gap: 32px;
 }
 .block {
-  background: dimgray;
+  background:#c9c9c9;
   border-radius: 10px;
   padding: 22px 24px;
   margin-bottom: 18px;
@@ -152,17 +198,32 @@
   padding-bottom: 8px;
   
   
+  
 
 }
 .relation-item {
   display: flex;
   gap: 14px;
   align-items: center;
-  background: #1c1d24;
+  background:#fafaef;
   border-radius: 7px;
   padding: 10px 14px;
   min-width: 210px;
 }
+
+.dark .relation-item{
+
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background:#1a1a1a;
+  border-radius: 7px;
+  padding: 10px 14px;
+  min-width: 210px;
+
+}
+
+
 .relation-img {
   width: 60px;
   height: 84px;
@@ -180,12 +241,23 @@
 .relation-title {
   font-size: 1.12em;
   font-weight: 600;
-  color: #f9f9fc;
+  color: #1e1e2e;
 }
+
+.dark .relation-title{
+  font-size: 1.12em;
+  font-weight: 600;
+  color: white;
+
+
+}
+
+
 .relation-format {
   font-size: 0.97em;
   color: #b3bdd4;
 }
+
 
 .characters-block .character-list {
   display: flex;
@@ -196,9 +268,24 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  background: #252632;
+  background:#fafaef;
   border-radius: 7px;
   padding: 7px 13px;
+}
+
+.dark .character-row{
+
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background:#1a1a1a;
+  border-radius: 7px;
+  padding: 7px 13px;
+
+
+
+
 }
 .character-img {
   width: 54px;
@@ -211,7 +298,18 @@
 }
 .character-name {
   font-weight: 600;
-  color: #fff;
+  color: black;
+
+}
+
+.dark .character-name{
+  font-weight: 600;
+  color: white;
+
+
+
+
+
 }
 .character-role {
   color: #92ecff;
@@ -232,7 +330,18 @@
 .va-name {
   font-size: 0.98em;
   font-weight: 500;
-  color: #fff;
+  color: black;
+}
+
+.dark .va-name{
+
+  font-size: 0.98em;
+  font-weight: 500;
+  color: white;
+
+
+
+
 }
 .va-lang {
   font-size: 0.95em;
@@ -248,9 +357,23 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  background: #252632;
+  background: #fafaef;
   border-radius: 7px;
   padding: 7px 13px;
+}
+
+.dark .staff-row{
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #1a1a1a;
+  border-radius: 7px;
+  padding: 7px 13px;
+
+
+
+
 }
 .staff-img {
   width: 42px;
@@ -263,7 +386,15 @@
 }
 .staff-name {
   font-weight: 600;
-  color: #fff;
+  color:black;
+}
+
+.dark .staff-name{
+  font-weight: 600;
+  color:white;
+
+
+
 }
 .staff-role {
   color: #92ecff;
@@ -277,6 +408,8 @@ background-color:#1f2937;
 color:white;
 
 }
+
+
 
 
 
