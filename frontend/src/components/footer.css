@@ -1,7 +1,10 @@
 .site-footer {
+  
   background-color: #1a1a2e;
   color: #fff;
   text-align: center;
+  align-items: center;
+  justify-content: center;
 
 }
 
@@ -25,9 +28,26 @@
   color: #aaa;
 }
 
-footer {
-  background-color: #1a1a2e;
-  color: #fff;
-  text-align: center;
 
+
+.material-symbols-outlined {
+  font-size: 30px;
+  vertical-align: middle;
+  position: center;
+  padding-bottom: 10px;
+}
+
+
+.theme-toggle-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0.25rem;
+  padding-left: 40rem;
+  cursor: pointer;
+  color: inherit;
+  font-size: 1.5rem; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
