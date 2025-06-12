@@ -75,17 +75,7 @@ npm start
 
 ## Known Issue and Limitations 
 <ol>
-   <li> Mobile experiences can be further optimized </li>
-    Mobile users/clients may not receive an optimal UI/UX experience due to the lack of responsive design techniques such as:
-    <ul>
-       <li>CSS media queries for small screen breakpoints</li>
-       <li>Viewport-based font scaling or spacing adjustments</li>
-    
- </ul>
-    Cause of issue/limitation:
-    <ul>
-        <li>Mainly because of we don't notice that in the early stage of devolopment, we should be able to implement/fix this feature</li>
-    </ul>
+   </ul>
     <li>Potential risk</li>
    "https" protocal is not implemented <br>
     Cause of issue/limitation:
