@@ -17,11 +17,11 @@
 
     <ul class="nav-menu">
       <li class="nav-item">
-        <a href="/">Home</a>
+        <a href="/" tabindex="0">Home</a>
       </li>
 
       <li class="nav-item">
-        <a href="/chatting_room">Chatting Room</a>
+        <a href="/chatting_room" tabindex="0">Chatting Room</a>
       </li>
 
       <!-- <li class="nav-item dropdown">
@@ -38,7 +38,7 @@
 
 
       <li class="nav-item">
-        <a href="https://github.com/UAdelaide/25S1_WDC_PG_Groups_15">About</a>
+        <a href="https://github.com/UAdelaide/25S1_WDC_PG_Groups_15" tabindex="0">About</a>
       </li>
 
       <!-- <li v-if="username!=='guest'" class="nav-item dropdown">
@@ -53,18 +53,17 @@
       <li v-if="username !== 'guest'" class="nav-item">
         <div class="profile-wrapper" @click="showDropdown = !showDropdown">
           <img id="user_profile_img" :src="avatarSrc" alt="Profile image" referrerpolicy="no-referrer"/>
-
           <ul class="dropdown-menu" v-show="showDropdown">
-            <li><a href="#" @click.prevent="handleLogout">Logout</a></li>
-            <li v-if="isAdmin"><a href="/admin">Admin Panel</a></li>
-            <li><a href="/my">My Account</a></li>
-            <li><a href="#">Settings</a></li>
+            <li><a href="#" @click.prevent="handleLogout" tabindex="0">Logout</a></li>
+            <li v-if="isAdmin"><a href="/admin" tabindex="0">Admin Panel</a></li>
+            <li><a href="/my" tabindex="0">My Account</a></li>
+            <li><a href="#" tabindex="0">Settings</a></li>
           </ul>
         </div>
       </li>
 
       <li v-if="username ==='guest'" class="nav-item dropdown">
-        <a href="/login" class="login-link"><!-- <button type="button" class="loginbtn">Login</button>-->
+        <a href="/login" class="login-link" tabindex="0">
                <img
                 width="32"
                 height="32"
@@ -116,21 +115,38 @@ function handleClickOutside(event) {
     showExplore.value = false
   }
 }
+
+function handleKeyNavigation(event) {
+  const focusableItems = Array.from(document.querySelectorAll('.nav-menu a[tabindex="0"]'));
+  const currentIndex = focusableItems.indexOf(document.activeElement);
+
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    const nextIndex = (currentIndex + 1) % focusableItems.length;
+    focusableItems[nextIndex].focus();
+  } else if (event.key === 'ArrowUp') {
+    event.preventDefault();
+    const prevIndex = (currentIndex - 1 + focusableItems.length) % focusableItems.length;
+    focusableItems[prevIndex].focus();
+  } else if (event.key === 'Enter' && document.activeElement.tagName === 'A') {
+    document.activeElement.click();
+  }
+}
+
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
+  document.addEventListener('keydown', handleKeyNavigation)
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', handleClickOutside)
+  document.removeEventListener('keydown', handleKeyNavigation)
 })
-
-
 
 function handleSearch() {
   // Handle search logic here, not yet implemented
   console.log('Searching for:', search_input.value)
 }
-
 
 const handleLogout = async () => {
   try {
@@ -149,7 +165,6 @@ const handleLogout = async () => {
     console.error('Logout error:', err);
   }
 };
-
 
 const isGuest = ref(false)       // if guest
 const username = ref('guest') // for testing
