@@ -9,6 +9,7 @@ export default defineConfig({
   server: {
     host: true,        // listen on 0.0.0.0
     port: 5173,
+    allowedHosts: ['wdcanimegroup.xyz'],
     proxy: {
       '/api': {
         target: 'http://localhost:3000',
