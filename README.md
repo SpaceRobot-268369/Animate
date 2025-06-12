@@ -2,6 +2,10 @@
 
 ## Video Presentation
 
+## Project Demo
+[Anilist - Demo](http://wdcanimegroup.xyz:5173)
+
+
 ## Project Description
 
 **AniMate** is a personalized anime social platform that allows users to:
