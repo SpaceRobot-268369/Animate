@@ -33,9 +33,10 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, './views'));
 
 
+const allowedOrigins = process.env.CORS_ORIGIN.split(',')
 
 app.use(cors({
-  origin: process.env.CORS_ORIGIN,
+  origin: allowedOrigins,
   credentials: true
 }));
 app.use(cookieParser());
