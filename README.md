@@ -17,8 +17,8 @@
 Use the lates sql file in the database folder.
 
 ### Frontend
-1. Edit the .env file2. , according to the comments
-3. Follow the4. instructions below
+1. Edit the .env file in frontend folder, according to the comments.
+2. Follow the instructions below
 <!-- -->
 
 ```
