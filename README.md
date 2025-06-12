@@ -94,6 +94,11 @@ npm start
     </ul>
 </ol>
 
+## General Requirements Checklist
+
+- [x]  **Responsive Design**
+- [x]  **Accessible Design**
+- [x]  **Error Handling**
 
 
 
