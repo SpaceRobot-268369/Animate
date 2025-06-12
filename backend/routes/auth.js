@@ -1,10 +1,10 @@
-const speakeasy = require('speakeasy');
+// const speakeasy = require('speakeasy');
 const express = require('express');
 const passport = require('passport');
 const { db } = require('./db');
 const router = express.Router();
 
-require('dotenv').config(); // 确保加载 .env 配置
+require('dotenv').config();
 
 router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
 

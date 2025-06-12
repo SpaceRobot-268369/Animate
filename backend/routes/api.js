@@ -12,8 +12,8 @@ const { db } = require('./db');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const axios = require('axios');
-const { error } = require('console');
+// const axios = require('axios');
+// const { error } = require('console');
 
 // this is the test route for the database connection
 // if successful, it will return the list of tables in the database

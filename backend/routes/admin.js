@@ -56,7 +56,6 @@ router.get('/users', async (req, res) => {
 
 router.get('/user-operations', async (req, res) => {
 
-  // 2. Pagination (optional)
   const limit = parseInt(req.query.limit) || 50;
   const offset = parseInt(req.query.offset) || 0;
 
@@ -343,6 +342,7 @@ router.post('/add_new_user', async (req, res) => {
     try{
         
         const [add_result] = await db.query(`INSERT INTO users (username, email, password_hashed, avatar) VALUES (?, ?, ?, ?)`, [default_username, new_user_email, hashedPassword, default_avatar])
+        console.log("New user added to the database:", add_result)
         const [check_result] = await db.query(`SELECT user_id, email, role_id from users where email = ?`, [new_user_email])
         if (check_result.length !== 0) {
             res.json(check_result)
