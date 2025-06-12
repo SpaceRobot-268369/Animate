@@ -82,6 +82,7 @@
 
 <style scoped>
 @import './HomeNav.css';
+
 </style>
 
 

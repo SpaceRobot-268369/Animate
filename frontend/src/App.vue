@@ -1,4 +1,5 @@
 <template>
+
   <component :is="currentComponent" />
 
   <div v-if="showLayoutComponents">

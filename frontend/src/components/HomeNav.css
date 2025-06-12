@@ -1,3 +1,5 @@
+.nav-item.dropdown:hover .dropdown-toggle {background-color: #3e8e41;}
+
 .nav-bar {
   display: flex;
   justify-content: space-between;
@@ -8,6 +10,7 @@
   height: 64px;
   z-index: 10;
   position: relative; 
+  flex-wrap: wrap;
   
 }
 
@@ -33,6 +36,7 @@
   gap: 2rem;
   align-items: center;
   margin: 0;
+  flex-wrap: wrap;
 }
 
 
@@ -224,8 +228,44 @@ a {
   font-weight: 500;
   font-style: normal;
 
+}
 
 
 
 
+@media screen and (max-width: 768px) {
+  .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+    height: auto;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-item a {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .profile-wrapper {
+    margin-top: 1rem;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .login-link {
+    justify-content: flex-start;
+    width: 100%;
+  }
 }
