@@ -4,6 +4,7 @@
         <div class="media-header-inner">
         <!-- Cover Image -->
         <div class="media-cover">
+             <!-- lazy loading -->
             <img :src="show.cover_img" alt="cover" loading="lazy"/>
         </div>
         <!-- Main Content -->
