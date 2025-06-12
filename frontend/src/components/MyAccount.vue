@@ -77,145 +77,143 @@
 
 </template>
 <script setup>
-import Footer from './footer.vue'
+import { ref, reactive, computed, onMounted } from 'vue';
+import Footer from './footer.vue';
+
 const baseURL = import.meta.env.VITE_API_BASE_URL;
 
-</script>
+const avatarUrl = ref('');
+const previewUrl = ref(null);
+const form = reactive({
+  username: '',
+  description: '',
+  password: '',
+  confirmPassword: '',
+  avatar: null
+});
+const loading = reactive({
+  username: false,
+  description: false,
+  password: false,
+  avatar: false
+});
+const mfaEnabled = ref(false);
+const qrUrl = ref('');
+const pendingAction = ref(null);
+const mfaToken = ref('');
 
-<script>
-export default {
-  data() {
-    return {
-      avatarUrl: '', // 初始头像链接（从服务器拉）
-      previewUrl: null,
-      form: {
-        username: '',
-        description: '',
-        password: '',
-        confirmPassword: '',
-      },
-      loading: {
-        username: false,
-        description: false,
-        password: false,
-        avatar: false
-      },
-      mfaEnabled: false,
-      qrUrl: '',
-      showMfaModal: false,
-      mfaToken: '',
-      pendingAction: null,
-    };
-  },
-  mounted() {
-    // 初始化加载用户信息
-    fetch(`${baseURL}/api/profile`, { credentials: 'include' })
-  .then(res => res.json())
-  .then(data => {
-    this.form.username = data.username;
-    this.form.description = data.description;
-    if (data.avatar) {
-      this.avatarUrl = data.avatar.startsWith('http')
-        ? data.avatar
-        : `${baseURL}/uploads/avatars/${data.avatar}`;
-    } else {
-     this.avatarUrl = '/guest.png';
-   }
-    this.loadMfaStatus();
-  });
-  },
-  computed: {
-    validPassword() {
-      const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$/;
-      return regex.test(this.form.password);
+const validPassword = computed(() =>
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$/.test(form.password)
+);
+
+function handleAvatarChange(e) {
+  const file = e.target.files[0];
+  if (file) {
+    previewUrl.value = URL.createObjectURL(file);
+    form.avatar = file;
+  }
+}
+
+async function saveField(field) {
+  const formData = new FormData();
+  if (field === 'avatar' && form.avatar) {
+    formData.append('avatar', form.avatar);
+  } else if (field === 'password') {
+    formData.append('password', form.password);
+  } else {
+    formData.append(field, form[field]);
+  }
+
+  loading[field] = true;
+  try {
+    const res = await fetch(`${baseURL}/api/profile`, {
+      method: 'POST',
+      body: formData,
+      credentials: 'include'
+    });
+    const data = await res.json();
+    alert(data.message || `${field} saved!`);
+    if (field === 'password') {
+      form.password = '';
+      form.confirmPassword = '';
     }
-  },
-  methods: {
-    handleAvatarChange(e) {
-      const file = e.target.files[0];
-      if (file) {
-        this.previewUrl = URL.createObjectURL(file);
-        this.form.avatar = file;
-      }
-    },
-    async saveField(field) {
-      const formData = new FormData();
-      if (field === 'avatar' && this.form.avatar) {
-        formData.append('avatar', this.form.avatar);
-      } else if (field === 'password') {
-        formData.append('password', this.form.password);
-      } else {
-        formData.append(field, this.form[field]);
-      }
+  } catch (err) {
+    console.error(err);
+    alert('Failed to save ' + field);
+  } finally {
+    loading[field] = false;
+  }
+}
 
-      this.loading[field] = true;
-      try {
-        const res = await fetch(`${baseURL}/api/profile`, {
-          method: 'POST',
-          body: formData,
-          credentials: 'include'
-        });
-        const data = await res.json();
-        alert(data.message || `${field} saved!`);
-        if (field === 'password') {
-          this.form.password = '';
-          this.form.confirmPassword = '';
-        }
-      } catch (err) {
-        console.error(err);
-        alert('Failed to save ' + field);
-      } finally {
-        this.loading[field] = false;
-      }
-    },
-    goHome() {
-      window.location.href = '/home';
-    },
-    async loadMfaStatus() {
-      const res = await fetch(`${baseURL}/api/mfa/status`, { credentials: 'include' });
-      const { enabled } = await res.json();
-      this.mfaEnabled = enabled;
-    },
-    async startMfaSetup() {
-  this.pendingAction = 'setup';
+function goHome() {
+  window.location.href = '/home';
+}
+
+async function loadUserProfile() {
+  const res = await fetch(`${baseURL}/api/profile`, { credentials: 'include' });
+  const data = await res.json();
+  form.username = data.username;
+  form.description = data.description;
+  if (data.avatar) {
+    avatarUrl.value = data.avatar.startsWith('http')
+      ? data.avatar
+      : `${baseURL}/uploads/avatars/${data.avatar}`;
+  } else {
+    avatarUrl.value = '/guest.png';
+  }
+}
+
+async function loadMfaStatus() {
+  const res = await fetch(`${baseURL}/api/mfa/status`, { credentials: 'include' });
+  const { enabled } = await res.json();
+  mfaEnabled.value = enabled;
+}
+
+async function startMfaSetup() {
+  pendingAction.value = 'setup';
   const res = await fetch(`${baseURL}/api/mfa/setup`, {
     method: 'POST',
     credentials: 'include'
   });
   const data = await res.json();
-  this.qrUrl = data.qrUrl;
-  },
-    startMfaDisable() {
-      this.pendingAction = 'disable';
-      this.showMfaModal = true;
-    },
-    async confirmMfaAction() {
-      const url = this.pendingAction === 'setup'
-        ? `${baseURL}/api/mfa/enable`
-        : `${baseURL}/api/mfa/disable`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ token: this.mfaToken })
-      });
-      const data = await res.json();
-      if (data.success) {
-        this.mfaEnabled = (this.pendingAction === 'setup');
-        this.resetMfaModal();
-        alert(`MFA ${ this.mfaEnabled ? 'enabled' : 'disabled' }!`);
-      } else {
-        alert('Invalid code, please try again.');
-      }
-    },
-    resetMfaModal() {
-      this.showMfaModal = false;
-      this.qrUrl = '';
-      this.mfaToken = '';
-      this.pendingAction = null;
-    },
-  },
-};
+  qrUrl.value = data.qrUrl;
+}
+
+function startMfaDisable() {
+  pendingAction.value = 'disable';
+}
+
+async function confirmMfaAction() {
+  const url =
+    pendingAction.value === 'setup'
+      ? `${baseURL}/api/mfa/enable`
+      : `${baseURL}/api/mfa/disable`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ token: mfaToken.value })
+  });
+  const data = await res.json();
+  if (data.success) {
+    mfaEnabled.value = pendingAction.value === 'setup';
+    resetMfaModal();
+    alert(`MFA ${mfaEnabled.value ? 'enabled' : 'disabled'}!`);
+  } else {
+    alert('Invalid code, please try again.');
+  }
+}
+
+function resetMfaModal() {
+  pendingAction.value = null;
+  qrUrl.value = '';
+  mfaToken.value = '';
+}
+
+onMounted(() => {
+  loadUserProfile();
+  loadMfaStatus();
+});
 </script>
 
 <style scoped>

@@ -61,7 +61,7 @@ export default {
   methods: {
     async fetchUserProfile() {
       try {
-        const response = await fetch('/api/my', {
+        const response = await fetch(`${baseURL}/api/my`, {
           method: 'GET',
           credentials: 'include'
         });
@@ -100,7 +100,7 @@ export default {
     },
     async removeFavorite(animeId) {
       try {
-        const res = await fetch(`/api/my/favorites/${animeId}`, {
+        const res = await fetch(`${baseURL}/api/my/favorites/${animeId}`, {
           method: 'DELETE',
           credentials: 'include'
         });
@@ -115,7 +115,7 @@ export default {
     },
     async downloadData() {
       try {
-        const res = await fetch('/api/my/export', {
+        const res = await fetch(`${baseURL}/api/my/export`, {
           method: 'GET',
           credentials: 'include'
         });
