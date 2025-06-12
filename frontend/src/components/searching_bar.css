@@ -335,3 +335,28 @@
 .submit-search:hover {
   transform: scale(1.05); /* 滑鼠移上時稍微放大，提升視覺反饋 */
 }
+
+
+
+@media screen and (max-width: 768px) {
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px 20px;
+  }
+
+  .filter-col {
+    flex: 1 1 auto;
+    min-width: unset;
+    width: 100%;
+  }
+
+  .filter-input input {
+    width: 100%;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+}

@@ -1,8 +1,8 @@
 <template>
   <div class="background">
-    <HomeNav />
+    <HomeNav /> 
     <home_section />
-    <Footer />
+    <Footer /> 
   </div>
 </template>
 
