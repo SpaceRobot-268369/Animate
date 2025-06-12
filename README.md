@@ -56,6 +56,11 @@ npm start
 
 
 
+## General Requirements Checklist
+
+- [x]  **Responsive Design**
+- [x]  **Accessible Design**
+- [x]  **Error Handling**
 
 
 
@@ -74,11 +79,7 @@ npm start
 </ul>
 
 
-## General Requirements Checklist
 
-- [x]  **Responsive Design**
-- [x]  **Accessible Design**
-- [x]  **Error Handling**
 
 
 ## Known Issue and Limitations 
