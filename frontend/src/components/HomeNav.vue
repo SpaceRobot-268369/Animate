@@ -38,7 +38,7 @@
 
 
       <li class="nav-item">
-        <a href="/about">About</a>
+        <a href="https://github.com/UAdelaide/25S1_WDC_PG_Groups_15">About</a>
       </li>
 
       <!-- <li v-if="username!=='guest'" class="nav-item dropdown">

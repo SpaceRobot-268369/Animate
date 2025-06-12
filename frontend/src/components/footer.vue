@@ -8,7 +8,7 @@
     </button>
     <!--<p>in the light mode, this button will display ☀️, otherwise 🌙. the web should be able to auto-detect the system setting</p>-->
     <div class="footer-links">
-      <a href="/about">About</a> |
+      <a href="https://github.com/UAdelaide/25S1_WDC_PG_Groups_15">About</a> |
       <a href="/contact">Contact</a> |
       <a href="/privacy">Privacy Policy</a> |
       <a href="/term">Terms of Service</a>
