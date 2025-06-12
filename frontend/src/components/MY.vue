@@ -24,6 +24,7 @@
         <div v-for="item in user.favorites" :key="item.id" class="favorite-card">
           <a :href="`/anime/id/${item.id}`" class="favorite-link">
             <img :src="item.coverImage" alt="cover" class="favorite-cover" />
+            <div class="title-wrapper"></div>
             <p class="favorite-title">{{ item.title }}</p>
           </a>
           <button class="btn remove-btn" @click="removeFavorite(item.id)">✕</button>
