@@ -124,7 +124,7 @@
 /* Anime Cover Image */
 .anime-cover {
   width: 100%;
-  height: auto;
+  height: 250px; /* fixed height for uniform cards */
   border-radius: 10px 10px 0 0;
   object-fit: cover;
 }
@@ -147,6 +147,33 @@
   font-family: "Shippori Antique", sans-serif;
   font-weight: 400;
   font-style: normal;
+}
+
+.anime-title {
+  position: relative;
+  overflow: hidden;
+  height: 48px; /* same as two lines height */
+}
+
+.title-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.anime-title:hover .title-inner {
+  animation: scrollText 5s linear infinite;
+}
+
+@keyframes scrollText {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(-100% + 48px));
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
 /* Dark Mode Anime Card */
