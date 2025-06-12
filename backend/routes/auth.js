@@ -29,23 +29,30 @@ router.get('/google/callback',
         username: req.user.username,
         avatar: req.user.avatar,
       };
-      return res.redirect(`${process.env.CORS_ORIGIN}/mfa-challenge`);
+
+      // 🔽 dynamically pick correct frontend base
+      const origins = process.env.CORS_ORIGIN.split(',');
+      const host = req.headers.host;
+      const origin = origins.find(o => o.includes(host)) || origins[0];
+
+      return res.redirect(`${origin}/mfa-challenge`);
     }
 
-    // 克隆 passport.user 的所有字段
+    // Clone passport user
     const fullUser = { ...req.user };
 
-    // 如果角色为 admin，添加字段
     if ([2, 3, 7].includes(fullUser.role_id)) {
       fullUser.admin = true;
     }
 
-    // 保存完整 user 到 session
     req.session.user = fullUser;
 
-    // 正常跳转
-    // * or public network ?
-    res.redirect(`${process.env.CORS_ORIGIN}/home`);
+    // 🔽 pick correct redirect base
+    const origins = process.env.CORS_ORIGIN.split(',');
+    const host = req.headers.host;
+    const origin = origins.find(o => o.includes(host)) || origins[0];
+
+    return res.redirect(`${origin}/home`);
   }
 );
 
