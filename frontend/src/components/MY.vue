@@ -5,14 +5,20 @@
     <button @click="goEdit" class="back-button">← Edit </button>
     <button @click="downloadData" class="download-button">⬇️ Download My Data</button>
     <div id="achievements">
-      <span  class ="goldach"v-if="user.favorites.length >= 10">🥇 Gold Collector</span>
+      <span  class ="goldach" v-if="user.favorites.length >= 10">🥇 Gold Collector</span>
       <span class="silach" v-else-if="user.favorites.length >= 5">🥈 Silver Collector</span>
       <span class = "brnach" v-else-if="user.favorites.length >= 3">🥉 Bronze Collector</span>
       <span class= "nach" v-else>Collect more anime to earn medals!</span>
     </div>
     <br />
     <div class="profile-card">
-      <img :src="user.avatar" alt="Avatar" class="avatar" />
+      <img
+        :src="user.avatar
+          ? `${baseURL}/uploads/avatars/` + user.avatar
+          : `${baseURL}/uploads/guest.png`"
+        alt="Avatar"
+        class="avatar"
+      />
       <div class="info">
         <p><strong>Email:</strong> {{ user.email }}</p>
         <p><strong>Description:</strong> {{ user.description }}</p>
@@ -38,6 +44,9 @@
 
 <script setup>
 import Footer from './footer.vue'
+const baseURL = import.meta.env.VITE_API_BASE_URL;
+
+
 </script>
 
 <script>
@@ -53,7 +62,8 @@ export default {
         email: '',
         description: '',
         favorites: []
-      }
+      },
+      baseURL: baseURL,
     };
   },
   mounted() {
@@ -70,13 +80,6 @@ export default {
         if (!response.ok) throw new Error('Network response was not ok');
 
         const data = await response.json();
-        let avatarUrl = '/guest.png';
-        if (data.avatar) {
-          avatarUrl = data.avatar.startsWith('http')
-          ? data.avatar
-          : `${baseURL}/uploads/avatars/${data.avatar}`;
-          }
-          data.avatar = avatarUrl;
         // Map favorites to display format
         const mappedFavorites = (data.favorites || []).map(item => ({
           id: item.anime_id,

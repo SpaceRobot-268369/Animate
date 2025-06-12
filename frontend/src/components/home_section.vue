@@ -72,7 +72,9 @@
           <div v-for="anime in trending_anime" :key="anime.id" class="anime-card">
             <a :href="`/anime/id/${anime.id}`" :id="anime.id">
               <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
-              <div class="anime-title">{{ anime.title.romaji }}</div>
+              <div class="anime-title">
+                <span class="title-inner">{{ anime.title.romaji }}</span>
+              </div>
           </a>
           
           </div>
@@ -89,7 +91,9 @@
           <div v-for="anime in season_popular" :key="anime.id" class="anime-card">
             <a :href="`/anime/id/${anime.id}`" :id="anime.id">
               <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
-              <div class="anime-title">{{ anime.title.romaji }}</div>
+              <div class="anime-title">
+                <span class="title-inner">{{ anime.title.romaji }}</span>
+              </div>
             </a>
           </div>
         </div>
@@ -106,7 +110,9 @@
           <div v-for="anime in upcoming_anime" :key="anime.id" class="anime-card">
             <a :href="`/anime/id/${anime.id}`" :id="anime.id">
               <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
-              <div class="anime-title">{{ anime.title.romaji }}</div>
+              <div class="anime-title">
+                <span class="title-inner">{{ anime.title.romaji }}</span>
+              </div>
             </a>
           </div>
         </div>
@@ -123,7 +129,9 @@
           <div v-for="anime in all_time_popular_anime" :key="anime.id" class="anime-card">
             <a :href="`/anime/id/${anime.id}`" :id="anime.id">
               <img :src="anime.coverImage.large" :alt="anime.title.romaji" class="anime-cover" />
-              <div class="anime-title">{{ anime.title.romaji }}</div>
+              <div class="anime-title">
+                <span class="title-inner">{{ anime.title.romaji }}</span>
+              </div>
             </a>
           </div>
         </div>
