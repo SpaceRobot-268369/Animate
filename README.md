@@ -1,12 +1,98 @@
-# Group Repository for COMP SCI 2207/7207 Web & Database Computing Web Application Project (2023 Semester 1) 
+# AniMate – Your Personalized Anime Social Web
 
-Your group's shared repository for the WDC 2023 Web App Project. 
 
-Auto commit/push/sync to Github is disabled by default in this repository.  
-- Enable the GitDoc extension to use this fucntionality (either in your VSCode settings, or in the Dev Container settings) 
+## Project Description
 
-See [HERE](https://myuni.adelaide.edu.au/courses/85266/pages/2023-web-application-group-project-specification) for the project specification.
+**AniMate** is a personalized anime social platform that allows users to:
+- Explore anime via external APIs 
+- Comment and interact with others
+- Join a real-time chat room
+- Switch between light and dark themes
+- Track progress through a milestone system
 
-We recommend using the 'Shared Repository Model (Branch & Pull)' to collaborate on your work in this single repostory.
-- You can read more about collaborating on GitHub repositories [HERE](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests)
-- When working on the same file at the same time, the 'Live Share' feature in VSCode can also help.
+
+## Setup Instructions
+
+### Database
+Use the lates sql file in the database folder.
+
+### Frontend
+1. Edit the .env file2. , according to the comments
+3. Follow the4. instructions below
+<!-- -->
+
+```
+# Setup Environment
+cd ./backend
+npm frontend
+
+# Generate dist folder containing static production files by Vue
+npm run build
+
+# Serve the service
+npm install -g serve
+serve -s dist -l 80 # You can define the port as you like
+```
+
+### Backend
+1. Edit the .env file, according to the comments
+2. Follow the instructions below
+<!-- -->
+
+```
+# Setup Environment
+cd ./backend
+npm install
+
+# start the service
+npm start
+```
+
+
+
+
+
+
+##  Features and Functionality
+
+<ul>
+  <li>Google Login (3rd Party Authentication)</li>
+  <li> Admin & User Role System</li>
+  <li>Comment System under each anime</li>
+  <li> Real-time Chat Room</li>
+  <li> Light / Dark Mode Toggle</li>
+  <li>Milestone Tracker (View Progress)</li>
+  <li>Anime Search with API Integration (AniList)</li>
+  <li>Add to Favourites (Stored in DB)</li>
+  <li>Responsive and Optimized UI</li>
+</ul>
+
+## Known Issue and Limitations 
+<ol>
+   <li>Limited mobile experiences</li>
+    Mobile users/clients may not receive an optimal UI/UX experience due to the lack of responsive design techniques such as:
+    <ul>
+       <li>CSS media queries for small screen breakpoints</li>
+       <li>Viewport-based font scaling or spacing adjustments</li>
+    
+ </ul>
+    Cause of issue/limitation:
+    <ul>
+        <li>Mainly because of we don't notice that in the early stage of devolopment, we should be able to implement/fix this feature</li>
+    </ul>
+    <li>Incomplete real-time API updates</li>
+    Some features like the “Trending Now” section are still based on static or cached API responses. These are not updated dynamically unless the page is manually refreshed.<br>
+    Cause of issue/limitation:
+    <ul>
+       <li>Polling or re-fetch mechanism is not implemented </li>
+       <li>Public API usually cannot define refresh/update rate</li>
+    </ul>
+</ol>
+
+
+
+
+
+
+
+
