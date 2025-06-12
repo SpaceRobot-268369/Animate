@@ -3,6 +3,7 @@ const express = require('express');
 const passport = require('passport');
 const { db } = require('./db');
 const router = express.Router();
+require('dotenv').config();
 
 router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
 
@@ -28,7 +29,7 @@ router.get('/google/callback',
         username: req.user.username,
         avatar: req.user.avatar,
       };
-      return res.redirect('http://localhost:5173/mfa-challenge');
+      return res.redirect(`${process.env.CORS_ORIGIN}/mfa-challenge`);
     }
 
     // 克隆 passport.user 的所有字段
@@ -44,7 +45,7 @@ router.get('/google/callback',
 
     // 正常跳转
     // * or public network ?
-    res.redirect('http://localhost:5173/home');
+    res.redirect(`${process.env.CORS_ORIGIN}/home`);
   }
 );
 
