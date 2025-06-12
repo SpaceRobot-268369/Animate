@@ -73,6 +73,14 @@ npm start
   <li>Responsive and Optimized UI</li>
 </ul>
 
+
+## General Requirements Checklist
+
+- [x]  **Responsive Design**
+- [x]  **Accessible Design**
+- [x]  **Error Handling**
+
+
 ## Known Issue and Limitations 
 <ol>
    </ul>
@@ -84,11 +92,6 @@ npm start
     </ul>
 </ol>
 
-## General Requirements Checklist
-
-- [x]  **Responsive Design**
-- [x]  **Accessible Design**
-- [x]  **Error Handling**
 
 
 
