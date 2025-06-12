@@ -279,6 +279,15 @@ form {
 
 }
 
+.dark input{
+  background-color: #1f2937;
 
+}
+.dark textarea{
+background-color: #1f2937;
+
+
+
+}
 
 </style>
