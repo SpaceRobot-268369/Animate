@@ -164,7 +164,8 @@
     <!-- User Operation Records Table -->
     <div class="operation-records-container" v-if="activeIndex === 3">
     <h2>User Operation Records</h2>
-    <table class="users">
+    <div class="operation_records_table_container">
+        <table class="users">``
         <thead class="table_background">
         <tr>
             <th class="header">Record ID</th>
@@ -188,6 +189,9 @@
         </tr>
         </tbody>
     </table>
+
+    </div>
+    
     </div>
 
 

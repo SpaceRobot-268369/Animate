@@ -7,12 +7,12 @@
   font-family: 'Segoe UI', sans-serif;
   border-radius: 18px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  flex-wrap: wrap;
 }
 .dark .anime-intro-wrap {
   background-color: #1e1e1e;
 }
 
-/* SIDEBAR */
 .anime-intro-sidebar {
   width: 280px;
   background-color: #ffffff;
@@ -20,14 +20,19 @@
   padding: 24px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   font-family: "Shippori Antique", sans-serif;
-  font-weight: 400;
-  font-style: normal;
 }
 .dark .anime-intro-sidebar {
   background-color: #2a2a2a;
-  font-family: "Shippori Antique", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+}
+
+.meta-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 12px;
+}
+.dark .meta-title {
+  color: #ffffff;
 }
 
 .meta-section {
@@ -35,7 +40,6 @@
   justify-content: space-between;
   margin-bottom: 10px;
   font-size: 14px;
-  color: #333;
 }
 .meta-label {
   font-weight: 600;
@@ -47,9 +51,6 @@
 .dark .meta-label,
 .dark .meta-value {
   color: #ddd;
-}
-.meta-value.blue {
-  color: #26d0ff;
 }
 
 .anime-tags {
@@ -64,40 +65,19 @@
   padding: 4px 10px;
   border-radius: 10px;
   font-size: 13px;
-  font-weight: 500;
 }
 .dark .anime-tags .tag {
   background: #444;
   color: #dcdcdc;
 }
 
-.anime-links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
-}
-.watch-link {
-  background: #252c47;
-  color: #3cf2ff;
-  text-decoration: none;
-  font-weight: 600;
-  border-radius: 8px;
-  padding: 8px 14px;
-  transition: background 0.15s;
-}
-.watch-link:hover {
-  background: #2754c7;
-  color: #fff;
-}
-
-/* MAIN CONTENT */
 .anime-intro-main {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 32px;
 }
+
 .block {
   background: #ffffff;
   border-radius: 16px;
@@ -113,65 +93,57 @@
 .char-section-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #000000;
   margin-bottom: 12px;
-  cursor: default;
+  cursor: pointer;
 }
-
-.dark .relations-title{
-  color: #ffffff;
-}
-
-.dark .char-section-title {
+.dark .char-section-title,
+.dark .relations-title {
   color: #ffffff;
 }
 
 .relations-items,
 .staff-list,
-.characters-block .character-list {
+.character-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* CARD BLOCKS (Relations, Characters, Staff) */
-.relation-item,
-.character-row,
-.staff-row {
+/* RELATION ITEM */
+.relation-item {
   display: flex;
   align-items: center;
-  min-height: 72px;
+  gap: 12px;
   padding: 10px 14px;
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
-  gap: 12px;
   transition: all 0.2s ease;
 }
-.relation-item:hover,
-.character-row:hover,
-.staff-row:hover {
+.relation-item:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
-.dark .relation-item,
-.dark .character-row,
-.dark .staff-row {
+.dark .relation-item {
   background: #2f2f2f;
 }
 
-/* RELATIONS */
 .relation-img {
   width: 48px;
   height: 66px;
   border-radius: 6px;
   object-fit: cover;
+  flex-shrink: 0;
+}
+.relation-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 .relation-title {
   font-size: 1em;
   font-weight: 600;
   color: #1e1e2e;
-  margin-bottom: 4px;
 }
 .dark .relation-title {
   color: #fff;
@@ -190,6 +162,17 @@
 }
 
 /* CHARACTERS */
+.character-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff;
+  gap: 12px;
+}
+.dark .character-row {
+  background: #2f2f2f;
+}
 .character-img {
   width: 48px;
   height: 48px;
@@ -209,10 +192,7 @@
 }
 .character-role {
   color: #50b6f7;
-  font-size: 0.98em;
 }
-
-
 
 /* VA */
 .va-info {
@@ -227,7 +207,6 @@
   object-fit: cover;
 }
 .va-name {
-  font-size: 0.98em;
   font-weight: 500;
   color: #222;
 }
@@ -240,14 +219,22 @@
 }
 
 /* STAFF */
+.staff-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff;
+  gap: 12px;
+}
+.dark .staff-row {
+  background: #2f2f2f;
+}
 .staff-img {
   width: 42px;
   height: 42px;
   border-radius: 50%;
   object-fit: cover;
-}
-.staff-info {
-  flex: 1;
 }
 .staff-name {
   font-weight: 600;
@@ -259,15 +246,9 @@
 }
 .staff-role {
   color: #50b6f7;
-  font-size: 0.98em;
 }
 
-
-.dark .meta-title {
-  color: #ffffff;
-}
-
-
+/* STREAMING */
 .streaming-block {
   background: #f7f7f7;
   border-radius: 10px;
@@ -276,14 +257,11 @@
 .dark .streaming-block {
   background: #2a2a2a;
 }
-
 .streaming-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 10px;
 }
-
 .streaming-row {
   display: flex;
   align-items: center;
@@ -295,21 +273,12 @@
 .dark .streaming-row {
   background: #2c2c2c;
 }
-
 .streaming-thumb {
   width: 100px;
   height: 60px;
   object-fit: cover;
   border-radius: 6px;
-  flex-shrink: 0;
 }
-
-.streaming-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .streaming-title {
   font-weight: bold;
   color: #333;
@@ -317,12 +286,76 @@
 .dark .streaming-title {
   color: #fff;
 }
-
 .streaming-link {
   font-size: 0.95em;
   color: #2196f3;
-  text-decoration: underline;
 }
 .dark .streaming-link {
   color: #90cdf4;
+}
+
+/* ---------------------- */
+/* 📱 Responsive Settings */
+/* ---------------------- */
+@media (max-width: 768px) {
+  .anime-intro-wrap {
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+  }
+
+  .anime-intro-sidebar {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .anime-intro-main {
+    gap: 24px;
+  }
+
+  .block {
+    padding: 16px;
+  }
+
+  .relation-item,
+  .character-row,
+  .staff-row,
+  .streaming-row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .relation-img {
+    width: 80px;
+    height: auto;
+  }
+
+  .streaming-thumb {
+    width: 100%;
+    height: auto;
+  }
+
+  .va-info {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .relation-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .relation-img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 8px;
+  }
+
+  .relation-item > div {
+    align-items: center;
+  }
 }
