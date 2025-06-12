@@ -8,7 +8,6 @@ const router = express.Router();
 const { db } = require('./db'); // Adjust the path as necessary
 const bcrypt = require('bcryptjs');
 
-
 // Middleware to check if the user is an admin
 router.use(function(req, res, next) {
     console.log('Admin request received');
