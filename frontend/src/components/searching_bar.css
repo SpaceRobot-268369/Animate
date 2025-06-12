@@ -58,7 +58,9 @@
   font-size: 1.14rem;
   font-weight: 500;
   padding: 8px 0 8px 8px;
-  width: 110px;
+  width: 100%;
+  padding-right: 30px;
+  box-sizing: border-box;
 }
 
 .filter-input.search-input {

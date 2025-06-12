@@ -10,7 +10,7 @@
               <path fill="#bab1a4" d="M14.45 13.05l3.77 3.77a1 1 0 1 1-1.42 1.42l-3.77-3.77A6.96 6.96 0 0 1 8 15a7 7 0 1 1 7-7c0 1.66-.57 3.19-1.55 4.38zM8 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
             </svg>
           </span>
-          <input type="text" v-model="sharedData.search" placeholder="Search anime..." />
+          <input type="text" v-model="sharedData.search"  />
           <span class="clear-icon" v-if="sharedData.search" @click="sharedData.search = ''">✕</span>
         </div>
       </div>
