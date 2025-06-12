@@ -1,5 +1,6 @@
 # AniMate – Your Personalized Anime Social Web
 
+## Video Presentation
 
 ## Project Description
 
@@ -69,7 +70,7 @@ npm start
 
 ## Known Issue and Limitations 
 <ol>
-   <li>Limited mobile experiences</li>
+   <li> Mobile experiences can be further optimized </li>
     Mobile users/clients may not receive an optimal UI/UX experience due to the lack of responsive design techniques such as:
     <ul>
        <li>CSS media queries for small screen breakpoints</li>
@@ -80,12 +81,11 @@ npm start
     <ul>
         <li>Mainly because of we don't notice that in the early stage of devolopment, we should be able to implement/fix this feature</li>
     </ul>
-    <li>Incomplete real-time API updates</li>
-    Some features like the “Trending Now” section are still based on static or cached API responses. These are not updated dynamically unless the page is manually refreshed.<br>
+    <li>Potential risk</li>
+   "https" protocal is not implemented <br>
     Cause of issue/limitation:
     <ul>
-       <li>Polling or re-fetch mechanism is not implemented </li>
-       <li>Public API usually cannot define refresh/update rate</li>
+       <li>Since this is only a demo of our web app, we chose not to implement HTTPS for this project. </li>
     </ul>
 </ol>
 
