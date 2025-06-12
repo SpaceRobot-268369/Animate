@@ -4,6 +4,7 @@
 
 ## Project Demo
 [Anilist - Demo](http://wdcanimegroup.xyz:5173)
+This is deployed on public network based on this project, for the convenience of quick show case.
 
 
 ## Project Description
