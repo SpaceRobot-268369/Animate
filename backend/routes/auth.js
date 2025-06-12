@@ -31,18 +31,19 @@ router.get('/google/callback',
       return res.redirect('http://localhost:5173/mfa-challenge');
     }
 
-    // ✅ 克隆 passport.user 的所有字段
+    // 克隆 passport.user 的所有字段
     const fullUser = { ...req.user };
 
-    // ✅ 如果角色为 admin，添加字段
+    // 如果角色为 admin，添加字段
     if ([2, 3, 7].includes(fullUser.role_id)) {
       fullUser.admin = true;
     }
 
-    // ✅ 保存完整 user 到 session
+    // 保存完整 user 到 session
     req.session.user = fullUser;
 
-    // ✅ 正常跳转
+    // 正常跳转
+    // * or public network ?
     res.redirect('http://localhost:5173/home');
   }
 );

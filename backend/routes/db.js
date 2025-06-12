@@ -13,11 +13,11 @@ const mysql = require('mysql2/promise');
 
 // const custom_port = 3307
 const dbConfig = {
-  host: process.env.DB_HOST || '127.0.0.1',
-  user: process.env.DB_USER || 'myuser',
-  port: process.env.DB_PORT || 3307,
-  password: process.env.DB_PASSWORD || 'SJNQOIasdfng12390&^123',
-  database: process.env.DB_NAME || 'myappdb',
+  host: process.env.DB_HOST ,
+  user: process.env.DB_USER ,
+  port: process.env.DB_PORT ,
+  password: process.env.DB_PASSWORD ,
+  database: process.env.DB_NAME,
   //timezone: '+09:00' // offset the timezone for recorded sign-up time
 
 };

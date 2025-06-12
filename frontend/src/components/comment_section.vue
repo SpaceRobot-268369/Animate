@@ -239,6 +239,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  color:black;
   
 }
 
@@ -248,10 +249,11 @@ textarea {
   min-height: 60px;
   background: white;
   border: 1px solid #444;
-  color: #eee;
+  color: black;
   border-radius: 5px;
   padding: 0.7rem;
   font-size: 1rem;
+  
 }
 
 .dark textarea{
