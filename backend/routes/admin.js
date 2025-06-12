@@ -6,7 +6,7 @@
 const express = require('express');
 const router = express.Router();
 const { db } = require('./db'); // Adjust the path as necessary
-
+const bcrypt = require('bcryptjs');
 
 // Middleware to check if the user is an admin
 router.use(function(req, res, next) {
@@ -303,6 +303,7 @@ function isValidEmail(email) {
   return emailRegex.test(email);
 }
 
+
 router.post('/add_new_user', async (req, res) => {
     // check the email 
     const new_user_email = req.body.new_user_email
@@ -336,11 +337,13 @@ router.post('/add_new_user', async (req, res) => {
     var default_password = 'test123';
     var default_avatar = 'default_avatar.png';
     var default_username = generateRandomString(16);
+    const hashedPassword = await bcrypt.hash(default_password, 10);
 
     // Authenticated, now try to add a new user
     console.log("Authenticated, now try to add a new user")
     try{
-        const [add_result] = await db.query(`INSERT INTO users (username, email, password, avatar) VALUES (?, ?, ?, ?)`, [default_username, new_user_email, default_password, default_avatar])
+        
+        const [add_result] = await db.query(`INSERT INTO users (username, email, password_hashed, avatar) VALUES (?, ?, ?, ?)`, [default_username, new_user_email, hashedPassword, default_avatar])
         const [check_result] = await db.query(`SELECT user_id, email, role_id from users where email = ?`, [new_user_email])
         if (check_result.length !== 0) {
             res.json(check_result)
