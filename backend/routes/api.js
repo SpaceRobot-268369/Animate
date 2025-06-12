@@ -89,7 +89,7 @@ router.post('/auth/signup', async (req, res) => {
     if (existing.length > 0) {
       return res.status(409).json({ error: 'Username or email already taken.' });
     }
-    // hash password
+    // hash password with salt
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await req.db.query(
@@ -208,7 +208,7 @@ router.post('/auth/login', async (req, res) => {
         role_id: user.role_id
       };
 
-      // ✅ Log successful login
+      // Log successful login
       await req.db.query(
         'INSERT INTO user_operation_records (user_id, operation_type, status) VALUES (?, ?, ?)',
         [user.user_id, 1, 1]
