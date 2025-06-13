@@ -5,7 +5,7 @@
         <h2>Log in to AniMate</h2>
         <form @submit.prevent="handleSubmit" class="form-group">
           <template v-if="!mfaRequired">
-            <input v-model="email" type="email" placeholder="Please enter your e-mail address" />
+            <input v-model="email" type="text" placeholder="Please enter your e-mail address" />
             <input v-model="password" type="password" placeholder="please enter your password" />
             <div class="btn-group">
               <button id="user-login-button" type="submit" class="login">Log In</button>

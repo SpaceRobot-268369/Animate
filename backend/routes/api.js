@@ -142,6 +142,7 @@ router.get('/status', (req, res) => {
 router.post('/auth/login', async (req, res) => {
   try {
     const { email, password } = req.body;
+    
 
     if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required.' });
@@ -151,6 +152,9 @@ router.post('/auth/login', async (req, res) => {
       'SELECT user_id, is_active, suspension_reason, role_id, username, password_hashed, avatar, mfa_enabled, mfa_secret FROM users WHERE email = ?', 
       [email]
     );
+    // INSECURED 
+    //const query = `SELECT user_id, is_active, suspension_reason, role_id, username, password_hashed, avatar, mfa_enabled, mfa_secret FROM users WHERE email = '${email}'`;
+    //const [results] = await req.db.query(query);
 
     if (results.length === 1) {
       const user = results[0];

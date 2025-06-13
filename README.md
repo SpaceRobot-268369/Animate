@@ -62,7 +62,11 @@ npm start
 - [x]  **Accessible Design**
 - [x]  **Error Handling**
 
+## Compulsory Feature Checklist
 
+- [x]  **Responsive Design**
+- [x]  **Accessible Design**
+- [x]  **Error Handling**
 
 ##  Features and Functionality
 
