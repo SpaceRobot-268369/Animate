@@ -1,6 +1,7 @@
 // backend/routes/profile.js
 const express = require('express');
 const router = express.Router();
+// const { db } = require('./db');
 
 // 获取当前用户资料（email、avatar、description）
 router.get('/', async (req, res) => {
